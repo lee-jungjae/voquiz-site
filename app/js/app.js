@@ -1689,7 +1689,7 @@ function sensesList(c, key, word) {
   if (fieldNew) {
     fieldSeen.add(key);
     if (fieldAt >= 0) { state.openSense[key] = new Set([fieldAt]); duoOpen.set(key, new Set([fieldAt])); }
-    if (fieldAt > 0) setTimeout(() => document.querySelector(".field-note")?.closest("li")?.scrollIntoView({ block: "center", behavior: "smooth" }), 450);
+    if (fieldAt > 0) setTimeout(() => document.querySelector(".senses li.field-li")?.scrollIntoView({ block: "center", behavior: "smooth" }), 450);
   }
   const open = wide ? new Set() : (state.openSense[key] ??= new Set([0]));
   const pair = (ko, en) => (koFirst() ? [ko, en] : [en, ko]).filter(Boolean);
@@ -1726,10 +1726,11 @@ function sensesList(c, key, word) {
         if (fresh) duoFresh = "";
         const toggle = () => { shown.has(i) ? shown.delete(i) : shown.add(i); duoFresh = shown.has(i) ? `${key}|${i}` : ""; render(); };
         // The word and its meaning are the handle too (not while text in them is being selected).
+        if (i === fieldAt) top.find((row) => row.classList.contains("d-head"))?.append(fieldTag());
         if (more.length) for (const row of top) { row.classList.add("duo-tap"); row.onclick = () => { if (!String(getSelection())) toggle(); }; }
         return h("li", { class: `duo-li${isOpen ? " open" : ""}${fresh ? " fresh" : ""}${i === fieldAt ? " field-li" : ""}` },
           h("span", { class: "sense-no", "aria-hidden": "true" }, String(i + 1)),
-          h("div", { class: "duo-rows" }, top, i === fieldAt && fieldP, isOpen && more),
+          h("div", { class: "duo-rows" }, top, isOpen && more),
           more.length > 0 && h("button", { class: "duo-toggle", "aria-expanded": String(isOpen), title: isOpen ? t("접기") : t("펼치기"), "aria-label": isOpen ? t("접기") : t("펼치기"), onclick: toggle },
             h("span", null, isOpen ? t("접기") : t("펼치기")), h("i", { "aria-hidden": "true" }, "⌄")));
       })));
@@ -1748,10 +1749,9 @@ function sensesList(c, key, word) {
         h("button", { class: "sense-row", "aria-expanded": String(shown), onclick: () => { shown ? open.delete(i) : open.add(i); render(); } },
           h("span", { class: "sense-no", "aria-hidden": "true" }, String(i + 1)),
           h("span", { class: "sense-main" },
-            h("span", { class: "sense-head" }, sense.part_of_speech && h("span", { class: "sense-pos" }, posIn(sense.part_of_speech)), sense.counterpart && h("b", null, sense.counterpart)),
+            h("span", { class: "sense-head" }, sense.part_of_speech && h("span", { class: "sense-pos" }, posIn(sense.part_of_speech)), sense.counterpart && h("b", null, sense.counterpart), i === fieldAt && fieldTag()),
             h("span", { class: "sense-def" }, first)),
           h("i", { class: "sense-chev", "aria-hidden": "true" }, "⌄")),
-        i === fieldAt && fieldP,
         shown && h("div", { class: "sense-more" },
           second && h("p", { class: "sense-def second" }, second),
           noteBox(sense, i),
@@ -1903,6 +1903,8 @@ function fieldSense(senses) {
   });
   return best;
 }
+// The mark of the subject, as on the home card, beside the meaning that is the subject's.
+const fieldTag = () => h("i", { class: "dw-field field-tag" }, art("cap"), t(dailyField()[1]));
 const fieldSeen = new Set(); // the words whose subject meaning was already opened and brought into view
 function entryCard(word, flat = false) { // flat: one column even in a wide window (beside the word list)
   if (levelOf(word)?.busy && levelOf(word).live) return h("article", { class: "entry" }, levelLive(word));

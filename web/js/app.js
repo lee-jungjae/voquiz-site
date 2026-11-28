@@ -1,35 +1,35 @@
-import { api, DEMO } from "./api.js?v=0.1.28-tp8jyc";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp8jyc";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp8jyc";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp8jyc";
-import { cleanEntry } from "./clean.js?v=0.1.28-tp8jyc";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp8jyc";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp8jyc";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp8jyc";
-import { initGrow } from "./grow.js?v=0.1.28-tp8jyc";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp8jyc";
-import { art, artToCss } from "./art.js?v=0.1.28-tp8jyc";
-import { academicWords, academicField, fieldNote } from "./academic.js?v=0.1.28-tp8jyc";
+import { api, DEMO } from "./api.js?v=0.1.28-tp8kd2";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp8kd2";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp8kd2";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp8kd2";
+import { cleanEntry } from "./clean.js?v=0.1.28-tp8kd2";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp8kd2";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp8kd2";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp8kd2";
+import { initGrow } from "./grow.js?v=0.1.28-tp8kd2";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp8kd2";
+import { art, artToCss } from "./art.js?v=0.1.28-tp8kd2";
+import { academicWords, academicField, fieldNote } from "./academic.js?v=0.1.28-tp8kd2";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.28-tp8jyc";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp8jyc";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp8jyc";
-import { initDesktop } from "./desktop.js?v=0.1.28-tp8jyc";
-import { clockNow } from "./clock.js?v=0.1.28-tp8jyc";
-import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp8jyc";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp8jyc";
-import { initDuel } from "./duel.js?v=0.1.28-tp8jyc";
-import { initFriends } from "./friends.js?v=0.1.28-tp8jyc";
-import { MOTTOS } from "./mottos.js?v=0.1.28-tp8jyc";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp8jyc";
-import { SIGNATURES } from "./signatures.js?v=0.1.28-tp8jyc";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp8jyc";
-import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp8jyc";
-import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp8jyc";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp8jyc";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp8jyc";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp8jyc";
+import { film } from "./film.js?v=0.1.28-tp8kd2";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp8kd2";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp8kd2";
+import { initDesktop } from "./desktop.js?v=0.1.28-tp8kd2";
+import { clockNow } from "./clock.js?v=0.1.28-tp8kd2";
+import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp8kd2";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp8kd2";
+import { initDuel } from "./duel.js?v=0.1.28-tp8kd2";
+import { initFriends } from "./friends.js?v=0.1.28-tp8kd2";
+import { MOTTOS } from "./mottos.js?v=0.1.28-tp8kd2";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp8kd2";
+import { SIGNATURES } from "./signatures.js?v=0.1.28-tp8kd2";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp8kd2";
+import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp8kd2";
+import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp8kd2";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp8kd2";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp8kd2";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp8kd2";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -1689,7 +1689,7 @@ function sensesList(c, key, word) {
   if (fieldNew) {
     fieldSeen.add(key);
     if (fieldAt >= 0) { state.openSense[key] = new Set([fieldAt]); duoOpen.set(key, new Set([fieldAt])); }
-    if (fieldAt > 0) setTimeout(() => document.querySelector(".field-note")?.closest("li")?.scrollIntoView({ block: "center", behavior: "smooth" }), 450);
+    if (fieldAt > 0) setTimeout(() => document.querySelector(".senses li.field-li")?.scrollIntoView({ block: "center", behavior: "smooth" }), 450);
   }
   const open = wide ? new Set() : (state.openSense[key] ??= new Set([0]));
   const pair = (ko, en) => (koFirst() ? [ko, en] : [en, ko]).filter(Boolean);
@@ -1726,10 +1726,11 @@ function sensesList(c, key, word) {
         if (fresh) duoFresh = "";
         const toggle = () => { shown.has(i) ? shown.delete(i) : shown.add(i); duoFresh = shown.has(i) ? `${key}|${i}` : ""; render(); };
         // The word and its meaning are the handle too (not while text in them is being selected).
+        if (i === fieldAt) top.find((row) => row.classList.contains("d-head"))?.append(fieldTag());
         if (more.length) for (const row of top) { row.classList.add("duo-tap"); row.onclick = () => { if (!String(getSelection())) toggle(); }; }
         return h("li", { class: `duo-li${isOpen ? " open" : ""}${fresh ? " fresh" : ""}${i === fieldAt ? " field-li" : ""}` },
           h("span", { class: "sense-no", "aria-hidden": "true" }, String(i + 1)),
-          h("div", { class: "duo-rows" }, top, i === fieldAt && fieldP, isOpen && more),
+          h("div", { class: "duo-rows" }, top, isOpen && more),
           more.length > 0 && h("button", { class: "duo-toggle", "aria-expanded": String(isOpen), title: isOpen ? t("접기") : t("펼치기"), "aria-label": isOpen ? t("접기") : t("펼치기"), onclick: toggle },
             h("span", null, isOpen ? t("접기") : t("펼치기")), h("i", { "aria-hidden": "true" }, "⌄")));
       })));
@@ -1748,10 +1749,9 @@ function sensesList(c, key, word) {
         h("button", { class: "sense-row", "aria-expanded": String(shown), onclick: () => { shown ? open.delete(i) : open.add(i); render(); } },
           h("span", { class: "sense-no", "aria-hidden": "true" }, String(i + 1)),
           h("span", { class: "sense-main" },
-            h("span", { class: "sense-head" }, sense.part_of_speech && h("span", { class: "sense-pos" }, posIn(sense.part_of_speech)), sense.counterpart && h("b", null, sense.counterpart)),
+            h("span", { class: "sense-head" }, sense.part_of_speech && h("span", { class: "sense-pos" }, posIn(sense.part_of_speech)), sense.counterpart && h("b", null, sense.counterpart), i === fieldAt && fieldTag()),
             h("span", { class: "sense-def" }, first)),
           h("i", { class: "sense-chev", "aria-hidden": "true" }, "⌄")),
-        i === fieldAt && fieldP,
         shown && h("div", { class: "sense-more" },
           second && h("p", { class: "sense-def second" }, second),
           noteBox(sense, i),
@@ -1903,6 +1903,8 @@ function fieldSense(senses) {
   });
   return best;
 }
+// The mark of the subject, as on the home card, beside the meaning that is the subject's.
+const fieldTag = () => h("i", { class: "dw-field field-tag" }, art("cap"), t(dailyField()[1]));
 const fieldSeen = new Set(); // the words whose subject meaning was already opened and brought into view
 function entryCard(word, flat = false) { // flat: one column even in a wide window (beside the word list)
   if (levelOf(word)?.busy && levelOf(word).live) return h("article", { class: "entry" }, levelLive(word));
