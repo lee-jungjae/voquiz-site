@@ -1726,7 +1726,7 @@ function sensesList(c, key, word) {
         if (fresh) duoFresh = "";
         const toggle = () => { shown.has(i) ? shown.delete(i) : shown.add(i); duoFresh = shown.has(i) ? `${key}|${i}` : ""; render(); };
         // The word and its meaning are the handle too (not while text in them is being selected).
-        if (i === fieldAt) top.find((row) => row.classList.contains("d-head"))?.append(fieldTag());
+        if (i === fieldAt) top.find((row) => row.classList.contains("d-head"))?.querySelector(".duo-cell")?.append(fieldTag());
         if (more.length) for (const row of top) { row.classList.add("duo-tap"); row.onclick = () => { if (!String(getSelection())) toggle(); }; }
         return h("li", { class: `duo-li${isOpen ? " open" : ""}${fresh ? " fresh" : ""}${i === fieldAt ? " field-li" : ""}` },
           h("span", { class: "sense-no", "aria-hidden": "true" }, String(i + 1)),
