@@ -1,35 +1,35 @@
-import { api, DEMO } from "./api.js?v=0.1.28-tp85vh";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp85vh";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp85vh";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp85vh";
-import { cleanEntry } from "./clean.js?v=0.1.28-tp85vh";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp85vh";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp85vh";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp85vh";
-import { initGrow } from "./grow.js?v=0.1.28-tp85vh";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp85vh";
-import { art, artToCss } from "./art.js?v=0.1.28-tp85vh";
-import { academicWords, academicField } from "./academic.js?v=0.1.28-tp85vh";
+import { api, DEMO } from "./api.js?v=0.1.28-tp86e6";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp86e6";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp86e6";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp86e6";
+import { cleanEntry } from "./clean.js?v=0.1.28-tp86e6";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp86e6";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp86e6";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp86e6";
+import { initGrow } from "./grow.js?v=0.1.28-tp86e6";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp86e6";
+import { art, artToCss } from "./art.js?v=0.1.28-tp86e6";
+import { academicWords, academicField } from "./academic.js?v=0.1.28-tp86e6";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.28-tp85vh";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp85vh";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp85vh";
-import { initDesktop } from "./desktop.js?v=0.1.28-tp85vh";
-import { clockNow } from "./clock.js?v=0.1.28-tp85vh";
-import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp85vh";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp85vh";
-import { initDuel } from "./duel.js?v=0.1.28-tp85vh";
-import { initFriends } from "./friends.js?v=0.1.28-tp85vh";
-import { MOTTOS } from "./mottos.js?v=0.1.28-tp85vh";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp85vh";
-import { SIGNATURES } from "./signatures.js?v=0.1.28-tp85vh";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp85vh";
-import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp85vh";
-import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp85vh";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp85vh";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp85vh";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp85vh";
+import { film } from "./film.js?v=0.1.28-tp86e6";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp86e6";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp86e6";
+import { initDesktop } from "./desktop.js?v=0.1.28-tp86e6";
+import { clockNow } from "./clock.js?v=0.1.28-tp86e6";
+import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp86e6";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp86e6";
+import { initDuel } from "./duel.js?v=0.1.28-tp86e6";
+import { initFriends } from "./friends.js?v=0.1.28-tp86e6";
+import { MOTTOS } from "./mottos.js?v=0.1.28-tp86e6";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp86e6";
+import { SIGNATURES } from "./signatures.js?v=0.1.28-tp86e6";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp86e6";
+import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp86e6";
+import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp86e6";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp86e6";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp86e6";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp86e6";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -236,6 +236,7 @@ function openDailyGift() {
   const title = h("h2", null, extra ? t("한 번 더 고르기") : t("오늘의 선물"), extra && h("em", { class: "plus-badge" }, "PLUS"));
   const text = h("p", null, t("상자 하나를 골라요. 안에 든 포인트가 모두 달라요!"));
   // After a pick: "great", or straight on to the next pick when there is one left today.
+  const close = () => { el.remove(); render(); };
   const done = h("button", { class: "btn wide", hidden: true, onclick: () => (giftWaiting() ? openDailyGift() : close()) }, t("좋아요!"));
   const later = h("button", { class: "link", onclick: close }, t("나중에 고를게요"));
   const boxes = inside.map((prize, i) => h("button", {
@@ -2193,7 +2194,7 @@ function peekNow() {
   document.body.append(el);
   setTimeout(() => { if (!el.classList.contains("caught")) { el.classList.add("away"); setTimeout(() => el.remove(), 500); } }, 5200);
 }
-if (DEMO) { globalThis.voquizVisit = visitNow; globalThis.voquizPeek = peekNow; globalThis.voquizLevelUp = (n) => levelUp(n); } // for trying a visitor out in the demo
+if (DEMO) { globalThis.voquizVisit = visitNow; globalThis.voquizPeek = peekNow; globalThis.voquizLevelUp = (n) => levelUp(n); globalThis.voquizGift = () => openDailyGift(); } // for trying a visitor out in the demo
 
 function syncYard() {
   if (yardHeld) return;

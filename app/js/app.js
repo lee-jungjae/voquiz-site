@@ -236,6 +236,7 @@ function openDailyGift() {
   const title = h("h2", null, extra ? t("한 번 더 고르기") : t("오늘의 선물"), extra && h("em", { class: "plus-badge" }, "PLUS"));
   const text = h("p", null, t("상자 하나를 골라요. 안에 든 포인트가 모두 달라요!"));
   // After a pick: "great", or straight on to the next pick when there is one left today.
+  const close = () => { el.remove(); render(); };
   const done = h("button", { class: "btn wide", hidden: true, onclick: () => (giftWaiting() ? openDailyGift() : close()) }, t("좋아요!"));
   const later = h("button", { class: "link", onclick: close }, t("나중에 고를게요"));
   const boxes = inside.map((prize, i) => h("button", {
@@ -2193,7 +2194,7 @@ function peekNow() {
   document.body.append(el);
   setTimeout(() => { if (!el.classList.contains("caught")) { el.classList.add("away"); setTimeout(() => el.remove(), 500); } }, 5200);
 }
-if (DEMO) { globalThis.voquizVisit = visitNow; globalThis.voquizPeek = peekNow; globalThis.voquizLevelUp = (n) => levelUp(n); } // for trying a visitor out in the demo
+if (DEMO) { globalThis.voquizVisit = visitNow; globalThis.voquizPeek = peekNow; globalThis.voquizLevelUp = (n) => levelUp(n); globalThis.voquizGift = () => openDailyGift(); } // for trying a visitor out in the demo
 
 function syncYard() {
   if (yardHeld) return;
