@@ -3914,3 +3914,12 @@ b:has(> .coin-i:first-child) > .coin-i { margin: 0; vertical-align: 0; }
 /* Once a day it plays over the first screen. */
 .intro-cover { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: var(--bg); color: var(--accent); cursor: pointer; transition: opacity .3s; }
 .intro-cover.out { opacity: 0; pointer-events: none; }
+
+/* What the word of the day means in its school subject (one line above the meanings). */
+.field-note { margin: 10px 0 2px; padding: 9px 12px; border-radius: 12px; background: var(--accent-soft); font-size: 14px; line-height: 1.45; word-break: keep-all; }
+.field-note b { margin-right: 6px; color: var(--accent); }
+/* The subject line of the word of the day, on the meaning it belongs to (or above the meanings). */
+.senses-box > .field-note { margin: 10px 0 12px; }
+.senses li > .field-note { margin: 2px 14px 10px; }
+.duo-rows > .field-note { grid-column: 1 / -1; margin: 6px 0; }
+.senses li.field-li { border-color: var(--accent); }

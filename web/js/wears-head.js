@@ -1,4 +1,4 @@
-import { stroke, twinkle } from "./wear-art.js?v=0.1.28-tp86e6";
+import { stroke, twinkle } from "./wear-art.js?v=0.1.28-tp8jyc";
 // More things for the head (hats and hair). Rule: rare 1 (200 points) and rare 2 (400 points) can be bought; rare 3 comes from capsules only.
 
 // A thin band of hair lying along the top of the head (used by the hairstyles below).
@@ -6,14 +6,26 @@ const hairCap = (fill, line) => `<path d="M72 62 q4 -14 28 -14 q24 0 28 14 q-28 
 // One tapered lock of tall hair: base centred on x = base at y 58, tip at (tipX, tipY).
 const lock = ([base, tipX, tipY, fill, line]) => `<path d="M${base - 7} 58 Q${base - 14} ${tipY + 18} ${tipX} ${tipY} Q${base + 14} ${tipY + 18} ${base + 7} 58 z" fill="${fill}" stroke="${line}" stroke-width="2" stroke-linejoin="round"/>`;
 
+// Troll hair: ONE mass that grips the whole top of the head and sweeps up to a point, with a wavy
+// edge and strands drawn inside it (not separate locks, which read as grass).
+const TROLL = "M68 66 C60 54 66 46 71 41 C64 32 72 23 80 24 C77 13 88 6 93 11 C95 1 106 -1 109 5 C116 6 122 15 119 23 C127 25 132 35 127 41 C135 47 136 57 132 66 Q100 54 68 66 z";
+const TROLL_L = "M132 66 C140 54 134 46 129 41 C136 32 128 23 120 24 C123 13 112 6 107 11 C105 1 94 -1 91 5 C84 6 78 15 81 23 C73 25 68 35 73 41 C65 47 64 57 68 66 Q100 54 132 66 z";
+const trollHair = (shape, fill, line, light, lean) => `<path d="${shape}" fill="${fill}" stroke="${line}" stroke-width="2.2" stroke-linejoin="round"/>`
+  + `<path d="${shape}" fill="${light}" opacity=".55" transform="translate(${100 + lean} 62) scale(.6 .74) translate(-100 -62)"/>`
+  + stroke(lean > 0 ? "M80 56 C76 42 82 28 94 15 M96 55 C95 40 100 24 105 12 M112 56 C115 44 116 32 112 22 M124 58 C127 50 126 44 123 40" : "M120 56 C124 42 118 28 106 15 M104 55 C105 40 100 24 95 12 M88 56 C85 44 84 32 88 22 M76 58 C73 50 74 44 77 40", line, 1.8)
+  + stroke(lean > 0 ? "M74 50 q-1 -6 3 -11" : "M126 50 q1 -6 -3 -11", "rgba(255,255,255,.75)", 2.4);
+const taller = (art) => `<g transform="translate(100 66) scale(1 1.12) translate(-100 -66)">${art}</g>`;
+
 export const HEAD_WEARS = [
-  // tall, fluffy, upswept hair
+  // tall, upswept troll hair
   { id: "tallpink", name: "솟은 분홍 머리", tr: ["Tall pink hair", "冲天粉色头发"], slot: "head", rare: 2, added: 22,
-    art: `<path d="M76 58 q-4 -20 6 -32 q2 8 6 10 q0 -22 12 -32 q2 12 8 18 q4 -8 3 -14 q14 16 11 30 q4 8 2 20 q-24 -9 -48 0 z" fill="#ff5fa8" stroke="#d63d86" stroke-width="2.2" stroke-linejoin="round"/>` + stroke("M92 49 q-2 -14 4 -26 M107 49 q4 -12 0 -22", "#d63d86", 2) + stroke("M82 44 q0 -6 2 -9", "rgba(255,255,255,.7)", 2.2) },
+    art: taller(trollHair(TROLL, "#ff5fa8", "#d63d86", "#ff9bc9", 4)) },
   { id: "tallsky", name: "솟은 하늘 머리", tr: ["Tall sky hair", "冲天天蓝头发"], slot: "head", rare: 2, added: 22,
-    art: `<path d="M76 58 q-2 -22 8 -34 q6 -14 18 -18 q6 0 4 6 q8 6 12 18 q6 12 6 28 q-24 -9 -48 0 z" fill="#6cc4f5" stroke="#3a94d0" stroke-width="2.2" stroke-linejoin="round"/>` + stroke("M88 50 q0 -16 10 -30 M100 49 q3 -13 1 -25 M112 50 q1 -13 -5 -23", "#3a94d0", 2) + stroke("M82 42 q1 -8 5 -13", "rgba(255,255,255,.7)", 2.2) },
+    art: taller(trollHair(TROLL_L, "#6cc4f5", "#3a94d0", "#aee0fb", -4)) },
   { id: "tallrainbow", name: "무지개 솟은 머리", tr: ["Rainbow hair", "冲天彩虹头发"], slot: "head", rare: 3, added: 22,
-    art: [[82, 80, 24, "#ff6b6b", "#d94a4a"], [118, 120, 24, "#6cb8f5", "#3a8ad0"], [91, 90, 13, "#ffb347", "#e08a1e"], [109, 110, 13, "#7ccf6b", "#4f9a58"], [100, 100, 5, "#ffe066", "#e0b020"]].map(lock).join("") + twinkle(132, 22, 3.4, "#fff") },
+    art: taller(`<path d="${TROLL}" fill="#ff6b6b" stroke="#d94a4a" stroke-width="2.2" stroke-linejoin="round"/>`
+      + [["#ffb347", 0.84], ["#ffe066", 0.68], ["#7ccf6b", 0.52], ["#6cb8f5", 0.36]].map(([fill, k]) => `<path d="${TROLL}" fill="${fill}" transform="translate(102 66) scale(${k}) translate(-100 -66)"/>`).join("")
+      + stroke("M74 50 q-1 -6 3 -11", "rgba(255,255,255,.75)", 2.4)) + twinkle(134, 14, 3.4, "#fff") },
   // hair
   { id: "twinbuns", name: "만두머리", tr: ["Twin buns", "丸子头"], slot: "head", rare: 1, added: 22,
     art: `<g fill="#7a4a2e" stroke="#55301a" stroke-width="2.2"><circle cx="74" cy="49" r="11"/><circle cx="126" cy="49" r="11"/></g>` + hairCap("#7a4a2e", "#55301a") + `<circle cx="81" cy="57" r="2.6" fill="#ff8fb8"/><circle cx="119" cy="57" r="2.6" fill="#ff8fb8"/>` },

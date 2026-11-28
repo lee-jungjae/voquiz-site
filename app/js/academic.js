@@ -6,6 +6,7 @@
 // from the levelled lists in prefill/academic/. They were written and levelled with Claude and
 // checked for form only; they are not a published list. See academic-words.md.
 import { ACADEMIC } from "./academic-data.js";
+import { NOTES } from "./academic-notes.js";
 
 export const FIELDS = [["science", "과학"], ["math", "수학"], ["social", "사회"], ["language", "언어"], ["arts", "예술·기술"]];
 
@@ -16,4 +17,10 @@ export function academicField(dayNumber) {
 // The words of a grade in a field.
 export function academicWords(grade, field) {
   return String(ACADEMIC[Math.min(12, Math.max(3, grade))]?.[field] || "").split(" ").filter(Boolean);
+}
+// What the word means in the field, when it means something else in everyday use ("balance" in maths).
+// Explanations are written in Korean and English only.
+export function fieldNote(field, word, lang) {
+  const note = NOTES[field]?.[String(word || "").toLowerCase()];
+  return note ? note[lang === "ko" ? 0 : 1] : "";
 }

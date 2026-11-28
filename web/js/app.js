@@ -1,35 +1,35 @@
-import { api, DEMO } from "./api.js?v=0.1.28-tp86e6";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp86e6";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp86e6";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp86e6";
-import { cleanEntry } from "./clean.js?v=0.1.28-tp86e6";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp86e6";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp86e6";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp86e6";
-import { initGrow } from "./grow.js?v=0.1.28-tp86e6";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp86e6";
-import { art, artToCss } from "./art.js?v=0.1.28-tp86e6";
-import { academicWords, academicField } from "./academic.js?v=0.1.28-tp86e6";
+import { api, DEMO } from "./api.js?v=0.1.28-tp8jyc";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp8jyc";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp8jyc";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp8jyc";
+import { cleanEntry } from "./clean.js?v=0.1.28-tp8jyc";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp8jyc";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp8jyc";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp8jyc";
+import { initGrow } from "./grow.js?v=0.1.28-tp8jyc";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp8jyc";
+import { art, artToCss } from "./art.js?v=0.1.28-tp8jyc";
+import { academicWords, academicField, fieldNote } from "./academic.js?v=0.1.28-tp8jyc";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.28-tp86e6";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp86e6";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp86e6";
-import { initDesktop } from "./desktop.js?v=0.1.28-tp86e6";
-import { clockNow } from "./clock.js?v=0.1.28-tp86e6";
-import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp86e6";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp86e6";
-import { initDuel } from "./duel.js?v=0.1.28-tp86e6";
-import { initFriends } from "./friends.js?v=0.1.28-tp86e6";
-import { MOTTOS } from "./mottos.js?v=0.1.28-tp86e6";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp86e6";
-import { SIGNATURES } from "./signatures.js?v=0.1.28-tp86e6";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp86e6";
-import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp86e6";
-import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp86e6";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp86e6";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp86e6";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp86e6";
+import { film } from "./film.js?v=0.1.28-tp8jyc";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp8jyc";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp8jyc";
+import { initDesktop } from "./desktop.js?v=0.1.28-tp8jyc";
+import { clockNow } from "./clock.js?v=0.1.28-tp8jyc";
+import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp8jyc";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp8jyc";
+import { initDuel } from "./duel.js?v=0.1.28-tp8jyc";
+import { initFriends } from "./friends.js?v=0.1.28-tp8jyc";
+import { MOTTOS } from "./mottos.js?v=0.1.28-tp8jyc";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp8jyc";
+import { SIGNATURES } from "./signatures.js?v=0.1.28-tp8jyc";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp8jyc";
+import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp8jyc";
+import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp8jyc";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp8jyc";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp8jyc";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp8jyc";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -1660,7 +1660,8 @@ function hero(c, word) {
     !manySenses(c) && !duo && h("div", { class: "cp" }, h("small", null, "⇄"), c.counterpart),
     h("div", { class: "meta" }, [c.pronunciation, !manySenses(c) && !duo && c.part_of_speech].filter(Boolean).join("  ·  "), sayButtons(c)),
     word && levelBar(word), // always here: under the word, above its meanings
-    manySenses(c) ? sensesList(c, word?.term_norm || c.headword)
+    !manySenses(c) && fieldLine(word, c),
+    manySenses(c) ? sensesList(c, word?.term_norm || c.headword, word)
     : duo ? h("div", { class: "duo-rows" }, duoSense(c, { ...(c.senses?.[0] || {}), definition_ko: c.definition_ko, definition_en: c.definition_en, part_of_speech: c.part_of_speech, counterpart: c.counterpart }, true))
     : [
       h("div", { class: "def" }, koFirst()
@@ -1677,9 +1678,19 @@ const manySenses = (c) => Array.isArray(c.senses) && c.senses.filter((sense) => 
 // language and the meaning at a glance; opening a row adds the other language, an example and a
 // way to remember that meaning. The first one starts open.
 const posIn = (label) => { const parts = String(label || "").split("·").map((part) => part.trim()); return (koFirst() ? parts[1] : parts[0]) || parts[0] || ""; };
-function sensesList(c, key) {
+function sensesList(c, key, word) {
   const senses = c.senses.filter((sense) => sense?.definition_ko || sense?.definition_en);
   const wide = WIDE(); // the two languages of each meaning side by side (duoSense)
+  // The word of the day: its subject line, on the meaning it belongs to (opened and brought into
+  // view the first time), or above the meanings when none of them is the subject's.
+  const fieldP = word ? fieldLine(word, c) : null;
+  const fieldAt = fieldP ? fieldSense(senses) : -1;
+  const fieldNew = Boolean(fieldP) && !fieldSeen.has(key);
+  if (fieldNew) {
+    fieldSeen.add(key);
+    if (fieldAt >= 0) { state.openSense[key] = new Set([fieldAt]); duoOpen.set(key, new Set([fieldAt])); }
+    if (fieldAt > 0) setTimeout(() => document.querySelector(".field-note")?.closest("li")?.scrollIntoView({ block: "center", behavior: "smooth" }), 450);
+  }
   const open = wide ? new Set() : (state.openSense[key] ??= new Set([0]));
   const pair = (ko, en) => (koFirst() ? [ko, en] : [en, ko]).filter(Boolean);
   // "동사 2 · 명사 1": what kinds of word this is, at a glance.
@@ -1708,6 +1719,7 @@ function sensesList(c, key) {
         h("b", null, t("뜻 {n}개", { n: senses.length })),
         [...kinds].filter(([kind]) => kind).map(([kind, n]) => h("span", { class: "sense-pos" }, n > 1 ? `${kind} ${n}` : kind)),
         parts.some((part) => part.more.length > 0) && h("button", { class: "link senses-all duo-all", onclick: () => setAll(!allOpen) }, allOpen ? t("모두 접기") : t("모두 펼치기"))),
+      fieldAt < 0 && fieldP,
       h("ol", { class: "senses" }, parts.map(({ top, more }, i) => {
         const isOpen = more.length > 0 && shown.has(i);
         const fresh = isOpen && duoFresh === `${key}|${i}`;
@@ -1715,9 +1727,9 @@ function sensesList(c, key) {
         const toggle = () => { shown.has(i) ? shown.delete(i) : shown.add(i); duoFresh = shown.has(i) ? `${key}|${i}` : ""; render(); };
         // The word and its meaning are the handle too (not while text in them is being selected).
         if (more.length) for (const row of top) { row.classList.add("duo-tap"); row.onclick = () => { if (!String(getSelection())) toggle(); }; }
-        return h("li", { class: `duo-li${isOpen ? " open" : ""}${fresh ? " fresh" : ""}` },
+        return h("li", { class: `duo-li${isOpen ? " open" : ""}${fresh ? " fresh" : ""}${i === fieldAt ? " field-li" : ""}` },
           h("span", { class: "sense-no", "aria-hidden": "true" }, String(i + 1)),
-          h("div", { class: "duo-rows" }, top, isOpen && more),
+          h("div", { class: "duo-rows" }, top, i === fieldAt && fieldP, isOpen && more),
           more.length > 0 && h("button", { class: "duo-toggle", "aria-expanded": String(isOpen), title: isOpen ? t("접기") : t("펼치기"), "aria-label": isOpen ? t("접기") : t("펼치기"), onclick: toggle },
             h("span", null, isOpen ? t("접기") : t("펼치기")), h("i", { "aria-hidden": "true" }, "⌄")));
       })));
@@ -1728,16 +1740,18 @@ function sensesList(c, key) {
       [...kinds].filter(([kind]) => kind).map(([kind, n]) => h("span", { class: "sense-pos" }, n > 1 ? `${kind} ${n}` : kind)),
       h("button", { class: "link senses-all", onclick: () => { state.openSense[key] = open.size === senses.length ? new Set() : new Set(senses.keys()); render(); } },
         open.size === senses.length ? t("모두 접기") : t("모두 펼치기"))),
+    fieldAt < 0 && fieldP,
     h("ol", { class: "senses" }, senses.map((sense, i) => {
       const [first, second] = pair(sense.definition_ko, sense.definition_en);
       const shown = open.has(i);
-      return h("li", { class: shown ? "open" : "" },
+      return h("li", { class: `${shown ? "open" : ""}${i === fieldAt ? " field-li" : ""}` },
         h("button", { class: "sense-row", "aria-expanded": String(shown), onclick: () => { shown ? open.delete(i) : open.add(i); render(); } },
           h("span", { class: "sense-no", "aria-hidden": "true" }, String(i + 1)),
           h("span", { class: "sense-main" },
             h("span", { class: "sense-head" }, sense.part_of_speech && h("span", { class: "sense-pos" }, posIn(sense.part_of_speech)), sense.counterpart && h("b", null, sense.counterpart)),
             h("span", { class: "sense-def" }, first)),
           h("i", { class: "sense-chev", "aria-hidden": "true" }, "⌄")),
+        i === fieldAt && fieldP,
         shown && h("div", { class: "sense-more" },
           second && h("p", { class: "sense-def second" }, second),
           noteBox(sense, i),
@@ -1864,6 +1878,32 @@ function entrySide(word) {
   const content = shownContent(word);
   return entryBlocks(content === word.content ? word : { ...word, content }).filter((el) => el && !el.classList.contains("ex"));
 }
+// The word of the day is a term of a school subject: one line on what it means there, since the
+// entry itself starts from the everyday meaning ("balance" in maths).
+function fieldLine(word, c) {
+  const today = String(dailyWord() || "").toLowerCase();
+  if (!today || ![word?.term_norm, word?.headword, word?.counterpart, c?.headword, c?.counterpart].some((x) => String(x || "").toLowerCase() === today)) return null;
+  const [field, name] = dailyField();
+  const note = fieldNote(field, today, getLang());
+  return note ? h("p", { class: "field-note" }, h("b", null, t("{f}에서는", { f: t(name) })), note) : null;
+}
+// Which of the word's meanings is the subject's one: the meaning that shares the most words with
+// the subject line (at least two), or none. That meaning is shown open, with the line on it.
+const FIELD_SKIP = new Set("that this with from into what when where which their there them they have been being about means mean describes describe used uses something someone thing things more than other such each also very make makes making word words called".split(" "));
+const fieldStems = (text) => new Set(String(text || "").toLowerCase().match(/[a-z]{4,}/g)?.filter((x) => !FIELD_SKIP.has(x)).map((x) => x.slice(0, 5)) || []);
+function fieldSense(senses) {
+  const today = String(dailyWord() || "").toLowerCase();
+  const want = fieldStems(fieldNote(dailyField()[0], today, "en"));
+  want.delete(today.slice(0, 5));
+  let best = -1, most = 1;
+  senses.forEach((sense, i) => {
+    const has = fieldStems(sense.definition_en);
+    const n = [...want].filter((x) => has.has(x)).length;
+    if (n > most) { most = n; best = i; }
+  });
+  return best;
+}
+const fieldSeen = new Set(); // the words whose subject meaning was already opened and brought into view
 function entryCard(word, flat = false) { // flat: one column even in a wide window (beside the word list)
   if (levelOf(word)?.busy && levelOf(word).live) return h("article", { class: "entry" }, levelLive(word));
   const content = shownContent(word);
