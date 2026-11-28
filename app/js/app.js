@@ -1036,13 +1036,13 @@ function weeklyGoalSheet() {
         // The words learned this week, newest first, as chips: what the number is made of.
         learnedNow.length > 0 && h("div", { class: "week-words" },
           h("small", null, t("이번 주 익힌 단어")),
-          h("div", { class: "week-chips" }, learnedNow.slice(0, WEEK_CHIPS).map((w) => h("span", { class: "week-chip" }, w.headword)),
-            learnedNow.length > WEEK_CHIPS && h("span", { class: "week-chip more" }, `+${learnedNow.length - WEEK_CHIPS}`))),
+          h("div", { class: "week-chips" }, learnedNow.slice(0, WEEK_CHIPS).map((w) => h("span", { class: "week-word" }, w.headword)),
+            learnedNow.length > WEEK_CHIPS && h("span", { class: "week-word more" }, `+${learnedNow.length - WEEK_CHIPS}`))),
         // The words missed lately, so the week's look back says what to go over.
         reviewNow.length > 0 && h("div", { class: "week-words review" },
           h("small", null, t("복습할 단어")),
-          h("div", { class: "week-chips" }, reviewNow.slice(0, WEEK_CHIPS).map((w) => h("span", { class: "week-chip" }, w.headword)),
-            reviewNow.length > WEEK_CHIPS && h("span", { class: "week-chip more" }, `+${reviewNow.length - WEEK_CHIPS}`))),
+          h("div", { class: "week-chips" }, reviewNow.slice(0, WEEK_CHIPS).map((w) => h("span", { class: "week-word" }, w.headword)),
+            reviewNow.length > WEEK_CHIPS && h("span", { class: "week-word more" }, `+${reviewNow.length - WEEK_CHIPS}`))),
       ],
       note: t("다음 주 월요일에 새 목표를 정해요."),
       actions: [{ label: done ? t("야호!") : t("힘낼게요!"), kind: "main", run: () => true }],

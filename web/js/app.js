@@ -1,35 +1,35 @@
-import { api, DEMO } from "./api.js?v=0.1.28-tp83ws";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp83ws";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp83ws";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp83ws";
-import { cleanEntry } from "./clean.js?v=0.1.28-tp83ws";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp83ws";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp83ws";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp83ws";
-import { initGrow } from "./grow.js?v=0.1.28-tp83ws";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp83ws";
-import { art, artToCss } from "./art.js?v=0.1.28-tp83ws";
-import { academicWords, academicField } from "./academic.js?v=0.1.28-tp83ws";
+import { api, DEMO } from "./api.js?v=0.1.28-tp85vh";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp85vh";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp85vh";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp85vh";
+import { cleanEntry } from "./clean.js?v=0.1.28-tp85vh";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp85vh";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp85vh";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp85vh";
+import { initGrow } from "./grow.js?v=0.1.28-tp85vh";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp85vh";
+import { art, artToCss } from "./art.js?v=0.1.28-tp85vh";
+import { academicWords, academicField } from "./academic.js?v=0.1.28-tp85vh";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.28-tp83ws";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp83ws";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp83ws";
-import { initDesktop } from "./desktop.js?v=0.1.28-tp83ws";
-import { clockNow } from "./clock.js?v=0.1.28-tp83ws";
-import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp83ws";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp83ws";
-import { initDuel } from "./duel.js?v=0.1.28-tp83ws";
-import { initFriends } from "./friends.js?v=0.1.28-tp83ws";
-import { MOTTOS } from "./mottos.js?v=0.1.28-tp83ws";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp83ws";
-import { SIGNATURES } from "./signatures.js?v=0.1.28-tp83ws";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp83ws";
-import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp83ws";
-import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp83ws";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp83ws";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp83ws";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp83ws";
+import { film } from "./film.js?v=0.1.28-tp85vh";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp85vh";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp85vh";
+import { initDesktop } from "./desktop.js?v=0.1.28-tp85vh";
+import { clockNow } from "./clock.js?v=0.1.28-tp85vh";
+import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp85vh";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp85vh";
+import { initDuel } from "./duel.js?v=0.1.28-tp85vh";
+import { initFriends } from "./friends.js?v=0.1.28-tp85vh";
+import { MOTTOS } from "./mottos.js?v=0.1.28-tp85vh";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp85vh";
+import { SIGNATURES } from "./signatures.js?v=0.1.28-tp85vh";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp85vh";
+import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp85vh";
+import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp85vh";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp85vh";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp85vh";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp85vh";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -1036,13 +1036,13 @@ function weeklyGoalSheet() {
         // The words learned this week, newest first, as chips: what the number is made of.
         learnedNow.length > 0 && h("div", { class: "week-words" },
           h("small", null, t("이번 주 익힌 단어")),
-          h("div", { class: "week-chips" }, learnedNow.slice(0, WEEK_CHIPS).map((w) => h("span", { class: "week-chip" }, w.headword)),
-            learnedNow.length > WEEK_CHIPS && h("span", { class: "week-chip more" }, `+${learnedNow.length - WEEK_CHIPS}`))),
+          h("div", { class: "week-chips" }, learnedNow.slice(0, WEEK_CHIPS).map((w) => h("span", { class: "week-word" }, w.headword)),
+            learnedNow.length > WEEK_CHIPS && h("span", { class: "week-word more" }, `+${learnedNow.length - WEEK_CHIPS}`))),
         // The words missed lately, so the week's look back says what to go over.
         reviewNow.length > 0 && h("div", { class: "week-words review" },
           h("small", null, t("복습할 단어")),
-          h("div", { class: "week-chips" }, reviewNow.slice(0, WEEK_CHIPS).map((w) => h("span", { class: "week-chip" }, w.headword)),
-            reviewNow.length > WEEK_CHIPS && h("span", { class: "week-chip more" }, `+${reviewNow.length - WEEK_CHIPS}`))),
+          h("div", { class: "week-chips" }, reviewNow.slice(0, WEEK_CHIPS).map((w) => h("span", { class: "week-word" }, w.headword)),
+            reviewNow.length > WEEK_CHIPS && h("span", { class: "week-word more" }, `+${reviewNow.length - WEEK_CHIPS}`))),
       ],
       note: t("다음 주 월요일에 새 목표를 정해요."),
       actions: [{ label: done ? t("야호!") : t("힘낼게요!"), kind: "main", run: () => true }],
