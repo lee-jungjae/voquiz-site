@@ -262,7 +262,7 @@ export async function listWords() {
     authed(`/rest/v1/user_words?select=${columns},entry:word_entries(content)&order=last_searched_at.desc&limit=2000`);
   let rows;
   // Newer columns first; a database that has not been migrated that far answers 400.
-  const tries = [`${COLUMNS},discovered,folder,typed_ok,mastered_at`, `${COLUMNS},discovered,folder`, `${COLUMNS},discovered`, COLUMNS];
+  const tries = [`${COLUMNS},discovered,folder,typed_ok,mastered_at,sense_state`, `${COLUMNS},discovered,folder,typed_ok,mastered_at`, `${COLUMNS},discovered,folder`, `${COLUMNS},discovered`, COLUMNS];
   for (const [i, columns] of tries.entries()) {
     try {
       rows = await query(columns);
@@ -277,7 +277,18 @@ export async function listWords() {
 const rowFilter = (termNorm) =>
   `/rest/v1/user_words?user_id=eq.${session.user.id}&term_norm=eq.${encodeURIComponent(termNorm)}`;
 
+let noSenseState = false;
 export async function updateWord(termNorm, patch) {
+  // Before 0026_sense_state.sql the column does not exist: save the rest (the summary of the word).
+  if ("sense_state" in patch) {
+    const { sense_state, ...rest } = patch;
+    if (!noSenseState) {
+      try { return await authed(rowFilter(termNorm), { method: "PATCH", body: patch }); }
+      catch (err) { if (err.status !== 400) throw err; noSenseState = true; }
+    }
+    patch = rest;
+    if (!Object.keys(patch).length) return;
+  }
   try {
     await authed(rowFilter(termNorm), { method: "PATCH", body: patch });
   } catch (err) {

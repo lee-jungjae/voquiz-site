@@ -1586,6 +1586,7 @@ html:lang(en) .segment.four button { font-size: 13px; }
 .badge.sym { padding: 0; width: 18px; height: 18px; display: inline-grid; place-items: center; border-radius: 50%; font-size: 11px; line-height: 1; margin-left: 6px; vertical-align: 2px; }
 .badge.sym.review { color: #b4530a; background: #fdebd3; }
 .badge.sym.learned { color: var(--accent); background: var(--accent-soft); }
+.badge.sym.part { width: auto; padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* ===== streak challenge: stages ===== */
 [data-stage="sprout"] { --stage: #4aa85f; }
@@ -3971,3 +3972,13 @@ b:has(> .coin-i:first-child) > .coin-i { margin: 0; vertical-align: 0; }
 .field-tag { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
 .field-tag .art-i { width: 1.1em; height: 1.1em; }
 .senses li.field-li { border-color: var(--accent); }
+
+/* The review tag of the quiz card opens the list of words waiting for review. */
+button.qz-tag { cursor: pointer; font-family: inherit; }
+button.qz-tag i { font-style: normal; margin-left: 1px; opacity: .6; }
+button.qz-tag:hover { color: var(--text); }
+.review-sheet .review-list { list-style: none; margin: 12px 0; padding: 0; max-height: 38vh; overflow-y: auto; border-radius: 14px; background: var(--surface); }
+.review-sheet .review-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 14px; font-size: 14px; }
+.review-sheet .review-list li + li { border-top: 1px solid var(--border); }
+.review-sheet .review-list span { min-width: 0; color: var(--muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.review-sheet .setting { margin: 0 0 14px; text-align: left; }

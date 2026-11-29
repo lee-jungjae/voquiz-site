@@ -12,6 +12,10 @@ export const setFocus = (value) => put("wb_focus", value);
 export const untimedOn = () => on("wb_untimed");
 export const setUntimed = (value) => put("wb_untimed", value);
 
+// Example-sentence questions (a sentence with the word left out) in the word quiz: off unless turned on.
+export const clozeOn = () => on("wb_cloze");
+export const setCloze = (value) => put("wb_cloze", value);
+
 // The language definitions are read in: "mix" (both, as a bilingual student reads), "ko" or "en".
 export const defLang = () => { const v = localStorage.getItem("wb_deflang"); return v === "ko" || v === "en" ? v : "mix"; };
 export const setDefLang = (value) => localStorage.setItem("wb_deflang", value);

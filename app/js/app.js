@@ -25,12 +25,12 @@ import { MOTTOS } from "./mottos.js";
 import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js";
 import { SIGNATURES } from "./signatures.js";
 import { sfx, soundOn, setSound } from "./sound.js";
-import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js";
 import { tuning, setTuning } from "./tuning.js";
 import { WORD_LISTS } from "./wordlists.js";
 import { WORD_DEFS } from "./worddefs.js";
 import { refreshWords } from "./words-remote.js";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -662,10 +662,13 @@ const quizFee = (questions) => (quizFree() ? 0 : Math.min(questions * QUIZ_FEE, 
 let LEARN_POINTS = 10; // on top of the answer's points, the first time a word is learned
 
 // The most a quiz of this size can pay: every answer right (typed 10, picked 5) plus the all-correct bonus.
-// Lucky bonuses come on top. Mirrors makeQuestions: kinds alternate starting with a choice.
+// Lucky bonuses come on top. Mirrors makeQuestions: two choices, then one typed.
+// Words of the student's grade list stand in as choices while the word book is still small.
+const quizFill = () => gradeList(Math.min(12, Math.max(3, state.user?.grade || 3))).map(([en, ko]) => ({ term_norm: en, content: { headword: en, counterpart: ko } }));
+const quizQuestions = (cards) => makeQuestions(cards, state.words, { cloze: clozeOn(), fill: state.words.length < 4 ? quizFill() : [] });
 function quizMax(questions) {
-  const mixed = state.words.length >= 4;
-  const typed = mixed ? Math.floor(questions / 2) : questions;
+  const mixed = state.words.length >= 4 || quizFill().length >= 3;
+  const typed = mixed ? Math.floor(questions / 3) : questions;
   return typed * 10 + (questions - typed) * 5 + (questions >= 3 ? 20 : 0);
 }
 
@@ -699,7 +702,7 @@ function startQuiz() {
   state.user.quizStarts = quizStarts() + 1;
   api.saveProfile({ quizStarts: state.user.quizStarts }).catch(console.error);
   // Each card becomes a typed question or a multiple-choice one, mixed at random.
-  const questions = makeQuestions(cards, state.words);
+  const questions = quizQuestions(cards);
   state.quiz = { cards, questions, fee, index: 0, phase: "ask", typed: "", correct: false, results: [] };
   state.focus = "answer";
   if (WIDE()) { comboFx(0); stamp(t("시작!"), "go"); }
@@ -738,8 +741,11 @@ function submitAnswer(typed, picked) {
   if (correct) { sfx.right(myShop().character); cheerYard(); } else sfx.wrong();
   if (WIDE()) gameFx(correct, quizRun(quiz), perfect);
   // A word that has just been learned gets the celebration to itself (the points still arrive).
-  const patch = correct && hinted ? { last_reviewed_at: new Date(clockNow()).toISOString() } : applyAnswer(word, correct, !picked);
+  const patch = correct && hinted ? touchPatch(word) : applyAnswer(word, correct, !picked, undefined, quiz.questions[quiz.index].sense);
   const learned = Boolean(patch.mastered_at) && !word.mastered_at;
+  // One meaning of a word with several has just been learned (the word itself not yet).
+  const before = senseProgress(word)?.done ?? 0;
+  quiz.senseDone = !learned && correct && (senseProgress({ ...word, ...patch })?.done ?? 0) > before;
   if (learned) { earned += LEARN_POINTS; quiz.earned += LEARN_POINTS; }
   if (last) {
     const firstEver = !(state.user.plays || []).some((play) => play.k === "q");
@@ -778,7 +784,7 @@ function quizGifts(firstEver) {
 function retryWrong() {
   const cards = state.quiz.results.filter((r) => !r.correct).map((r) => r.word);
   if (!cards.length) return;
-  state.quiz = { cards, questions: makeQuestions(cards, state.words), fee: 0, retry: true, index: 0, phase: "ask", typed: "", correct: false, results: [] };
+  state.quiz = { cards, questions: quizQuestions(cards), fee: 0, retry: true, index: 0, phase: "ask", typed: "", correct: false, results: [] };
   state.focus = "answer";
   startQuestionTimer();
   render();
@@ -2408,8 +2414,9 @@ function dayLabel(day) {
 // Learned words go back into the quizzes: they start again from no right answers.
 function retest(words) {
   for (const word of words) {
-    Object.assign(word, retestPatch());
-    api.updateWord(word.term_norm, retestPatch()).catch(console.error);
+    const patch = retestPatch(word);
+    Object.assign(word, patch);
+    api.updateWord(word.term_norm, patch).catch(console.error);
   }
   toastText(t("{n}개를 다시 퀴즈에 넣었어요.", { n: words.length }));
   render();
@@ -2472,7 +2479,7 @@ function wordRow(w) {
   return h("div", { class: `item${shownNow ? " on" : ""}` },
     h("div", { class: "avatar", "aria-hidden": "true" }, [...w.headword][0].toUpperCase()),
     h("button", { class: "open", onclick: open },
-      h("div", { class: "word" }, w.headword, w.discovered && tag("found", "✦", t("첫 발견")), w.needs_review && tag("review", "↻", t("복습")), isLearned(w) && tag("learned", "✓", t("다 익힘")), grouping && w.folder && h("span", { class: "badge folder" }, w.folder)),
+      h("div", { class: "word" }, w.headword, w.discovered && tag("found", "✦", t("첫 발견")), w.needs_review && tag("review", "↻", t("복습")), isLearned(w) && tag("learned", "✓", t("다 익힘")), !isLearned(w) && senseProgress(w)?.done > 0 && tag("learned part", `${senseProgress(w).done}/${senseProgress(w).all}`, t("익힌 뜻 {a} / {b}", { a: senseProgress(w).done, b: senseProgress(w).all })), grouping && w.folder && h("span", { class: "badge folder" }, w.folder)),
       h("div", { class: `sub${many ? " many" : ""}` }, many ? many.map((meaning, i) => h("span", { class: "mean" }, h("i", { "aria-hidden": "true" }, String(i + 1)), meaning)) : w.content.counterpart, state.filter === "learned" && isLearned(w) && h("small", { class: "learned-on" }, t("{d}에 익힘", { d: new Date(w.mastered_at).toLocaleDateString(locale(), { month: "short", day: "numeric" }) })))),
     grouping && state.confirmDelete !== w.term_norm && h("button", { class: `folder-btn${w.folder ? " on" : ""}`, "aria-label": t("그룹 정하기"), title: t("그룹 정하기"), onclick: () => folderSheet(w) }, icon("folder")),
     // A learned word that has rested long enough can go back into the quizzes, one at a time.
@@ -3304,6 +3311,12 @@ document.addEventListener("keydown", (e) => {
 function quizScope() {
   const scope = state.scope;
   const setScope = (next) => { state.scope = next; render(); };
+  // The words marked for review ride along with every range. When the range alone already fills a
+  // quiz, the student may leave them out of this one (asked in the sheet that lists them).
+  const special = scope.type === "review" || scope.type === "learned";
+  const pile = special ? [] : state.words.filter((w) => !isLearned(w) && w.needs_review);
+  const canSkip = pile.length > 0 && quizPool(state.words, { ...scope, noReview: true }).length >= tuning("quiz").max;
+  if (scope.noReview && !canSkip) delete scope.noReview;
   const inRange = quizPool(state.words, scope).length; // a quiz asks at most tuning("quiz").max of them
   const cards = buildQuizSet(state.words, scope, clockNow(), tuning("quiz").max);
   const review = cards.filter((w) => w.needs_review).length;
@@ -3360,12 +3373,13 @@ function quizScope() {
     : review > 0 && scope.type !== "review" ? t("지난번에 틀린 복습 단어 {n}개 포함", { n: review }) : "";
   // The same in short, for the desktop card: nothing to ask (a line), or what the count holds (tags).
   const empty = cards.length === 0 ? note : "";
-  return { scope, fields, select, picker, custom: fields.slice(1), inline, cards, inRange, review: scope.type !== "review" ? review : 0, note, empty };
+  return { scope, fields, select, picker, custom: fields.slice(1), inline, cards, inRange, pile, canSkip, review: scope.type !== "review" ? review : 0, note, empty };
 }
 const QUIZ_STEPS = () => [
   t("뜻을 보고 단어를 쓰거나 골라요."),
   untimedOn() ? t("시간 제한 없이 천천히 풀어요.") : t("고르는 문제는 {a}초, 쓰는 문제는 {b}초예요.", { a: limitFor(false) / 1000, b: limitFor(true) / 1000 }),
   t("{n}번 연속(쓰기 1번 포함) 맞히면 다 익힌 단어가 되어 퀴즈에서 빠져요.", { n: MASTER_STREAK }),
+  t("뜻이 여러 개인 단어는 주요 뜻(최대 3개)을 하나씩 익혀요."),
 ];
 function quizSetup() {
   const { scope, fields, cards, inRange, review } = quizScope();
@@ -3429,6 +3443,7 @@ function quizAsk() {
   const question = quiz.questions[quiz.index];
   const c = askedContent(word, question); // the meaning this question asks about
   const main = quizMain();
+  const asked = question.sense && !question.extra ? senseState(word, question.sense) : { s: word.streak, r: word.needs_review };
   const cloze = defLang() !== "ko" ? question.cloze : null; // an English sentence with the word left out
   const [first, second] = cloze ? [cloze.text, defLang() === "mix" ? cloze.gloss : ""] : main === "ko" ? [c.definition_ko, c.definition_en] : [c.definition_en, c.definition_ko];
   const shownIn = cloze ? "en" : main; // the language the choices are in
@@ -3445,8 +3460,10 @@ function quizAsk() {
       h("div", { class: "q-label" }, cloze ? t("빈칸에 들어갈 단어는?") : t("이 뜻을 가진 단어는?"),
         question.sense?.part_of_speech && h("span", { class: "sense-pos" }, posIn(question.sense.part_of_speech)),
         // How far this word is from being learned: right answers in a row, and whether one was typed.
-        h("span", { class: `badge${word.needs_review ? "" : " plain"}`, title: t("{n}번 연속(쓰기 1번 포함) 맞히면 다 익힌 단어가 되어 퀴즈에서 빠져요.", { n: MASTER_STREAK }) },
-          `${word.needs_review ? `${t("복습")} ` : ""}${"●".repeat(Math.min(word.streak, MASTER_STREAK))}${"○".repeat(Math.max(0, MASTER_STREAK - word.streak))}${word.typed_ok ? " ✎" : ""}`)),
+        // (For a word with several meanings: of the meaning asked. A meaning beyond the counted ones is practice.)
+        question.extra ? h("span", { class: "badge plain", title: t("주요 뜻이 아니라서 익힘에는 들어가지 않아요.") }, t("연습"))
+        : h("span", { class: `badge${asked.r ? "" : " plain"}`, title: question.sense ? t("주요 뜻마다 {n}번 연속 맞히고, 한 번은 써서 맞히면 다 익힌 단어가 돼요.", { n: MASTER_STREAK }) : t("{n}번 연속(쓰기 1번 포함) 맞히면 다 익힌 단어가 되어 퀴즈에서 빠져요.", { n: MASTER_STREAK }) },
+          `${asked.r ? `${t("복습")} ` : ""}${"●".repeat(Math.min(asked.s, MASTER_STREAK))}${"○".repeat(Math.max(0, MASTER_STREAK - asked.s))}${word.typed_ok ? " ✎" : ""}`)),
       h("p", { class: "q-ko" }, cloze ? first : mask(first || second, c)),
       defLang() === "mix" && second && h("p", { class: "q-en" }, cloze ? second : mask(second, c))),
     question.kind === "choice"
@@ -3491,6 +3508,8 @@ function quizResult() {
   const last = quiz.index + 1 >= quiz.cards.length;
   const mastered = quiz.correct && isLearned(word) && !quiz.recheck;
   const wrongPick = !quiz.correct && quiz.pickedWord;
+  const asked = quiz.questions[quiz.index] || {};
+  const run = asked.sense && !asked.extra ? senseState(word, asked.sense).s : word.streak; // right answers in a row, of the meaning asked
   return [
     quizProgress(),
     h("div", { class: `feedback ${quiz.correct ? "good" : "bad"}`, role: "status", onclick: stopAutoNext },
@@ -3500,7 +3519,8 @@ function quizResult() {
         }))),
       h("div", { class: "art", "aria-hidden": "true" }, reaction(myLook(), quiz.correct ? "cheer" : "comfort")),
       h("div", { class: "fb-title" }, quiz.correct ? pick(CHEERS()) : quiz.timedOut ? t("시간이 다 됐어요!") : pick(COMFORTS())),
-      quiz.correct && word.streak > 1 && h("div", { class: "fb-sub" }, art("fire"), " ", t("{n}번 연속 정답", { n: word.streak })),
+      quiz.correct && !asked.extra && run > 1 && h("div", { class: "fb-sub" }, art("fire"), " ", t("{n}번 연속 정답", { n: run })),
+      quiz.senseDone && h("div", { class: "fb-sub" }, t("이 뜻을 익혔어요! (익힌 뜻 {a} / {b})", { a: senseProgress(word).done, b: senseProgress(word).all })),
       mastered && h("div", { class: "fb-sub" }, t("다 익혔어요! 잊지 않게 가끔 다시 물어볼게요.")),
       quiz.correct && quiz.recheck && isLearned(word) && h("div", { class: "fb-sub" }, t("기억하고 있네요! {d}일 뒤에 다시 확인해요.", { d: reviewGap(word) })),
       // The word picked by mistake, with what it means: the two are told apart at a glance.
@@ -3603,6 +3623,24 @@ const myLook = () => grow().myLook();
 // that there are three to choose from. Each card says what the game is, shows its numbers, and has
 // its own start button (all three on one line). How a game works is one click away. Under the
 // cards: the duels that wait for an answer, and the past ones.
+// The words waiting for review, and (when the range alone fills a quiz) whether this quiz takes them along.
+function reviewSheet() {
+  document.getElementById("sheet")?.remove();
+  const { pile, canSkip, scope } = quizScope();
+  const close = () => el.remove();
+  const title = t("복습 단어 {n}개", { n: pile.length });
+  const el = h("div", { id: "sheet", class: "sheet-wrap", onclick: (e) => { if (e.target === el) close(); } },
+    h("div", { class: "sheet how-sheet review-sheet", role: "dialog", "aria-modal": "true", "aria-label": title },
+      h("h2", null, title),
+      h("p", { class: "small muted" }, t("퀴즈에서 틀린 단어예요. 다시 맞히면 복습에서 빠져요.")),
+      h("ul", { class: "review-list" }, pile.map((w) => h("li", null, h("b", null, w.headword), h("span", null, w.content?.counterpart || "")))),
+      canSkip && h("div", { class: "setting" },
+        h("div", { class: "setting-text" }, h("b", null, t("이번 퀴즈에 포함")), h("small", null, t("범위에 단어가 많아서, 복습 단어를 빼고 풀 수도 있어요."))),
+        h("button", { class: "switch", role: "switch", "aria-checked": String(!scope.noReview), "aria-label": t("이번 퀴즈에 포함"),
+          onclick: () => { state.scope = { ...state.scope, noReview: !state.scope.noReview }; render(); reviewSheet(); } }, h("i", null))),
+      h("button", { class: "btn wide", onclick: close }, t("닫기"))));
+  document.body.append(el);
+}
 function howSheet(title, steps, extra) {
   document.getElementById("sheet")?.remove();
   const close = () => el.remove();
@@ -3670,7 +3708,7 @@ function quizGames() {
         WIDE() ? slot(t("시험 범위"), quiz.picker()) : slot(t("시험 범위"), quiz.picker(), quiz.inline), // the app's own list on every size
         // How many are asked, and (when the range holds more than a quiz asks) out of how many.
         [guideStat(t("문제 수"), t("{n}개", { n: quiz.inRange > quiz.cards.length ? `${quiz.cards.length} / ${quiz.inRange}` : quiz.cards.length })), guideStat(t("쓰는 포인트"), [coin(), `-${quizFee(quiz.cards.length)}`], "use"), guideStat(t("다 맞히면 최대"), [coin(), `+${quizMax(quiz.cards.length)}`], "gain")],
-        [WIDE() && quiz.custom, quiz.empty ? h("p", { class: "qz-note" }, quiz.empty) : quiz.review > 0 && h("p", { class: "qz-tags" }, h("span", { class: "qz-tag" }, "↻ ", t("복습"), " ", h("b", null, String(quiz.review))))],
+        [WIDE() && quiz.custom, quiz.empty ? h("p", { class: "qz-note" }, quiz.empty) : quiz.pile.length > 0 && h("p", { class: "qz-tags" }, h("button", { class: "qz-tag", title: t("복습 단어 보기"), onclick: () => reviewSheet() }, "↻ ", t("복습"), " ", quiz.scope.noReview ? t("제외") : h("b", null, String(quiz.review)), h("i", { "aria-hidden": "true" }, "›")))],
         h("button", { class: "btn with-cost", disabled: quiz.cards.length === 0, onclick: startQuiz }, t("퀴즈 시작"), quiz.cards.length > 0 && h("span", { class: "cost" }, h("i", { "aria-hidden": "true" }, "P"), quizFree() ? freeLeft() : `-${quizFee(quiz.cards.length)}`)),
         QUIZ_STEPS()),
     streak: game("streak", [portrait(host2), h("i", { class: "qz-step s1" }), h("i", { class: "qz-step s2" }), h("i", { class: "qz-step s3" })],
@@ -4163,11 +4201,17 @@ function settingsView() {
       h("div", { class: "setting" },
         h("div", { class: "setting-text" }, h("b", null, t("집중 모드")), h("small", null, t("캐릭터가 돌아다니거나 말을 걸지 않고, 축하 효과도 나오지 않아요. 수업 시간에 켜 두면 좋아요."))),
         h("button", { class: "switch", role: "switch", "aria-checked": String(focusOn()), "aria-label": t("집중 모드"),
-          onclick: () => { setFocus(!focusOn()); document.querySelectorAll(".peek").forEach((el) => el.remove()); render(); } }, h("i", null))),
+          onclick: () => { setFocus(!focusOn()); document.querySelectorAll(".peek").forEach((el) => el.remove()); render(); } }, h("i", null)))),
+    h("section", { class: "block" },
+      h("h3", null, t("퀴즈")),
       h("div", { class: "setting" },
         h("div", { class: "setting-text" }, h("b", null, t("시간 제한 없이 풀기")), h("small", null, t("내 단어 퀴즈에서 시간을 재지 않아요. 연속 도전과 대결은 그대로 시간이 있어요."))),
         h("button", { class: "switch", role: "switch", "aria-checked": String(untimedOn()), "aria-label": t("시간 제한 없이 풀기"),
           onclick: () => { setUntimed(!untimedOn()); render(); } }, h("i", null))),
+      h("div", { class: "setting" },
+        h("div", { class: "setting-text" }, h("b", null, t("예문 빈칸 문제")), h("small", null, t("내 단어 퀴즈에 영어 예문의 빈칸을 채우는 문제가 가끔 나와요."))),
+        h("button", { class: "switch", role: "switch", "aria-checked": String(clozeOn()), "aria-label": t("예문 빈칸 문제"),
+          onclick: () => { setCloze(!clozeOn()); render(); } }, h("i", null))),
       h("div", { class: "setting stack" },
         h("div", { class: "setting-text" }, h("b", null, t("뜻풀이 언어")), h("small", null, t("퀴즈 문제의 뜻풀이를 어떤 언어로 볼지 골라요."))),
         h("div", { class: "chips", role: "group", "aria-label": t("뜻풀이 언어") }, [["mix", t("두 언어")], ["ko", t("한국어만")], ["en", t("영어만")]].map(([id, label]) =>

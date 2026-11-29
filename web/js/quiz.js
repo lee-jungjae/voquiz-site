@@ -1,4 +1,4 @@
-import { clockNow } from "./clock.js?v=0.1.28-tp8ziy";
+import { clockNow } from "./clock.js?v=0.1.29-tp90t1";
 // Quiz rules (no UI, no network).
 // - A quiz covers the words in the chosen range PLUS every word still marked "needs review".
 // - A wrong answer marks the word "needs review" and resets its streak.
@@ -19,7 +19,67 @@ export const reviewGap = (word) => REVIEW_DAYS[Math.min(REVIEW_DAYS.length - 1, 
 export const isRested = (word, now = clockNow()) => isLearned(word) &&
   now - Math.max(new Date(word.mastered_at).getTime(), new Date(word.last_reviewed_at || 0).getTime()) >= reviewGap(word) * DAY;
 // What to save to put a learned word back into the quizzes.
-export const retestPatch = () => ({ mastered_at: null, streak: 0, typed_ok: false });
+export const retestPatch = (word) => ({ mastered_at: null, streak: 0, typed_ok: false, ...(word && coreSenses(word).length ? { sense_state: null } : {}) });
+
+// ---- A word with several meanings is learned meaning by meaning (0.1.29) ----
+// - Its first CORE_SENSES meanings count: each needs MASTER_STREAK right answers in a row.
+// - Typing is asked once for the word (not once for each meaning).
+// - The word is learned when every one of those meanings is, and it has been typed once.
+// - Meanings after those come up now and then as extra questions and change nothing.
+// The record is kept beside the word as sense_state = { at, of: { key: { s, r } } } (s: right
+// answers in a row, r: answered wrong and not cleared yet). The fields of the word itself stay a
+// summary of it (the lowest streak, any review mark), so older versions of the app read on as before.
+// A meaning without a record, and every meaning when an older version answered after the record
+// was written, starts from the summary of the word.
+export const CORE_SENSES = 3;
+const EXTRA_CHANCE = 0.15;
+const meaningsOf = (word) => (word.content?.senses || []).filter((one) => one?.definition_ko || one?.definition_en);
+// A meaning is told by what it says, not by its place, so a rewritten entry does not mix records up.
+export function senseKey(sense) {
+  const text = String(sense?.definition_en || sense?.definition_ko || "").trim().toLowerCase();
+  let n = 5381;
+  for (let i = 0; i < text.length; i++) n = ((n * 33) ^ text.charCodeAt(i)) >>> 0;
+  return n.toString(36);
+}
+// The meanings that count toward learning the word ([] for a word with one meaning).
+export const coreSenses = (word) => { const all = meaningsOf(word); return all.length > 1 ? all.slice(0, CORE_SENSES) : []; };
+const isCore = (word, sense) => coreSenses(word).some((one) => senseKey(one) === senseKey(sense));
+const time = (iso) => (iso ? new Date(iso).getTime() : 0);
+const recordOf = (word) => {
+  const saved = word.sense_state;
+  if (!saved?.of) return null;
+  return time(word.last_reviewed_at) > time(saved.at) + 1000 ? null : saved.of; // an older version answered since
+};
+export function senseState(word, sense) {
+  const saved = recordOf(word)?.[senseKey(sense)];
+  return saved ? { s: saved.s || 0, r: Boolean(saved.r) } : { s: word.streak || 0, r: Boolean(word.needs_review) };
+}
+// An answer that does not count (a hint was used): only the time moves, and the record with it.
+export function touchPatch(word, now = new Date(clockNow())) {
+  const last_reviewed_at = now.toISOString(), of = recordOf(word);
+  return { last_reviewed_at, ...(of ? { sense_state: { at: last_reviewed_at, of } } : {}) };
+}
+// How many of the counted meanings are learned: { done, all } (null for a word with one meaning).
+export function senseProgress(word) {
+  const core = coreSenses(word);
+  if (!core.length) return null;
+  return { done: isLearned(word) ? core.length : core.filter((one) => senseState(word, one).s >= MASTER_STREAK).length, all: core.length };
+}
+// The meaning to ask this time: { sense, extra }.
+function pickSense(word) {
+  const all = meaningsOf(word);
+  if (all.length < 2) return { sense: null, extra: false };
+  const core = all.slice(0, CORE_SENSES), rest = all.slice(CORE_SENSES);
+  if (rest.length && !isLearned(word) && Math.random() < EXTRA_CHANCE) return { sense: rest[Math.floor(Math.random() * rest.length)], extra: true };
+  const states = core.map((sense) => ({ sense, ...senseState(word, sense) }));
+  const open = isLearned(word) ? states : states.filter((one) => one.s < MASTER_STREAK);
+  const from = open.length ? open : states;
+  // One marked for review first, then the one with the fewest right answers.
+  const rank = (one) => (one.r ? -1 : 0) * 100 + one.s;
+  const best = Math.min(...from.map(rank));
+  const ties = from.filter((one) => rank(one) === best);
+  return { sense: ties[Math.floor(Math.random() * ties.length)].sense, extra: false };
+}
 
 // scope: {type:'days', days} | {type:'range', from:'YYYY-MM-DD', to:'YYYY-MM-DD'} | {type:'favorites'} | {type:'all'}
 //        | {type:'review'} = only the words answered wrong and not yet cleared
@@ -46,7 +106,8 @@ export function inScope(word, scope, now = clockNow()) {
 // Every word the range covers. Learned words are left out, except in the check-up of learned words.
 export function quizPool(words, scope, now = clockNow()) {
   if (scope.type === "learned") return words.filter((w) => isRested(w, now));
-  return words.filter((w) => !isLearned(w) && (w.needs_review || inScope(w, scope, now)));
+  // (scope.noReview: only the range itself, without the words marked for review from outside it.)
+  return words.filter((w) => !isLearned(w) && ((w.needs_review && !scope.noReview) || inScope(w, scope, now)));
 }
 
 // The words of one quiz: the range in random order, cut down to `max` when it holds more.
@@ -62,9 +123,28 @@ export function buildQuizSet(words, scope, now = clockNow(), max = Infinity) {
 }
 const DUE_PER_QUIZ = 3;
 
-// Returns the fields to save after one answer.
-export function applyAnswer(word, correct, typed = false, now = new Date(clockNow())) {
+// Returns the fields to save after one answer (`sense`: the meaning that was asked, for a word with several).
+export function applyAnswer(word, correct, typed = false, now = new Date(clockNow()), sense = null) {
   const last_reviewed_at = now.toISOString();
+  const core = sense ? coreSenses(word) : [];
+  if (core.length) {
+    const of = Object.fromEntries(core.map((one) => [senseKey(one), senseState(word, one)]));
+    // A meaning beyond the counted ones: practice only (the record is kept in step with the time).
+    if (!isCore(word, sense)) return { last_reviewed_at, sense_state: { at: last_reviewed_at, of } };
+    const was = of[senseKey(sense)];
+    of[senseKey(sense)] = correct ? { s: was.s + 1, r: was.r && was.s + 1 < MASTER_STREAK } : { s: 0, r: true };
+    const typed_ok = Boolean(word.typed_ok || (correct && typed)); // once for the word
+    const states = Object.values(of);
+    const learned = states.every((one) => one.s >= MASTER_STREAK) && typed_ok;
+    return {
+      streak: Math.min(...states.map((one) => one.s)),
+      typed_ok,
+      needs_review: states.some((one) => one.r),
+      mastered_at: learned ? word.mastered_at || last_reviewed_at : null,
+      last_reviewed_at,
+      sense_state: { at: last_reviewed_at, of },
+    };
+  }
   if (!correct) return { streak: 0, needs_review: true, typed_ok: false, mastered_at: null, last_reviewed_at };
   const streak = word.streak + 1;
   const typed_ok = Boolean(word.typed_ok || typed);
@@ -98,23 +178,25 @@ function shuffled(list) {
 }
 
 // Turns each quiz word into a question: "type" (write the word) or "choice" (pick it from four).
-// Choices need three other words from the student's list; with fewer, every question is typed.
-// Kinds alternate, starting with a choice (the easier kind first), so a quiz of two or more is always a mix.
-// A word with several meanings is asked about one of them, picked at random each time, so that
-// over a few quizzes every meaning comes up (`sense` is null for a word with one meaning).
-export function makeQuestions(cards, pool) {
+// Choices need three other words: from the student's list first, and when it holds fewer, from
+// `fill` (words of the student's grade list, as { term_norm, content: { headword, counterpart } }).
+// Two choices, then one typed (every third question), so a quiz starts with the easier kind.
+// A word with several meanings is asked about one of them: the one furthest from being learned
+// (see pickSense; `sense` is null for a word with one meaning).
+export function makeQuestions(cards, pool, { cloze: withCloze = false, fill = [] } = {}) {
   return cards.map((word, i) => {
-    const senses = (word.content?.senses || []).filter((one) => one?.definition_ko || one?.definition_en);
-    const sense = senses.length > 1 ? senses[Math.floor(Math.random() * senses.length)] : null;
-    const others = pool.filter((w) => w.term_norm !== word.term_norm);
+    const { sense, extra } = pickSense(word);
+    const mine = pool.filter((w) => w.term_norm !== word.term_norm);
+    const taken = new Set([word, ...mine].flatMap((w) => [w.term_norm, w.content?.headword, w.content?.counterpart]).filter(Boolean).map((s) => String(s).toLowerCase()));
+    const others = mine.length >= 3 ? mine : [...mine, ...shuffled(fill.filter((w) => !taken.has(String(w.term_norm).toLowerCase()) && !taken.has(String(w.content.counterpart).toLowerCase()))).slice(0, 3 - mine.length)];
     // One answer away from being learned but never typed yet: this one has to be typed.
-    const mustType = !word.typed_ok && word.streak >= MASTER_STREAK - 1;
-    if (others.length < 3 || i % 2 === 1 || mustType) return { word, kind: "type", sense };
+    const mustType = !extra && !word.typed_ok && (sense ? senseState(word, sense).s : word.streak) >= MASTER_STREAK - 1;
+    if (others.length < 3 || i % 3 === 2 || mustType) return { word, kind: "type", sense, extra };
     const options = shuffled([word, ...shuffled(others).slice(0, 3)]);
-    // Now and then the question is an example sentence with the word left out (when the entry has
+    // With the setting on, now and then the question is an example sentence with the word left out (when the entry has
     // one in English that shows the word, and every choice has a plain English word to show).
-    const cloze = i % 4 === 2 && options.every((o) => englishOf(o.content)) ? clozeOf(word.content, sense) : null;
-    return { word, kind: "choice", sense, options, cloze };
+    const cloze = withCloze && i % 4 === 1 && options.every((o) => englishOf(o.content)) ? clozeOf(word.content, sense) : null;
+    return { word, kind: "choice", sense, extra, options, cloze };
   });
 }
 
