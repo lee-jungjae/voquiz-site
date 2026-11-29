@@ -141,7 +141,7 @@ export function initGrow(c) {
     const got = grant(levelGift(n).gifts);
     c.sfx.cheer(shop().character);
     // points announce themselves (the points pill): one message at a time
-    if (got.some((g) => g.ticket)) c.toastText(t("캡슐 티켓을 받았어요! 상점에서 캡슐을 열어 보세요."));
+    if (got.some((g) => g.ticket)) c.toastText(t("캡슐을 받았어요! 상점에서 열어 보세요."));
     else if (!got.every((g) => g.points)) c.toastText(t("Lv.{n} 선물: {what}", { n, what: got.filter((g) => !g.points).map(giftText).join(", ") }));
     openLevels(true, n);
   }
@@ -274,14 +274,23 @@ export function initGrow(c) {
     const big = badge(lv, at == null ? 0 : progress(), "big", need());
     const el = h("div", { id: "sheet", class: "sheet-wrap", onclick: (e) => { if (e.target === el) close(); } },
       h("div", { class: "sheet lv-sheet", role: "dialog", "aria-modal": "true", "aria-label": t("내 레벨") },
-        h("div", { class: "lv-top" },
-          h("p", { class: "lv-say" }, state.lvSay),
-          // the badge and the character stand together, whatever the width; the rays are behind the badge
-          h("div", { class: "lv-duo" }, big, h("span", { class: "lv-me", "aria-hidden": "true" }, c.portrait(myLook()))),
-          h("p", { class: "small lv-next" }, next ? t("단어 {n}개만 더 익히면 다음 레벨", { n: next - xp() }) : t("최고 레벨!"))),
+        // one row: the badge, what to do next (with a cheer above it), and the character
+        h("div", { class: "lv-head" },
+          // under the badge: the words learned in this level, out of the words it takes
+          h("div", { class: "lv-lvl" }, big, next && h("b", { class: "lv-count", "aria-label": t("단어 {n}개만 더 익히면 다음 레벨", { n: next - xp() }) }, `${xp() - needFor(lv)} / ${next - needFor(lv)}`)),
+          h("div", { class: "lv-info" },
+            h("b", { class: "lv-cheer" }, state.lvSay),
+            h("p", { class: "small lv-next" }, next ? t("단어 {n}개만 더 익히면 다음 레벨", { n: next - xp() }) : t("최고 레벨!"))),
+          h("span", { class: "lv-me", "aria-hidden": "true" }, c.portrait(myLook()))),
         road,
         h("button", { class: "btn wide", onclick: close }, t("닫기"))));
     document.body.append(el);
+    // Only what can be seen moves: the road is long, and the pictures far above and below would
+    // otherwise keep the computer busy for nothing.
+    if (globalThis.IntersectionObserver) {
+      const seen = new IntersectionObserver((all) => { for (const one of all) one.target.classList.toggle("off", !one.isIntersecting); }, { root: road, rootMargin: "80px" });
+      for (const one of road.querySelectorAll(".lv-map-in > i:not(.lv-zone), .lv-tag, .lv-stone")) { one.classList.add("off"); seen.observe(one); }
+    }
     if (at != null) road.scrollTop = at;
     else {   // my stone a little below the middle: the next presents show above, the waiting ones just below
       const goal = () => Math.max(0, yOf(lv) - road.clientHeight * 0.55);
@@ -298,7 +307,7 @@ export function initGrow(c) {
 
   // ----- the capsule machines -----
   const CAPS = [[38, 62, "#ff8fb8", -20], [56, 70, "#ffd84d", 30], [76, 66, "#7fd6c2", -40], [88, 52, "#9aa5ff", 15], [30, 46, "#ffd84d", 50], [48, 48, "#9aa5ff", -10], [66, 48, "#ff8fb8", 70], [58, 30, "#7fd6c2", 20], [78, 34, "#ffd84d", -60], [40, 30, "#ff8fb8", 40]];
-  const capsule = (x, y, colour, turn, cls = "") => `<g class="${cls}" transform="translate(${x} ${y}) rotate(${turn})"><circle r="9" fill="#fff" stroke="${deeper(colour)}" stroke-width="1.1"/><path d="M-9 0 a9 9 0 0 1 18 0 z" fill="${colour}" stroke="${deeper(colour)}" stroke-width="1.1" stroke-linejoin="round"/></g>`;
+  const capsule = (x, y, colour, turn, cls = "") => `<g transform="translate(${x} ${y}) rotate(${turn})"><g class="${cls}"><circle r="9" fill="#fff" stroke="${deeper(colour)}" stroke-width="1.1"/><path d="M-9 0 a9 9 0 0 1 18 0 z" fill="${colour}" stroke="${deeper(colour)}" stroke-width="1.1" stroke-linejoin="round"/></g></g>` // the inner group is the one that moves: the place stays on the outer one;
   const machineArt = (kind, cls = "") => svg("0 0 120 150", `gm ${kind} ${cls}`, gloss(
     (kind === "gold" ? `<g class="gm-aura"><circle cx="60" cy="70" r="86" fill="#ffd84d" opacity=".14"/><circle cx="60" cy="70" r="70" fill="#ffd84d" opacity=".16"/><g class="gm-twinkles">${twinkleArt(-8, 14, 8)}${twinkleArt(126, 4, 9)}${twinkleArt(132, 96, 6)}${twinkleArt(-12, 104, 5)}${twinkleArt(60, -12, 5)}</g></g>` : "") +
     `<ellipse class="gm-shadow" cx="60" cy="145" rx="42" ry="4"/>` +
@@ -524,7 +533,7 @@ export function initGrow(c) {
         kind === "gold" && h("p", { class: "small muted" }, t("스킨, 테마, 스페셜 캐릭터가 들어 있어요.")),
         h("div", { class: "gacha-pays" },
           kind === "basic" && way("hearts", heartArt(), t("하트 {n}개로 열기", { n: HEARTS_FOR_DRAW }), `${Math.min(n, 99)} / ${HEARTS_FOR_DRAW}`),
-          way("ticket", ticketArt(kind), t("{name}으로 열기", { name: t(machine.ticket) }), `×${held[kind]}`),
+          way("ticket", ticketArt(kind), t("받은 캡슐 열기"), `×${held[kind]}`),
           machine.points && way("points", coin(), thingsLeft(kind) ? t("포인트로 열기") : t("모두 모았어요!"), String(machine.points)))));
   }
 

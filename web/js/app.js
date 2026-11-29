@@ -1,36 +1,36 @@
-import { api, DEMO } from "./api.js?v=0.1.29-tp987h";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp987h";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp987h";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp987h";
-import { cleanEntry } from "./clean.js?v=0.1.29-tp987h";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp987h";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp987h";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp987h";
-import { initGrow } from "./grow.js?v=0.1.29-tp987h";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp987h";
-import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.29-tp987h";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp987h";
+import { api, DEMO } from "./api.js?v=0.1.29-tp9922";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp9922";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp9922";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp9922";
+import { cleanEntry } from "./clean.js?v=0.1.29-tp9922";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp9922";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp9922";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp9922";
+import { initGrow } from "./grow.js?v=0.1.29-tp9922";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp9922";
+import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.29-tp9922";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp9922";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.29-tp987h";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp987h";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.29-tp987h";
-import { initDesktop } from "./desktop.js?v=0.1.29-tp987h";
-import { clockNow } from "./clock.js?v=0.1.29-tp987h";
-import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp987h";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp987h";
-import { initDuel } from "./duel.js?v=0.1.29-tp987h";
-import { initFriends } from "./friends.js?v=0.1.29-tp987h";
-import { MOTTOS } from "./mottos.js?v=0.1.29-tp987h";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp987h";
-import { SIGNATURES } from "./signatures.js?v=0.1.29-tp987h";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp987h";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp987h";
-import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp987h";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp987h";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp987h";
-import { refreshWords } from "./words-remote.js?v=0.1.29-tp987h";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp987h";
+import { film } from "./film.js?v=0.1.29-tp9922";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp9922";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.29-tp9922";
+import { initDesktop } from "./desktop.js?v=0.1.29-tp9922";
+import { clockNow } from "./clock.js?v=0.1.29-tp9922";
+import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp9922";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp9922";
+import { initDuel } from "./duel.js?v=0.1.29-tp9922";
+import { initFriends } from "./friends.js?v=0.1.29-tp9922";
+import { MOTTOS } from "./mottos.js?v=0.1.29-tp9922";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp9922";
+import { SIGNATURES } from "./signatures.js?v=0.1.29-tp9922";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp9922";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp9922";
+import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp9922";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9922";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9922";
+import { refreshWords } from "./words-remote.js?v=0.1.29-tp9922";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp9922";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -234,7 +234,7 @@ function openDailyGift() {
           h("small", null, day === pos ? t("오늘") : day === pos + 1 ? t("내일") : String(day)));
       }));
   };
-  const tomorrow = (run) => h("p", { class: "run-next" }, art("spark"), (run + 1) % 7 === 0 ? t("내일 오면 황금 티켓을 받아요!") : (run + 1) % 7 === 3 ? t("내일 오면 캡슐 티켓을 받아요!") : t("내일 오면 보너스 +{p} 더!", { p: runBonus(run + 1) }));
+  const tomorrow = (run) => h("p", { class: "run-next" }, art("spark"), (run + 1) % 7 === 0 ? t("내일 오면 황금 캡슐을 받아요!") : (run + 1) % 7 === 3 ? t("내일 오면 캡슐을 받아요!") : t("내일 오면 보너스 +{p} 더!", { p: runBonus(run + 1) }));
   const runBox = h("div", { class: "run-box" }, h("b", null, t("연속 {n}일", { n: runOf() })), strip(runOf()), tomorrow(runOf()));
   const title = h("h2", null, extra ? t("한 번 더 고르기") : t("오늘의 선물"), extra && h("em", { class: "plus-badge" }, "PLUS"));
   const text = h("p", null, t("상자 하나를 골라요. 안에 든 포인트가 모두 달라요!"));
@@ -265,7 +265,7 @@ function openDailyGift() {
         award(prize, t("오늘의 선물"));
         if (!extra) {
           if (run % 7 === 0) grow().give([{ ticket: "gold", n: 1 }]); // the seventh day in a row: a golden ticket
-          else if (run % 7 === 3) { grow().give([{ ticket: "basic", n: 1 }]); setTimeout(() => toastText(t("연속 3일! 캡슐 티켓을 받았어요.")), 1500); } // the third day: a capsule ticket
+          else if (run % 7 === 3) { grow().give([{ ticket: "basic", n: 1 }]); setTimeout(() => toastText(t("연속 3일! 캡슐을 받았어요.")), 1500); } // the third day: a capsule ticket
           else if (runBonus(run) > 0) setTimeout(() => award(runBonus(run), t("연속 {n}일 보너스", { n: run })), 1500);
         }
         boxes.forEach((box, n) => { box.classList.remove("rock"); box.classList.add(n === i ? "mine" : "other"); });
@@ -278,7 +278,7 @@ function openDailyGift() {
         title.textContent = prize === best && prize >= 100 ? t("대박! +{p}포인트!", { p: prize }) : prize === best ? t("최고의 상자! +{p}포인트!", { p: prize }) : t("+{p}포인트!", { p: prize });
         const again = giftWaiting();
         text.textContent = again ? t("플러스라서 한 번 더 고를 수 있어요!")
-          : !extra && run % 7 === 0 ? t("연속 {n}일! 황금 티켓도 받았어요.", { n: run })
+          : !extra && run % 7 === 0 ? t("연속 {n}일! 황금 캡슐도 받았어요.", { n: run })
             : prize === best ? t("세 상자 중에 가장 큰 선물을 골랐어요!") : t("내일은 어떤 상자를 고를까요?");
         if (again) done.textContent = t("한 번 더 고르기");
         done.hidden = false;
@@ -772,7 +772,7 @@ function quizGifts(firstEver) {
     state.user.firstQuizGift = true;
     api.saveProfile({ firstQuizGift: true }).catch(console.error);
     grow().give([{ ticket: "basic", n: 1 }]);
-    return toastText(t("첫 퀴즈 완료! 캡슐 티켓을 받았어요. 상점에서 열어 보세요."));
+    return toastText(t("첫 퀴즈 완료! 캡슐을 받았어요. 상점에서 열어 보세요."));
   }
   if (state.user.quizHeart !== todayKey()) {
     state.user.quizHeart = todayKey();

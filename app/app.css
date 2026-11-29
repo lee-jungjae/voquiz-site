@@ -4117,3 +4117,64 @@ button.qz-tag:hover { color: var(--text); }
 .lv-stone.on.z1 { --zc: #e0a21a; } .lv-stone.on.z2 { --zc: #3f95d9; } .lv-stone.on.z3 { --zc: #7a6fd0; } .lv-stone.on.z4 { --zc: #e0569a; }
 .lv-stone.on.big { border-color: #e6a700; }
 .lv-stone.on .check-i { background-color: #fff; }
+
+/* The presents on the road are to be seen first, not to blend in: flat colour and a dark outline,
+   as on the other screens. */
+.lv-map .lv-tag.over .gift-b { height: 34px; min-width: 34px; padding: 0 9px; font-size: 13px; font-weight: 900; background: #fff; color: #2e2a47; border: 2.5px solid #2e2a47; box-shadow: 0 3px 0 #2e2a47; }
+.lv-map .lv-tag.over.big .gift-b { background: #ffd84d; color: #2e2a47; border-color: #2e2a47; }
+.lv-map .lv-tag.over .gift-b.item { width: 40px; height: 40px; }
+.lv-map .lv-tag.over .gift-b .coin-i { width: 18px; height: 18px; }
+.lv-tag.over .lv-gifts { gap: 4px; }
+.lv-tag.over::after, .lv-tag.over.big::after { margin-top: 2px; border-width: 7px 6px 0; border-top-color: #2e2a47; filter: none; }
+.lv-map .lv-tag.over.got { opacity: .4; }
+/* The top of the sheet: no turning rays; the badge and the character stand side by side at the
+   same height. */
+.lv-duo::before { display: none; }
+.lv-duo { align-items: center; gap: 12px; }
+.lv-duo .lv-badge.big { width: 92px; height: 92px; }
+.lv-duo .lv-me { width: 122px; }
+.lv-say::after { left: calc(50% + 52px); }
+/* What is out of sight on the road stands still (see openLevels). */
+.lv-map .off, .lv-map .off * { animation-play-state: paused !important; }
+/* While the road of levels is open, the screen behind it (covered by the sheet) stands still, and
+   the dots along the walked road do not march: redrawing that long line every frame is costly. */
+body:has(.lv-sheet) #app * { animation-play-state: paused !important; }
+.lv-path.mid path { animation: none; }
+.lv-tag.over { width: max-content; max-width: 170px; }
+.lv-duo { gap: 0; }
+.lv-duo .lv-me { width: 176px; margin: -16px -26px -12px -18px; }
+.lv-say::after { left: calc(50% + 46px); }
+
+/* The top of the level sheet, in one row: badge, words, character. */
+.lv-head { display: flex; align-items: center; gap: 12px; padding: 2px 2px 10px; }
+.lv-head .lv-badge.big { width: 68px; height: 68px; flex: none; }
+.lv-head .lv-info { flex: 1; min-width: 0; display: grid; gap: 3px; text-align: left; }
+.lv-head .lv-cheer { font-size: 15px; font-weight: 800; line-height: 1.3; color: var(--text); text-wrap: balance; }
+.lv-head .lv-next { margin: 0; color: var(--muted); font-weight: 600; line-height: 1.35; }
+.lv-head .lv-me { flex: none; width: 124px; margin: -14px -18px -10px -22px; animation: none; }
+/* The cheer is what the character says: a speech bubble with its tail toward the character. */
+.lv-head .lv-info { gap: 6px; justify-items: end; }
+.lv-head .lv-cheer { position: relative; justify-self: end; padding: 7px 12px; border-radius: 14px; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 700; text-align: center; }
+.lv-head .lv-cheer::after { content: ""; position: absolute; right: -5px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; background: inherit; rotate: 45deg; border-radius: 2px; }
+.lv-head .lv-next { text-align: right; padding-right: 2px; }
+.lv-head .lv-me { margin-left: -14px; }
+
+/* What opens a capsule machine is shown as the capsule itself (not a ticket): a capsule you were
+   given. The golden one has a star. */
+.tix { width: 1.55em; height: 1.55em; border: 0; border-radius: 0; -webkit-mask: none; mask: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(-18 12 12)'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23fff' stroke='%233b3550' stroke-width='1.8'/%3E%3Cpath d='M2 12 a10 10 0 0 1 20 0 z' fill='%239aa5ff' stroke='%233b3550' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cellipse cx='8' cy='6.6' rx='2.6' ry='1.4' fill='%23fff' opacity='.75' transform='rotate(-30 8 6.6)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.tix.gold { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(-18 12 12)'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23fff7c9' stroke='%233b3550' stroke-width='1.8'/%3E%3Cpath d='M2 12 a10 10 0 0 1 20 0 z' fill='%23ffc21a' stroke='%233b3550' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cellipse cx='8' cy='6.6' rx='2.6' ry='1.4' fill='%23fff' opacity='.75' transform='rotate(-30 8 6.6)'/%3E%3Cpath d='M12 13.6 l1.3 2.600 l2.900 .4 l-2.100 2 l.5 2.900 l-2.600 -1.400 l-2.600 1.400 l.5 -2.900 l-2.100 -2 l2.900 -.4 z' fill='%23ffc21a' stroke='%233b3550' stroke-width='1.100' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.lv-map .lv-tag.over .gift-b .tix { font-size: 16px; }
+.lv-head .lv-lvl { flex: none; display: grid; justify-items: center; gap: 3px; }
+.lv-head .lv-count { padding: 1px 9px; border-radius: 99px; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.5; }
+/* The capsules in a machine are not still: a few at a time give a little hop and a turn, in three
+   groups one after another. A machine that can be opened now is livelier. (translate/rotate, so
+   the place each capsule is drawn at stays.) */
+.gm .gm-cap { transform-box: fill-box; transform-origin: center; animation: cap-hop 4.8s ease-in-out infinite; }
+.gm .gm-cap.c1 { animation-delay: -1.6s; animation-name: cap-hop-b; }
+.gm .gm-cap.c2 { animation-delay: -3.2s; }
+.gacha.ready .gm .gm-cap { animation-duration: 2.4s; }
+.gacha.ready .gm .gm-cap.c1 { animation-delay: -.8s; }
+.gacha.ready .gm .gm-cap.c2 { animation-delay: -1.6s; }
+@keyframes cap-hop { 0%, 62%, 100% { translate: 0 0; rotate: 0deg; } 72% { translate: 1px -5px; rotate: 16deg; } 82% { translate: 0 1px; rotate: 22deg; } 90% { translate: 0 -1.5px; rotate: 8deg; } }
+@keyframes cap-hop-b { 0%, 62%, 100% { translate: 0 0; rotate: 0deg; } 72% { translate: -1.5px -4px; rotate: -18deg; } 82% { translate: 0 1px; rotate: -24deg; } 90% { translate: 0 -1px; rotate: -8deg; } }
+@media (prefers-reduced-motion: reduce) { .gm .gm-cap { animation: none !important; } }
