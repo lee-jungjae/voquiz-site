@@ -1761,6 +1761,14 @@ button.points .dot { position: absolute; top: -4px; right: -4px; min-width: 16px
 /* the screens it sits on: the film on top, the rest in the middle of what is left */
 .step.with-film { justify-content: flex-start; gap: 0; padding: 14px 16px 22px; overflow-y: auto; }
 .after-film { margin: auto 0; padding: 22px 12px 4px; display: flex; flex-direction: column; gap: 16px; }
+/* the film and the choice are one group, in the middle of the screen, close together */
+.lang-step > :first-child, .login-step > :first-child { margin: auto 0 0; }
+/* What follows the film is given one fixed height on both first screens (the language step and the
+   login after it), whatever it holds: so the film is at the same place on both. */
+.after-film.film-foot { flex: none; height: 172px; margin: 0 0 auto; padding: 26px 12px 0; justify-content: flex-start; }
+.after-film.film-foot > .btn { margin-top: auto; flex: none; } /* the button at the foot of it, at the same height on both */
+.after-film.lang-foot { gap: 10px; }
+.step .lang-word { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); text-align: center; }
 .with-film .langs { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 2px; }
 .with-film .langs button { padding: 14px 4px; font-size: 16px; }
 .langs button[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -2694,6 +2702,11 @@ nav button.gulp svg { animation: tab-gulp .38s ease-out; }
 .gift-heart.sent, .gift-heart:disabled { background: var(--surface); color: var(--muted); font-weight: 600; cursor: default; }
 .gift-heart.sent i, .gift-heart:disabled i { animation: none; opacity: .6; }
 @keyframes gift-beat { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.22); } 24% { transform: scale(1); } 36% { transform: scale(1.14); } 48% { transform: scale(1); } }
+.duel-row.gift.take { flex-wrap: wrap; row-gap: 8px; }
+.duel-row.gift.take .who { flex: 1 1 96px; }
+.duel-row.gift.take .who > span { overflow-wrap: anywhere; }
+.gift-acts { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.gift-acts > * { flex: none; }
 .gift-mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #ffe3ec; color: #d6336c; font-size: 14px; }
 .gift-points { flex: none; color: #d6336c; font-variant-numeric: tabular-nums; }
 .duel-row.hot.gift { border-color: #f3a6bd; background: #fff5f8; }
@@ -2798,6 +2811,28 @@ nav button.gulp svg { animation: tab-gulp .38s ease-out; }
   .qz-slot.custom .qz-custom.dates input { position: relative; flex: 1; width: 0; padding: 7px 4px; text-align: center; }
   .qz-slot.custom .qz-custom.dates input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
   .qz-slot.custom select { width: 24px; max-width: none; padding-left: 0; padding-right: 0; text-indent: 40px; }
+  /* The range is chosen from the app's own list here too (not the browser's). */
+  .pick { position: relative; min-width: 0; }
+  .pick-button { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 8px 6px 8px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--text); text-align: right; }
+  .pick.open .pick-button { background: var(--surface); }
+  .pick-button span { min-width: 0; line-height: 1.25; }
+  .pick-button i { flex: none; font-style: normal; font-size: 10px; color: var(--muted); transition: transform .15s; }
+  .pick.open .pick-button i { transform: rotate(180deg); }
+  .pick-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; display: grid; gap: 2px; width: max-content; min-width: 100%; max-width: min(300px, 78vw); max-height: 60vh; overflow-y: auto; padding: 6px; border-radius: 16px; background: var(--bg); box-shadow: 0 10px 30px rgba(0, 0, 0, .16), 0 0 0 1px rgba(0, 0, 0, .05); animation: rise .16s both; }
+  .pick-menu button { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 500; color: var(--text); text-align: left; }
+  .pick-menu button:hover { background: var(--surface); }
+  .pick-menu button[aria-selected="true"] { font-weight: 700; }
+  .pick-menu button i { flex: none; font-style: normal; font-size: 12px; }
+  .pick-menu h6 { margin: 8px 12px 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .pick-menu h6:first-child { margin-top: 4px; }
+  .grade-pick .pick-button { height: 32px; padding: 0 8px 0 12px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); font-size: 12px; font-weight: 700; }
+  .grade-pick .pick.open .pick-button { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--text); }
+  .grade-pick .pick-menu { max-height: 46vh; }
+  .qz-slot .pick { flex: none; max-width: 62%; }
+  .qz-slot.custom .pick { max-width: none; }
+  .qz-slot.custom .pick-button { padding: 8px 6px; }
+  .qz-slot.custom .pick-button span { display: none; }
+  .qz-game:has(.pick.open) { position: relative; z-index: 5; }
   .qz-pips { flex: none; display: inline-flex; align-items: center; gap: 8px; padding-right: 6px; }
   .qz-pips .pips { display: flex; gap: 3px; }
   .qz-pips .pips i { width: 9px; height: 16px; border-radius: 4px; background: var(--border); }
@@ -3359,7 +3394,11 @@ html[data-concept="space"] .use b, html[data-concept="night"] .use b { color: #f
 .gachas .gacha-pay .heart-i { font-size: 18px; }
 .gachas .gacha-pay .tix { font-size: 12px; }
 .gachas .gacha-pay .coin-i { width: 18px; height: 18px; }
-@media (min-width: 860px) { .dk .gachas { max-width: 620px; } .dk .gachas .gacha-stage { width: 150px; } }
+/* the two machines line up: name and machine at the same height in both, whatever is written under
+   them (the spare room goes above the buttons, which sit at the foot) */
+.gachas .gacha { grid-template-rows: auto auto 1fr; align-content: start; }
+.gachas .gacha-main { align-self: stretch; }
+@media (min-width: 860px) { .dk .gachas { max-width: 620px; margin-left: auto; margin-right: auto; } .dk .gachas .gacha-stage { width: 150px; } }
 
 /* ----- the road of levels: the scenery of each land, and what moves ----- */
 .lv-top { position: relative; isolation: isolate; padding-top: 6px; }
@@ -3611,6 +3650,11 @@ html[data-font] body, html[data-font] body *:not(.font-sample):not(.font-sample 
 .next-i { display: block; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--i-next) center / contain no-repeat; mask: var(--i-next) center / contain no-repeat; }
 .dw-skip { display: grid; place-items: center; width: 40px; padding: 0; border-radius: 14px; }
 .dw-skip:active .next-i { rotate: 180deg; transition: rotate .25s; }
+.dw-skip.dw-close { font-size: 20px; font-weight: 500; line-height: 1; }
+.dw-text small em { letter-spacing: .01em; font-size: 10px; white-space: nowrap; }
+.daily-word .dw-got { padding: 2px 7px 2px 5px; gap: 2px; }
+.daily-word .dw-text { gap: 2px 4px; }
+.daily-word .dw-main { gap: 6px; }
 .dw-text b { text-overflow: clip; } /* the word is always whole: it wraps, it is never cut */
 
 /* the two themes a level gives */
@@ -3706,6 +3750,10 @@ html[data-concept="aurora"] .use b { color: #f08a7a; }
 .try-skins { order: -1; flex: 0 0 100%; display: flex; justify-content: center; gap: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--border); }
 .try-skin { width: 46px; height: 46px; border-radius: 14px; border: 2px solid transparent; background: var(--surface); display: grid; place-items: center; padding: 0; }
 .try-skin .mascot { width: 40px; }
+.try-skin { position: relative; }
+.try-skin.locked .mascot { opacity: .55; }
+.try-skin.locked .lock-i { position: absolute; right: -4px; bottom: -4px; margin: 0; width: 18px; height: 18px; padding: 3px; box-sizing: border-box; border-radius: 50%; background-color: var(--bg); color: var(--muted); font-size: 12px; -webkit-mask: none; mask: none; background-image: none; }
+.try-skin.locked .lock-i::before { content: ""; display: block; width: 100%; height: 100%; background: currentColor; -webkit-mask: var(--i-lock) center / contain no-repeat; mask: var(--i-lock) center / contain no-repeat; }
 .try-skin[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
 
 /* Try-on, big (0.1.28): a character, a skin or a prop is shown large in a sheet at the bottom. */

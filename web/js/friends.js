@@ -185,8 +185,9 @@ export function initFriends(c) {
     const first = incoming()[0], gift = waiting()[0];
     if (!first && !gift) return null;
     return h("div", { class: "duel-banners" },
-      // A gift from a friend: pressing it collects it (and every other one that waits).
-      gift && h("button", { class: "duel-banner gift", onclick: () => collect() },
+      // A gift from a friend: pressing it goes to where the hearts are taken (the friends page's
+      // gifts tab), so the student sees who sent them and can send one back.
+      gift && h("button", { class: "duel-banner gift", onclick: () => { ui.sharing = null; ui.tab = "gifts"; if (state.tab !== "friends") c.openPage("friends"); else c.render(); } },
         h("span", { class: "duel-vs", "aria-hidden": "true" }, h("i", { class: "heart-i" })),
         h("span", { class: "duel-text" },
           h("b", null, t("{name}의 하트가 왔어요", { name: who(gift.from) })),
@@ -326,15 +327,17 @@ export function initFriends(c) {
         // Each friend's hearts are an item of their own: taken, or taken with one sent back.
         waiting().length > 1 && h("div", { class: "gift-all" },
           h("button", { class: "mini", disabled: ui.busy, onclick: () => collect(null, false) }, t("모두 받기")),
-          h("button", { class: "mini buy", disabled: ui.busy, onclick: () => collect(null, true) }, h("i", { class: "heart-i", "aria-hidden": "true" }), t("모두 받고 보내기"))),
+          h("button", { class: "gift-heart", disabled: ui.busy, onclick: () => collect(null, true) }, h("i", { class: "heart-i", "aria-hidden": "true" }), t("모두 받고 보내기"))),
         waiting().length > 0
           ? byFriend().map(({ from, n }) => {
               const friend = friends.find((f) => f.other.id === from.id);
               return h("div", { class: "duel-row hot gift take" },
                 h("span", { class: "gift-mark", "aria-hidden": "true" }, h("i", { class: "heart-i" })),
                 h("span", { class: "who" }, h("span", null, named(from), n > 1 && ` ×${n}`, fresh())),
-                h("button", { class: "mini", disabled: ui.busy, onclick: () => collect(from.id, false) }, t("받기")),
-                friend && !given(friend) && h("button", { class: "mini buy", disabled: ui.busy, onclick: () => collect(from.id, true) }, h("i", { class: "heart-i", "aria-hidden": "true" }), t("받고 보내기")));
+                // the two ways to take it stay side by side: together on the name's line, or together under it
+                h("span", { class: "gift-acts" },
+                  h("button", { class: "mini", disabled: ui.busy, onclick: () => collect(from.id, false) }, t("받기")),
+                  friend && !given(friend) && h("button", { class: "gift-heart", disabled: ui.busy, onclick: () => collect(from.id, true) }, h("i", { class: "heart-i", "aria-hidden": "true" }), t("받고 보내기"))));
             })
           : h("div", { class: "empty small" }, t("받을 하트가 없어요."))),
       h("section", { class: "duel-list" },

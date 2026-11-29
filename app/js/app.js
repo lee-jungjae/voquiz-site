@@ -657,6 +657,7 @@ let QUIZ_FEE = 3;
 let FREE_QUIZZES = 3;
 const quizStarts = () => state.user.quizStarts ?? ((state.user.plays || []).some((play) => play.k === "q") ? FREE_QUIZZES : 0);
 const quizFree = () => quizStarts() < FREE_QUIZZES;
+const freeLeft = () => t("무료 {n}번 남음", { n: FREE_QUIZZES - quizStarts() });
 const quizFee = (questions) => (quizFree() ? 0 : Math.min(questions * QUIZ_FEE, state.user.points || 0));
 let LEARN_POINTS = 10; // on top of the answer's points, the first time a word is learned
 
@@ -940,17 +941,22 @@ function passDailyWord() {
   render();
 }
 // Right under the word box: the word, what looking it up pays, and a way to pass it over.
+const DW_HIDE = "wb_dw_hide"; // the day the finished card was put away
 function dailyWordCard() {
   const word = dailyWord();
   if (!word || !state.user?.grade) return null;
   const done = dailyWordDone();
+  // Once it has been looked up the card stays as the day's record ("done for today"), and can be
+  // put away until tomorrow's word.
+  if (done && localStorage.getItem(DW_HIDE) === todayKey()) return null;
   return h("div", { class: `daily-word${done ? " done" : ""}` },
     h("button", { class: "dw-main", title: t("오늘의 단어 찾아보기"), onclick: () => search(word) },
       art("cap"),
-      h("span", { class: "dw-text" }, h("small", null, h("em", null, "ACADEMIC"), t("오늘의 아카데믹 단어")), h("i", { class: "dw-field" }, t(dailyField()[1])), h("b", null, word)),
-      done ? h("span", { class: "dw-got" }, h("i", { class: "check-i", "aria-hidden": "true" }), t("받았어요"))
+      h("span", { class: "dw-text" }, h("small", null, h("em", null, t("오늘의 학습 단어")), t("오늘의 아카데믹 단어")), h("i", { class: "dw-field" }, t(dailyField()[1])), h("b", null, word)),
+      done ? h("span", { class: "dw-got" }, h("i", { class: "check-i", "aria-hidden": "true" }), t("오늘 완료"))
         : h("span", { class: "dw-pay" }, h("i", { class: "coin-i", "aria-hidden": "true" }, "P"), `+${DAILY_WORD_POINTS}`)),
-    !done && h("button", { class: "dw-skip", title: t("다른 단어로 넘기기"), "aria-label": t("다른 단어로 넘기기"), onclick: passDailyWord }, h("i", { class: "next-i", "aria-hidden": "true" })));
+    done ? h("button", { class: "dw-skip dw-close", title: t("내일까지 숨기기"), "aria-label": t("내일까지 숨기기"), onclick: () => { localStorage.setItem(DW_HIDE, todayKey()); render(); } }, "×")
+      : h("button", { class: "dw-skip", title: t("다른 단어로 넘기기"), "aria-label": t("다른 단어로 넘기기"), onclick: passDailyWord }, h("i", { class: "next-i", "aria-hidden": "true" })));
 }
 // The evening before the week closes (Saturday, Sunday): what is still within reach.
 function eveLine() {
@@ -3377,7 +3383,7 @@ function quizSetup() {
     h("p", { class: "small muted center", id: "quiz-count" },
       cards.length === 0 ? (scope.type === "review" ? t("지금은 틀린 단어가 없어요!") : t("이 범위에는 단어가 없어요. 범위를 바꿔 보세요."))
         : review > 0 && scope.type !== "review" ? t("지난번에 틀린 복습 단어 {n}개 포함", { n: review }) : ""),
-    h("p", { class: "act" }, h("button", { class: "btn wide with-cost", disabled: cards.length === 0, onclick: startQuiz }, t("퀴즈 시작"), cards.length > 0 && h("span", { class: "cost" }, h("i", { "aria-hidden": "true" }, "P"), quizFree() ? t("무료") : `-${quizFee(cards.length)}`))),
+    h("p", { class: "act" }, h("button", { class: "btn wide with-cost", disabled: cards.length === 0, onclick: startQuiz }, t("퀴즈 시작"), cards.length > 0 && h("span", { class: "cost" }, h("i", { "aria-hidden": "true" }, "P"), quizFree() ? freeLeft() : `-${quizFee(cards.length)}`))),
   ];
 }
 
@@ -3661,11 +3667,11 @@ function quizGames() {
   return {
     review: game("review", [portrait(host1), h("i", { class: "qz-tile a" }, "A"), h("i", { class: "qz-tile b" }, "가")],
         t("단어장 퀴즈"), t("내가 찾은 단어로 풀어요."),
-        WIDE() ? slot(t("시험 범위"), quiz.picker()) : slot(t("시험 범위"), quiz.select, quiz.inline), // a phone keeps the browser's own list
+        WIDE() ? slot(t("시험 범위"), quiz.picker()) : slot(t("시험 범위"), quiz.picker(), quiz.inline), // the app's own list on every size
         // How many are asked, and (when the range holds more than a quiz asks) out of how many.
         [guideStat(t("문제 수"), t("{n}개", { n: quiz.inRange > quiz.cards.length ? `${quiz.cards.length} / ${quiz.inRange}` : quiz.cards.length })), guideStat(t("쓰는 포인트"), [coin(), `-${quizFee(quiz.cards.length)}`], "use"), guideStat(t("다 맞히면 최대"), [coin(), `+${quizMax(quiz.cards.length)}`], "gain")],
         [WIDE() && quiz.custom, quiz.empty ? h("p", { class: "qz-note" }, quiz.empty) : quiz.review > 0 && h("p", { class: "qz-tags" }, h("span", { class: "qz-tag" }, "↻ ", t("복습"), " ", h("b", null, String(quiz.review))))],
-        h("button", { class: "btn with-cost", disabled: quiz.cards.length === 0, onclick: startQuiz }, t("퀴즈 시작"), quiz.cards.length > 0 && h("span", { class: "cost" }, h("i", { "aria-hidden": "true" }, "P"), quizFree() ? t("무료") : `-${quizFee(quiz.cards.length)}`)),
+        h("button", { class: "btn with-cost", disabled: quiz.cards.length === 0, onclick: startQuiz }, t("퀴즈 시작"), quiz.cards.length > 0 && h("span", { class: "cost" }, h("i", { "aria-hidden": "true" }, "P"), quizFree() ? freeLeft() : `-${quizFee(quiz.cards.length)}`)),
         QUIZ_STEPS()),
     streak: game("streak", [portrait(host2), h("i", { class: "qz-step s1" }), h("i", { class: "qz-step s2" }), h("i", { class: "qz-step s3" })],
         t("연속 도전"), t("틀릴 때까지 이어져요."),
@@ -3738,10 +3744,12 @@ const GRADES = Array.from({ length: 10 }, (_, i) => i + 3);
 // in that language; "선택" settles it.
 function languageStep() {
   const picked = state.langPick;
-  return h("div", { class: "step with-film" },
+  return h("div", { class: "step with-film lang-step" },
     film(),
-    h("div", { class: "after-film" },
-      h("h1", null, "언어 · Language · 语言"),
+    // The film is the one thing to look at, in the middle of what is left of the screen; the
+    // choice waits at the foot, with one short line asking for it.
+    h("div", { class: "after-film lang-foot film-foot" },
+      h("p", { class: "lang-word" }, t("언어를 선택해 주세요")),
       h("div", { class: "langs", role: "radiogroup" },
         LANGS.map(([id, label]) => h("button", { role: "radio", "aria-checked": String(id === picked), onclick: () => { state.langPick = id; tryLang(id); render(); } }, label))),
       h("button", { class: "btn", onclick: () => { setLang(picked); render(); } }, t("선택"))));
@@ -3804,10 +3812,15 @@ function tryBar() {
   if (!item) return null;
   const key = on.kind === "skin" ? on.id : `${on.kind}:${on.id}`;
   const owned = (list && item.cost === 0 && !item.earn) || shop.owned.includes(key);
+  // A character is looked at in one of its skins: that skin is a thing of its own, which the
+  // student may not have. Then the bar says how it is got, not "apply" (which would not put it on).
+  const tried = on.kind === "character" && on.skin ? SKINS.find((x) => x.of === on.id && x.id === on.skin) : null;
+  const hasSkin = (skin) => shop.owned.includes(skinKey(skin));
   const lock = () => h("i", { class: "lock-i", "aria-hidden": "true" });
-  const how = owned
+  const how = tried && !hasSkin(tried) ? h("span", { class: "tagline earn" }, lock(), tried.level ? t("Lv.{n} 선물", { n: tried.level }) : t("캡슐 전용"))
+    : owned
     ? list
-      ? h("button", { class: "mini buy", onclick: () => { if (on.kind === "character") sfx.chirp(item.id); saveShop({ ...shop, [on.kind]: item.id, ...(on.kind === "theme" || on.kind === "bg" ? { concept: "basic" } : {}) }); } }, t("적용하기"))
+      ? h("button", { class: "mini buy", onclick: () => { if (on.kind === "character") sfx.chirp(item.id); saveShop({ ...shop, [on.kind]: item.id, ...(tried ? { skin: { ...(shop.skin || {}), [item.id]: tried.id } } : {}), ...(on.kind === "theme" || on.kind === "bg" ? { concept: "basic" } : {}) }); } }, t("적용하기"))
       : h("span", { class: "tagline" }, t("가지고 있어요"))
     : on.kind === "wear" && !wearSpecial(item) ? h("button", { class: "mini buy", disabled: points < wearCost(item), title: points < wearCost(item) ? t("포인트 부족") : null, onclick: () => grow().buyWear(item) },
         h("i", { class: "coin-i", "aria-hidden": "true" }, "P"), `${wearCost(item)} · `, points < wearCost(item) ? t("{n}포인트 더 필요", { n: wearCost(item) - points }) : t("사기"))
@@ -3826,9 +3839,9 @@ function tryBar() {
     // A character's skins can be looked at before it is bought: the plain look, then its three skins.
     on.kind === "character" && h("div", { class: "try-skins", role: "group", "aria-label": t("스킨") },
       [null, ...SKINS.filter((x) => x.of === on.id)].map((skin) => h("button", {
-        class: "try-skin", "aria-pressed": String((on.skin || null) === (skin?.id || null)), title: skin ? skinName(skin, t) : t("기본 모습"),
+        class: `try-skin${skin && !hasSkin(skin) ? " locked" : ""}`, "aria-pressed": String((on.skin || null) === (skin?.id || null)), title: skin ? skinName(skin, t) : t("기본 모습"),
         onclick: () => { state.tryOn = { ...on, skin: skin?.id }; render(); },
-      }, portrait(lookOf(on.id, skin?.id || ""))))),
+      }, portrait(lookOf(on.id, skin?.id || "")), skin && !hasSkin(skin) && h("i", { class: "lock-i", "aria-hidden": "true" })))),
     how,
     h("button", { class: "mini", onclick: () => { state.tryOn = null; render(); } }, t("그만 보기")));
 }
@@ -4143,7 +4156,7 @@ function settingsView() {
       h("div", { class: "pref-row" },
         h("div", { class: "chips", role: "group", "aria-label": t("언어") }, LANGS.map(([id, label]) =>
           h("button", { class: "chip", "aria-pressed": String(getLang() === id), onclick: () => { setLang(id); render(); } }, label))),
-        WIDE() ? h("div", { class: "grade-pick" }, t("학년"), gradeMenu()) : h("label", { class: "grade-pick" }, t("학년"), grade))),
+        h("div", { class: "grade-pick" }, t("학년"), gradeMenu()))),
     plansOn() && plusSection(),
     h("section", { class: "block" },
       h("h3", null, t("학습")),
@@ -4326,11 +4339,13 @@ function loginView() {
             value: typedCode(), placeholder: t("초대 코드 6자리"), "aria-label": t("초대 코드 6자리") }),
           h("button", { class: "btn ghost", disabled: state.busy }, t("초대 코드로 가입하기"))),
         h("small", null, t("친구에게 받은 초대 코드를 넣으면 Google 로그인 뒤에 바로 가입돼요.")))));
-  return h("div", { class: "step splash with-film" },
+  // The film and the button stand exactly where they stood on the language step before it, so the
+  // screen does not jump. The name's story plays over it once a day (not as a logo in the screen).
+  introOnce();
+  return h("div", { class: "step splash with-film login-step" },
     film(),
-    h("div", { class: "after-film" },
-      h("h1", { class: "brand" }, introBrand()),
-      h("p", null, t("한국어와 영어, 두 언어로 단어를 쉽게 익혀요.")),
+    h("div", { class: "after-film film-foot" },
+      h("p", { class: "lang-word" }, t("한국어와 영어, 두 언어로 단어를 쉽게 익혀요.")),
       h("button", { class: "btn", disabled: state.busy, onclick: signIn }, DEMO ? t("데모로 시작하기") : t("Google 계정으로 로그인")),
       noticeBox()));
 }
@@ -4550,7 +4565,7 @@ function render() {
   const banner = DEMO && h("div", { class: "banner" }, t("데모 모드 · 이 브라우저에만 저장돼요"));
 
   if (!hasChosenLang() && !state.langPick) { state.langPick = "en"; tryLang("en"); } // the first-run step starts on English
-  if (!hasChosenLang()) app.replaceChildren(languageStep());
+  if (!hasChosenLang()) { app.replaceChildren(languageStep()); introOnce(); } // a first install opens with the name's story, like every other way in
   else if (state.update === "force") app.replaceChildren(updateGate());
   else if (!state.user) app.replaceChildren(...[urgentBand(), loginView()].filter(Boolean));
   else if (state.member === undefined) app.replaceChildren(h("div", { class: "step splash" }, h("div", { class: "big-logo art", "aria-hidden": "true" }, logoIcon(76)), h("p", { class: "muted" }, t("확인하는 중…"))));
