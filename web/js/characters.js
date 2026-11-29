@@ -9,8 +9,8 @@
 //   tiles   the three things it juggles    noLegs          it floats
 //   group   the grades it was designed for (anyone may buy any)   vibe  its personality
 // Names, groups and vibes are Korean keys for i18n.
-import { MORE_CHARACTERS } from "./characters-more.js?v=0.1.29-tp96cu";
-import { WEARS, skinById, addSkins } from "./goods.js?v=0.1.29-tp96cu";
+import { MORE_CHARACTERS } from "./characters-more.js?v=0.1.29-tp96j9";
+import { WEARS, skinById, addSkins } from "./goods.js?v=0.1.29-tp96j9";
 
 export const DEFAULT_CHARACTER = "bubble";
 

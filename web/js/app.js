@@ -1,36 +1,36 @@
-import { api, DEMO } from "./api.js?v=0.1.29-tp96cu";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp96cu";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp96cu";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp96cu";
-import { cleanEntry } from "./clean.js?v=0.1.29-tp96cu";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp96cu";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp96cu";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp96cu";
-import { initGrow } from "./grow.js?v=0.1.29-tp96cu";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp96cu";
-import { art, artToCss } from "./art.js?v=0.1.29-tp96cu";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp96cu";
+import { api, DEMO } from "./api.js?v=0.1.29-tp96j9";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp96j9";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp96j9";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp96j9";
+import { cleanEntry } from "./clean.js?v=0.1.29-tp96j9";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp96j9";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp96j9";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp96j9";
+import { initGrow } from "./grow.js?v=0.1.29-tp96j9";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp96j9";
+import { art, artToCss } from "./art.js?v=0.1.29-tp96j9";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp96j9";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.29-tp96cu";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp96cu";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.29-tp96cu";
-import { initDesktop } from "./desktop.js?v=0.1.29-tp96cu";
-import { clockNow } from "./clock.js?v=0.1.29-tp96cu";
-import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp96cu";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp96cu";
-import { initDuel } from "./duel.js?v=0.1.29-tp96cu";
-import { initFriends } from "./friends.js?v=0.1.29-tp96cu";
-import { MOTTOS } from "./mottos.js?v=0.1.29-tp96cu";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp96cu";
-import { SIGNATURES } from "./signatures.js?v=0.1.29-tp96cu";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp96cu";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp96cu";
-import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp96cu";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp96cu";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp96cu";
-import { refreshWords } from "./words-remote.js?v=0.1.29-tp96cu";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp96cu";
+import { film } from "./film.js?v=0.1.29-tp96j9";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp96j9";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.29-tp96j9";
+import { initDesktop } from "./desktop.js?v=0.1.29-tp96j9";
+import { clockNow } from "./clock.js?v=0.1.29-tp96j9";
+import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp96j9";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp96j9";
+import { initDuel } from "./duel.js?v=0.1.29-tp96j9";
+import { initFriends } from "./friends.js?v=0.1.29-tp96j9";
+import { MOTTOS } from "./mottos.js?v=0.1.29-tp96j9";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp96j9";
+import { SIGNATURES } from "./signatures.js?v=0.1.29-tp96j9";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp96j9";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp96j9";
+import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp96j9";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp96j9";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp96j9";
+import { refreshWords } from "./words-remote.js?v=0.1.29-tp96j9";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp96j9";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -1213,15 +1213,6 @@ function celebrate(points, label, text = `+${points}`) {
   setTimeout(() => { el.remove(); if (WEB) syncStage(); }, 2000);
 }
 
-// The twinkles around the level badge: the same four-point star the golden-capsule skins have
-// behind them, in a gold that runs to orange.
-function lvSparks() {
-  const el = h("span", { class: "lv-up-sparks", "aria-hidden": "true" });
-  const star = (x, y, r, i) => `<path class="lv-spark" style="--i:${i}" d="M${x} ${y - r} q${r * 0.2} ${r * 0.8} ${r} ${r} q-${r * 0.8} ${r * 0.2} -${r} ${r} q-${r * 0.2} -${r * 0.8} -${r} -${r} q${r * 0.8} -${r * 0.2} ${r} -${r} z"/>`;
-  el.innerHTML = `<svg viewBox="0 0 270 270"><defs><linearGradient id="lv-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs><g fill="url(#lv-gold)">${
-    [[38, 60, 11], [236, 48, 13], [22, 150, 8], [250, 156, 10], [70, 232, 9], [206, 236, 11], [135, 14, 9], [96, 30, 6], [182, 22, 6]].map(([x, y, r], i) => star(x, y, r, i)).join("")}</g></svg>`;
-  return el;
-}
 // A new level: the badge lands in the middle of the screen, the number rolls over to the new one,
 // light turns behind it and paper flies. A press (or three seconds) puts it away.
 function levelUp(n) {
@@ -1230,9 +1221,8 @@ function levelUp(n) {
   const el = h("div", { class: "lv-up", role: "status", onclick: () => close() },
     h("div", { class: "lv-up-stage" },
       h("div", { class: "lv-up-rays", "aria-hidden": "true" }),
-      lvSparks(),
       h("i", { class: "lv-up-ring", "aria-hidden": "true" }), h("i", { class: "lv-up-ring late", "aria-hidden": "true" }),
-      h("div", { class: "lv-up-badge" }, h("i", { class: "lv-up-shine", "aria-hidden": "true" }), h("small", null, "Lv."),
+      h("div", { class: "lv-up-badge" }, h("small", null, "Lv."),
         h("b", null, h("span", { "aria-hidden": "true" }, String(n - 1)), h("span", null, String(n))))),
     h("p", { class: "lv-up-title" }, t("레벨 업!")),
     h("p", { class: "lv-up-sub" }, t("단어를 익혀서 Lv.{n}이 됐어요!", { n })),

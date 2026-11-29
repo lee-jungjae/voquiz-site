@@ -3872,27 +3872,17 @@ b:has(> .coin-i:first-child) > .coin-i { margin: 0; vertical-align: 0; }
   background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--accent) 34%, transparent), color-mix(in srgb, var(--bg) 88%, transparent) 62%); backdrop-filter: blur(3px); animation: lvIn .25s ease-out both; }
 .lv-up.out { animation: lvOut .28s ease-in both; }
 .lv-up-stage { position: relative; width: 190px; height: 190px; display: grid; place-items: center; }
-.lv-up-rays { position: absolute; inset: -40px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #ffe45c 0 4deg, #ffb02e 10deg, transparent 10deg 30deg);
-  -webkit-mask: radial-gradient(circle, transparent 30%, #000 34%, rgba(0, 0, 0, .35) 52%, transparent 70%); mask: radial-gradient(circle, transparent 30%, #000 34%, rgba(0, 0, 0, .35) 52%, transparent 70%); animation: lvRays 9s linear infinite, lvIn .6s .2s both; }
-.lv-up-sparks { position: absolute; inset: -40px; pointer-events: none; }
-.lv-up-sparks svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.lv-spark { transform-box: fill-box; transform-origin: center; animation: lvSpark 1.6s calc(.5s + var(--i) * .12s) ease-in-out infinite both; }
-@keyframes lvSpark { 0%, 100% { transform: scale(.35); opacity: 0; } 45% { transform: scale(1); opacity: 1; } }
+.lv-up-rays { position: absolute; inset: -40px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, #ffd166 55%, transparent) 0 10deg, transparent 10deg 30deg);
+  -webkit-mask: radial-gradient(circle, transparent 30%, #000 34%, transparent 70%); mask: radial-gradient(circle, transparent 30%, #000 34%, transparent 70%); animation: lvRays 9s linear infinite, lvIn .6s .2s both; }
 .lv-up-ring { position: absolute; inset: 30px; border-radius: 50%; border: 4px solid #ffd166; animation: ring 1s .45s ease-out both; opacity: 0; }
 .lv-up-ring.late { border-color: var(--accent); animation-delay: .7s; }
 .lv-up-badge { position: relative; width: 132px; height: 132px; border-radius: 50%; display: grid; place-content: center; justify-items: center; color: #fff;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 45%, #fff) 0%, var(--accent) 55%, color-mix(in srgb, var(--accent) 72%, #1d1a3a) 100%);
-  box-shadow: 0 0 0 6px #ffd166, 0 0 0 10px color-mix(in srgb, #ffd166 35%, transparent), 0 16px 34px rgba(40, 30, 90, .4);
+  background: radial-gradient(circle at 32% 26%, color-mix(in srgb, var(--accent) 62%, #fff), var(--accent) 62%); box-shadow: 0 0 0 6px #ffd166, 0 0 0 10px color-mix(in srgb, #ffd166 35%, transparent), 0 16px 34px rgba(40, 30, 90, .4);
   animation: lvBadge .9s cubic-bezier(.2, 1.4, .3, 1) both; }
-.lv-up-badge::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; padding: 6px; background: linear-gradient(180deg, #fff3b0, #ffd166 45%, #ff9a2e);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.lv-up-shine { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none;
-  background: linear-gradient(128deg, rgba(255, 255, 255, .38) 0 24%, transparent 24% 36%, rgba(255, 255, 255, .2) 36% 44%, transparent 44% 78%, rgba(255, 255, 255, .16) 78%); }
-.lv-up-badge small, .lv-up-badge b { z-index: 1; text-shadow: 0 2px 0 rgba(40, 30, 90, .35), 0 0 10px rgba(40, 30, 90, .25); }
-.lv-up-badge small { position: relative; font-size: 15px; font-weight: 800; letter-spacing: .04em; opacity: .9; line-height: 1; }
+.lv-up-badge small { font-size: 15px; font-weight: 800; letter-spacing: .04em; opacity: .9; line-height: 1; }
 .lv-up-badge b { position: relative; display: block; height: 58px; min-width: 70px; overflow: hidden; font-size: 56px; font-weight: 800; line-height: 58px; letter-spacing: -.02em; }
 .lv-up-badge b span { display: block; animation: lvRoll .5s .55s cubic-bezier(.3, 1.3, .4, 1) both; }
-.lv-up-title { margin: 14px 0 0; font-size: 28px; font-weight: 800; color: #f2a01e; background: linear-gradient(180deg, #ffc23d, #f2791e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: lvRise .45s .75s both; }
+.lv-up-title { margin: 14px 0 0; font-size: 28px; font-weight: 800; color: var(--text); animation: lvRise .45s .75s both; }
 .lv-up-sub { margin: 0; font-size: 14px; color: var(--muted, var(--text)); animation: lvRise .45s .9s both; }
 .lv-up .mascot.reaction { position: static; width: 96px; margin-top: 6px; animation: lvRise .45s 1s both; }
 @keyframes lvIn { from { opacity: 0; } }
