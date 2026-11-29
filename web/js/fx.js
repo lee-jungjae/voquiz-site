@@ -3,7 +3,7 @@
 // stamp for the run, a glow round the window that grows with it, a shake and a red flash on a
 // wrong answer, fireworks at a good result. Nothing here changes a game; it only shows it.
 // (A phone, and the extension's side panel, never call any of this.)
-import { focusOn } from "./prefs.js?v=0.1.29-tp9922";
+import { focusOn } from "./prefs.js?v=0.1.29-tp9a8v";
 const still = () => Boolean(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 const COLORS = ["#655f9f", "#bbd86b", "#ffd166", "#ff8fab", "#7cc6fe", "#23552b", "#a9a4d4", "#ff9f43"];
 const can = () => !still() && !focusOn() && Boolean(document.body.animate);
@@ -79,11 +79,38 @@ export function miss() {
       [{ transform: "translateX(0)" }, { transform: "translateX(-10px)" }, { transform: "translateX(8px)" }, { transform: "translateX(-5px)" }, { transform: "translateX(0)" }],
       { duration: 340, easing: "ease-out" });
   }, 20);
-  const flash = document.createElement("div");
-  flash.className = "fx-flash";
-  flash.setAttribute("aria-hidden", "true");
-  document.body.append(flash);
-  setTimeout(() => flash.remove(), 520);
+} // (no red flash: a miss is told gently, by the character)
+
+// ----- on every screen, the side panel too -----
+// Stars leaping out of something just pressed (the right choice).
+export function burst(el, amount = 9) {
+  if (!can() || !el?.isConnected) return;
+  const box = el.getBoundingClientRect(), wrap = layer(800);
+  for (let i = 0; i < amount; i++) {
+    const star = document.createElement("i");
+    const size = 8 + Math.random() * 8, turn = (i / amount) * Math.PI * 2 + Math.random() * 0.5, far = 34 + Math.random() * 38;
+    star.className = "fx-star";
+    star.style.cssText = `left:${box.left + box.width * (0.2 + Math.random() * 0.6) - size / 2}px;top:${box.top + box.height / 2 - size / 2}px;width:${size}px;height:${size}px;background:${COLORS[(i * 3) % COLORS.length]}`;
+    wrap.append(star);
+    star.animate([{ transform: "translate(0, 0) scale(.3) rotate(0deg)", opacity: 1 }, { transform: `translate(${Math.cos(turn) * far}px, ${Math.sin(turn) * far - 14}px) scale(1) rotate(${140 + Math.random() * 120}deg)`, opacity: 1, offset: 0.6 }, { transform: `translate(${Math.cos(turn) * far * 1.15}px, ${Math.sin(turn) * far * 1.15 + 6}px) scale(.4) rotate(260deg)`, opacity: 0 }],
+      { duration: 520 + Math.random() * 200, easing: "cubic-bezier(.2, .8, .3, 1)", fill: "forwards" });
+  }
+}
+// Coins flying from where they were won to the purse at the top, which gives a little jump.
+export function flyCoins(from, to, amount = 3) {
+  if (!can() || !from?.isConnected || !to?.isConnected) return;
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), wrap = layer(1300);
+  const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = b.left + Math.min(18, b.width / 2), y1 = b.top + b.height / 2;
+  for (let i = 0; i < amount; i++) {
+    const coin = document.createElement("i");
+    coin.className = "fx-coin coin-i";
+    coin.style.cssText = `left:${x0 - 10}px;top:${y0 - 10}px`;
+    wrap.append(coin);
+    const side = (Math.random() - 0.5) * 70;
+    coin.animate([{ transform: "translate(0, 0) scale(.4)", opacity: 0 }, { transform: `translate(${side}px, -26px) scale(1.15)`, opacity: 1, offset: 0.25 }, { transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(.7)`, opacity: 1, offset: 0.95 }, { transform: `translate(${x1 - x0}px, ${y1 - y0}px) scale(.3)`, opacity: 0 }],
+      { duration: 760, delay: i * 90, easing: "cubic-bezier(.5, 0, .3, 1)", fill: "both" });
+  }
+  setTimeout(() => to.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.16)" }, { transform: "scale(1)" }], { duration: 260, easing: "ease-out" }), 720);
 }
 
 // The run of right answers: from two on, the window glows at its edges, warmer and quicker the

@@ -110,7 +110,10 @@ export const twinkleArt = twinkleAt;
 export function scenic(el, special = false) {
   glossy(el);
   const shapes = [...el.querySelectorAll("*")];
-  const main = shapes.map((node) => hexOf(node.getAttribute("fill"))).find((hex) => hex && !plain(hex)) || "#9aa5ff";
+  // The colour of the picture: that of its first (largest) shape. A white one (a snowman, a
+  // cloud) takes a sky blue, not the colour of some small part of it such as a nose.
+  const fills = shapes.map((node) => hexOf(node.getAttribute("fill"))).filter(Boolean);
+  const main = fills.length && plain(fills[0]) ? "#8fc4f5" : fills.find((hex) => !plain(hex)) || "#9aa5ff";
   for (const node of shapes) {
     if ((node.getAttribute("stroke") || "").toLowerCase() !== INK) continue;
     const own = hexOf(node.getAttribute("fill"));

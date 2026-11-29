@@ -4178,3 +4178,73 @@ body:has(.lv-sheet) #app * { animation-play-state: paused !important; }
 @keyframes cap-hop { 0%, 62%, 100% { translate: 0 0; rotate: 0deg; } 72% { translate: 1px -5px; rotate: 16deg; } 82% { translate: 0 1px; rotate: 22deg; } 90% { translate: 0 -1.5px; rotate: 8deg; } }
 @keyframes cap-hop-b { 0%, 62%, 100% { translate: 0 0; rotate: 0deg; } 72% { translate: -1.5px -4px; rotate: -18deg; } 82% { translate: 0 1px; rotate: -24deg; } 90% { translate: 0 -1px; rotate: -8deg; } }
 @media (prefers-reduced-motion: reduce) { .gm .gm-cap { animation: none !important; } }
+
+/* ----- the quiz, livelier on every screen (the side panel too) ----- */
+.fx-layer { position: fixed; inset: 0; z-index: 80; overflow: hidden; pointer-events: none; }
+.fx-layer i { position: absolute; display: block; will-change: transform, opacity; }
+.fx-star { clip-path: polygon(50% 0, 62% 36%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 36%); }
+.fx-layer i.fx-coin { width: 20px; height: 20px; }
+/* The stamp ("시작!", "3연속", "마지막 문제!") on a narrow screen: smaller, under the top bar. */
+@media (max-width: 859px) {
+  .fx-stamp { position: fixed; left: 50%; top: 84px; z-index: 85; padding: 6px 16px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 17px; font-weight: 800; white-space: nowrap; pointer-events: none; animation: fx-stamp-s 1.25s cubic-bezier(.2, .8, .2, 1) both; }
+  .fx-stamp.go { background: var(--accent); color: var(--on-accent, #fff); font-size: 20px; }
+  .fx-stamp.combo { background: #ffd166; color: #5a3d00; }
+  .fx-stamp.combo.hot { background: linear-gradient(135deg, #ff9f43, #ff5e7a); color: #fff; }
+}
+@keyframes fx-stamp-s { 0% { opacity: 0; transform: translateX(-50%) scale(.3) rotate(-8deg); } 22% { opacity: 1; transform: translateX(-50%) scale(1.14) rotate(2deg); } 34% { transform: translateX(-50%) scale(1) rotate(0); } 78% { opacity: 1; transform: translateX(-50%) scale(1); } 100% { opacity: 0; transform: translateX(-50%) translateY(-14px) scale(.96); } }
+.fx-stamp.last { background: #2e2a47; color: #ffd84d; }
+/* The choice just pressed: a right one pops, a wrong one shakes its head (its own .no). */
+.choice.picked.ok { animation: pick-pop .42s cubic-bezier(.3, 1.6, .5, 1) both; }
+.choice.picked { opacity: 1; }
+@keyframes pick-pop { 0% { transform: scale(.96); } 45% { transform: scale(1.05); } 100% { transform: scale(1); } }
+/* The last two questions: the question stands in a warmer light. */
+.question.late { border-radius: 10px; background: color-mix(in srgb, #ffb347 9%, transparent); box-shadow: 0 0 0 10px color-mix(in srgb, #ffb347 9%, transparent); }
+/* The character solving along, at the corner of the question; after a while it tilts its head. */
+.question { position: relative; }
+.q-pal { float: right; width: 62px; margin: -10px -6px -6px 6px; transform-origin: 50% 90%; animation: pal-in .4s cubic-bezier(.3, 1.4, .5, 1) both, pal-wonder 2.6s ease-in-out 6s infinite; }
+.q-pal .mascot { display: block; width: 100%; }
+.q-pal::after { content: "?"; position: absolute; right: 2px; top: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--text); color: var(--bg); font: 800 12px/18px system-ui, sans-serif; text-align: center; opacity: 0; animation: pal-ask 2.6s ease-in-out 6s infinite; }
+@keyframes pal-in { from { transform: translateY(8px) scale(.6); opacity: 0; } }
+@keyframes pal-wonder { 0%, 100% { transform: rotate(0); } 30%, 70% { transform: rotate(-11deg); } }
+@keyframes pal-ask { 0%, 100% { opacity: 0; transform: scale(.4); } 30%, 70% { opacity: 1; transform: scale(1); } }
+/* The run of right answers beside the progress, and how near the best run is. */
+.progress .qz-run { flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 1px 8px; border-radius: 999px; background: #ffd166; color: #5a3d00; font-size: 12px; font-weight: 800; animation: pop .35s both; }
+.progress .qz-run .art-i { width: 13px; height: 13px; }
+.qz-near { flex: none; font-size: 11px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+/* The result of a quiz, line after line. */
+.card.reveal > * { animation: rise .4s both; }
+.card.reveal > .score-art { animation: pop .5s both; }
+.card.reveal > .score { animation: pop .45s .35s both; }
+.card.reveal > p { animation-delay: .6s; }
+.card.reveal > .settle { animation: none; }
+.card.reveal > .settle > * { animation: rise .35s both; }
+.card.reveal > .settle > :nth-child(1) { animation-delay: .67s; } .card.reveal > .settle > :nth-child(2) { animation-delay: .99s; }
+.card.reveal > .settle > :nth-child(3) { animation: pop .45s 1.31s both; } .card.reveal > .settle > :nth-child(n+4) { animation-delay: 1.6s; }
+@media (prefers-reduced-motion: reduce) { .choice.picked.ok, .q-pal, .q-pal::after, .card.reveal > *, .card.reveal > .settle > *, .progress .qz-run { animation: none !important; } .q-pal::after { display: none; } }
+.q-label:has(.q-pal) { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 0 4px; }
+.q-pal { float: none; position: relative; flex: none; width: 76px; margin: -30px -4px -8px auto; }
+@media (max-width: 859px) { .fx-stamp { top: 124px; } }
+
+/* The streak challenge: near the best run the count beats; near the next stage it is said in words. */
+.ch-best span.near { color: var(--accent); animation: near-beat .7s ease-in-out infinite alternate; }
+@keyframes near-beat { to { transform: scale(1.18); } }
+.stage-lamps { position: relative; }
+.lamps-near { position: absolute; right: 0; top: 100%; margin-top: 2px; font-size: 11px; font-weight: 800; color: var(--stage, var(--accent)); animation: pop .35s both; }
+/* The duel's last ten seconds: the clock is bigger. */
+.duel-clock { transition: font-size .3s cubic-bezier(.3, 1.4, .5, 1); }
+.duel-clock.final { font-size: 44px; }
+@media (prefers-reduced-motion: reduce) { .ch-best span.near, .lamps-near { animation: none; } .duel-clock { transition: none; } }
+
+/* The league on the home screen: one slim line under the two goals, only when there is something to say. */
+.league-note { display: flex; align-items: center; gap: 8px; width: 100%; margin: 8px 0 0; padding: 7px 12px; border-radius: 14px; text-align: left; font-size: 13px; line-height: 1.35; background: linear-gradient(135deg, var(--league-bg), var(--league-mid)); color: var(--league-ink); animation: rise .35s both; }
+.league-note .league-badge { flex: none; width: 26px; height: 26px; }
+.league-note > span:not(.league-badge) { flex: 1; min-width: 0; }
+.league-note b { font-weight: 800; }
+.league-note > i { flex: none; font-style: normal; font-size: 18px; opacity: .7; }
+.last-board { list-style: none; margin: 4px 0 12px; padding: 0; display: grid; gap: 4px; text-align: left; }
+.last-board li { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 12px; background: var(--surface); font-size: 14px; }
+.last-board li b { width: 22px; text-align: center; font-variant-numeric: tabular-nums; }
+.last-board li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.last-board li em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+.last-board li.me { background: var(--accent-soft); font-weight: 800; }
+.league-note .league-badge { font-size: 14px; box-shadow: none; }

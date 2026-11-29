@@ -1,36 +1,36 @@
-import { api, DEMO } from "./api.js?v=0.1.29-tp9922";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp9922";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp9922";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp9922";
-import { cleanEntry } from "./clean.js?v=0.1.29-tp9922";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp9922";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp9922";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp9922";
-import { initGrow } from "./grow.js?v=0.1.29-tp9922";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp9922";
-import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.29-tp9922";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp9922";
+import { api, DEMO } from "./api.js?v=0.1.29-tp9a8v";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp9a8v";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp9a8v";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp9a8v";
+import { cleanEntry } from "./clean.js?v=0.1.29-tp9a8v";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp9a8v";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp9a8v";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp9a8v";
+import { initGrow } from "./grow.js?v=0.1.29-tp9a8v";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp9a8v";
+import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.29-tp9a8v";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp9a8v";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.29-tp9922";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp9922";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.29-tp9922";
-import { initDesktop } from "./desktop.js?v=0.1.29-tp9922";
-import { clockNow } from "./clock.js?v=0.1.29-tp9922";
-import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp9922";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp9922";
-import { initDuel } from "./duel.js?v=0.1.29-tp9922";
-import { initFriends } from "./friends.js?v=0.1.29-tp9922";
-import { MOTTOS } from "./mottos.js?v=0.1.29-tp9922";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp9922";
-import { SIGNATURES } from "./signatures.js?v=0.1.29-tp9922";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp9922";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp9922";
-import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp9922";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9922";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9922";
-import { refreshWords } from "./words-remote.js?v=0.1.29-tp9922";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp9922";
+import { film } from "./film.js?v=0.1.29-tp9a8v";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp9a8v";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins } from "./fx.js?v=0.1.29-tp9a8v";
+import { initDesktop } from "./desktop.js?v=0.1.29-tp9a8v";
+import { clockNow } from "./clock.js?v=0.1.29-tp9a8v";
+import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp9a8v";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp9a8v";
+import { initDuel } from "./duel.js?v=0.1.29-tp9a8v";
+import { initFriends } from "./friends.js?v=0.1.29-tp9a8v";
+import { MOTTOS } from "./mottos.js?v=0.1.29-tp9a8v";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp9a8v";
+import { SIGNATURES } from "./signatures.js?v=0.1.29-tp9a8v";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp9a8v";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp9a8v";
+import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp9a8v";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9a8v";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9a8v";
+import { refreshWords } from "./words-remote.js?v=0.1.29-tp9a8v";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp9a8v";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -159,7 +159,7 @@ async function loadWords() {
   openAtStart();
   if (state.user?.grade) {
     loadPlan();
-    settleLeague(); // last week's league: up, down or the same tier
+    settleLeague().then(() => loadHomeLeague()); // last week's league: up, down or the same tier; then where I stand this week
     duel().refresh(true); // challenges received, and what finished duels paid
     friends().refresh(true); // friend requests received
     loadQuestStats(); // duel wins, for the characters that are earned
@@ -275,7 +275,7 @@ function openDailyGift() {
           boxes[i].append(h("span", { class: "g-burst", "aria-hidden": "true" }, Array.from({ length: 18 }, (_, k) => h("i", { style: `--a:${k * 20}deg;--c:${["#ff8fb8", "#ffd84d", "#7fd6c2", "#9aa5ff", "#ffa45c", "#fff"][k % 6]};--d:${60 + (k % 4) * 20}px` }))));
           sfx.cheer(myShop().character);
         }
-        title.textContent = prize === best && prize >= 100 ? t("대박! +{p}포인트!", { p: prize }) : prize === best ? t("최고의 상자! +{p}포인트!", { p: prize }) : t("+{p}포인트!", { p: prize });
+        title.textContent = prize === best && prize >= 100 ? t("와, 큰 선물! +{p}포인트!", { p: prize }) : prize === best ? t("최고의 상자! +{p}포인트!", { p: prize }) : t("+{p}포인트!", { p: prize });
         const again = giftWaiting();
         text.textContent = again ? t("플러스라서 한 번 더 고를 수 있어요!")
           : !extra && run % 7 === 0 ? t("연속 {n}일! 황금 캡슐도 받았어요.", { n: run })
@@ -687,13 +687,48 @@ function startQuestionTimer() {
   const index = quiz.index;
   quiz.limit = untimedOn() ? 0 : limitFor(quiz.questions[index].kind === "type"); // 0: no clock (a setting)
   quiz.deadline = Date.now() + quiz.limit;
+  stopTicks();
   if (!quiz.limit) return;
+  // The last three seconds are heard: a tick a second.
+  ticks = [3000, 2000, 1000].map((left) => setTimeout(() => {
+    if (state.quiz === quiz && quiz.index === index && quiz.phase === "ask" && !quiz.picking && state.tab === "quiz") sfx.tick();
+  }, quiz.limit - left));
   questionTimer = setTimeout(() => {
     if (state.quiz !== quiz || quiz.index !== index || quiz.phase !== "ask") return;
     quiz.timedOut = true;
     submitAnswer("");
     render();
   }, quiz.limit);
+}
+
+// Stars from the choice that shows this text (the games that redraw at once after a right answer).
+const burstChoice = (text) => burst([...document.querySelectorAll(".choice")].find((one) => one.textContent.trim().endsWith(String(text))));
+let ticks = [];
+const stopTicks = () => { ticks.forEach(clearTimeout); ticks = []; };
+// The longest run of right answers in a quiz so far (kept on this computer: it is only for the fun of beating it).
+const bestRunKey = () => `wb_best_run_${state.user?.id || "me"}`;
+const bestRun = () => Number(localStorage.getItem(bestRunKey())) || 0;
+// What a right or wrong answer sounds like: right answers in a row ring higher and higher.
+const answerSound = (correct, run) => (correct ? sfx.rightRun(myShop().character, run) : sfx.wrong());
+// A choice is seen to be right or wrong where it was pressed (it pops and throws stars, or shakes
+// its head), with its sound, and then the result comes.
+function pickAnswer(button, option) {
+  const quiz = state.quiz;
+  if (!quiz || quiz.picking || quiz.phase !== "ask") return;
+  quiz.picking = true;
+  clearTimeout(questionTimer);
+  stopTicks();
+  const correct = option === quiz.cards[quiz.index];
+  for (const one of button.parentNode.children) { one.disabled = true; if (one !== button) one.classList.add("dim"); }
+  button.classList.add(correct ? "ok" : "no", "picked");
+  answerSound(correct, quizRun(quiz) + 1);
+  quiz.sounded = true;
+  if (correct) burst(button);
+  setTimeout(() => {
+    if (state.quiz !== quiz) return;
+    quiz.picking = false;
+    submitAnswer(option.headword, option);
+  }, 430);
 }
 
 function startQuiz() {
@@ -707,7 +742,8 @@ function startQuiz() {
   const questions = quizQuestions(cards);
   state.quiz = { cards, questions, fee, index: 0, phase: "ask", typed: "", correct: false, results: [] };
   state.focus = "answer";
-  if (WIDE()) { comboFx(0); stamp(t("시작!"), "go"); }
+  if (WIDE()) comboFx(0);
+  stamp(t("시작!"), "go");
   startQuestionTimer();
   render();
 }
@@ -717,6 +753,9 @@ function startQuiz() {
 function submitAnswer(typed, picked) {
   const quiz = state.quiz;
   clearTimeout(questionTimer);
+  stopTicks();
+  const sounded = quiz.sounded; // a choice has already made its sound where it was pressed
+  quiz.sounded = false;
   const word = quiz.cards[quiz.index];
   const correct = picked ? picked === word : isCorrect(typed, askedContent(word, quiz.questions[quiz.index]));
   quiz.pickedWord = picked && picked !== word ? picked : null;
@@ -725,7 +764,8 @@ function submitAnswer(typed, picked) {
     Object.assign(quiz, { phase: "result", typed: typed.trim(), correct, perfect: false, earned: 0, recheck: false });
     quiz.results.push({ word, correct });
     state.focus = "next";
-    if (correct) { sfx.right(myShop().character); startAutoNext(); } else { sfx.wrong(); quiz.auto = false; }
+    if (!sounded) answerSound(correct, quizRun(quiz));
+    if (correct) startAutoNext(); else quiz.auto = false;
     return render();
   }
   const hinted = !picked && quiz.hint > 0; // a typed answer with a hint: fewer points, and it does not count toward learning
@@ -740,8 +780,11 @@ function submitAnswer(typed, picked) {
   Object.assign(quiz, { phase: "result", typed: typed.trim(), correct, perfect, earned: (quiz.earned || 0) + earned });
   quiz.results.push({ word, correct });
   state.focus = "next";
-  if (correct) { sfx.right(myShop().character); cheerYard(); } else sfx.wrong();
-  if (WIDE()) gameFx(correct, quizRun(quiz), perfect);
+  if (!sounded) answerSound(correct, quizRun(quiz));
+  if (correct) cheerYard();
+  gameFx(correct, quizRun(quiz), perfect);
+  // The points fly from the result to the purse at the top.
+  if (correct && earned > 0) setTimeout(() => { if (state.quiz === quiz && quiz.phase === "result") flyCoins(document.querySelector(".feedback .art"), document.getElementById("points"), earned >= 15 ? 5 : 3); }, 380);
   // A word that has just been learned gets the celebration to itself (the points still arrive).
   const patch = correct && hinted ? touchPatch(word) : applyAnswer(word, correct, !picked, undefined, quiz.questions[quiz.index].sense);
   const learned = Boolean(patch.mastered_at) && !word.mastered_at;
@@ -753,6 +796,7 @@ function submitAnswer(typed, picked) {
     const firstEver = !(state.user.plays || []).some((play) => play.k === "q");
     recordPlay({ k: "q", r: quiz.results.filter((r) => r.correct).length, n: quiz.results.length, p: quiz.earned - quiz.fee });
     setTimeout(() => quizGifts(firstEver), 2600);
+    setTimeout(() => loadHomeLeague(true), 4000); // the points just won may have moved my place
   }
   award(earned, perfect ? t("전부 정답!") : lucky ? t("럭키 보너스!") : null, (perfect || lucky) && !learned);
   if (learned) celebrate(0, word.headword, t("다 익힘"));
@@ -802,12 +846,18 @@ function hintText(quiz) {
 const quizRun = (quiz) => { let n = 0; for (let i = quiz.results.length - 1; i >= 0 && quiz.results[i].correct; i--) n += 1; return n; };
 // The desktop frame shows an answer with more than a sound: paper in the air (more of it the longer
 // the run), a stamp for the run, a glow round the window; a shake and a red flash for a miss.
+// (The stamp for the run shows on every screen; a run longer than ever before is said so.)
 function gameFx(correct, run, grand) {
-  if (!correct) { missFx(); comboFx(0); return; }
-  confetti(26 + Math.min(run, 6) * 12, 0.8 + Math.min(run, 6) * 0.05);
-  comboFx(run);
-  if (run >= 2) stamp(t("{n}연속", { n: run }), run >= 4 ? "combo hot" : "combo");
-  if (grand) setTimeout(() => fireworks(4), 250);
+  if (!correct) { if (WIDE()) { missFx(); comboFx(0); } return; }
+  const record = run >= 3 && run > bestRun();
+  if (record) localStorage.setItem(bestRunKey(), String(run));
+  if (WIDE()) {
+    confetti(26 + Math.min(run, 6) * 12, 0.8 + Math.min(run, 6) * 0.05);
+    comboFx(run);
+    if (grand) setTimeout(() => fireworks(4), 250);
+  }
+  if (record && bestRun() > 3) stamp(t("새 기록! {n}연속", { n: run }), "combo hot");
+  else if (run >= 2) stamp(t("{n}연속", { n: run }), run >= 4 ? "combo hot" : "combo");
 }
 
 // After a right answer the quiz moves on by itself. Tapping the result card stops the countdown;
@@ -834,6 +884,8 @@ function nextCard() {
   Object.assign(state.quiz, { index: state.quiz.index + 1, phase: "ask", typed: "", correct: false, timedOut: false, hint: 0, pickedWord: null });
   startQuestionTimer();
   const { results, cards, index } = state.quiz;
+  // The last question is announced: a stamp and a roll on the drum.
+  if (index === cards.length - 1 && cards.length >= 3) { stamp(t("마지막 문제!"), "last"); sfx.drum(); }
   if (index >= cards.length && results.filter((r) => r.correct).length / results.length >= 0.8) setTimeout(happyMoment, 1200);
   state.focus = "answer";
   render();
@@ -1173,7 +1225,8 @@ function dailyGoal() {
     h("button", { class: `goal${count >= goal ? " done" : ""}`, title: weekLocked() ? t("이번 주 목표") : t("이번 주 목표 정하기"), onclick: weeklyGoalSheet },
       ring(count / goal),
       h("span", { class: "goal-text" }, h("small", null, weekLocked() ? t("이번 주 익힌 단어") : t("이번 주 목표")), h("b", null, `${count} / ${goal}`)),
-      !weekLocked() && h("span", { class: "goal-set", "aria-hidden": "true" }, "›")))];
+      !weekLocked() && h("span", { class: "goal-set", "aria-hidden": "true" }, "›"))),
+    leagueNote()];
 }
 
 // Every change to the score is shown in one place: right under the score in the header.
@@ -2755,6 +2808,10 @@ function nextChallengeWord() {
   c.deadline = Date.now() + c.limit;
   c.timedOut = false;
   const question = c.question;
+  stopTicks(); // the last three seconds are heard here too
+  ticks = [3000, 2000, 1000].map((left) => setTimeout(() => {
+    if (state.challenge === c && c.phase === "ask" && c.question === question && state.tab === "quiz") sfx.tick();
+  }, c.limit - left));
   challengeTimer = setTimeout(() => {
     if (state.challenge !== c || c.phase !== "ask" || c.question !== question) return;
     Object.assign(c, { timedOut: true, picked: "", phase: "wrong" });
@@ -2769,15 +2826,19 @@ function pickChallenge(option) {
   const c = state.challenge;
   if (c.phase !== "ask") return;
   clearTimeout(challengeTimer);
+  stopTicks();
   c.picked = option;
   if (option === c.question.answer) {
+    burstChoice(option);
     const stage = stageOf(c.streak); // the stage this question belonged to
     const points = stagePoints(stage); // every right answer pays at once
     const { step } = streakRules();
     c.streak += 1;
     c.earned += points;
     c.phase = "right";
-    sfx.climb(c.streak % step || step, step); // one note higher with every answer of the stage
+    sfx.climb(c.streak % step || step, step, stage); // one note higher with every answer of the stage, and every stage starts higher
+    // The moment the best run is passed: said once, loud.
+    if (bestStreak() > 0 && c.streak === bestStreak() + 1) { stamp(t("새 기록!"), "combo hot"); setTimeout(() => sfx.cheer(myShop().character), 250); }
     if (WIDE()) { confetti(20 + Math.min(stage, 5) * 10, 0.8); comboFx(Math.min(5, 1 + Math.floor(c.streak / 3))); }
     award(points, t("{n}연속", { n: c.streak }));
     const reached = stageOf(c.streak);
@@ -2874,12 +2935,14 @@ function challengeView() {
     h("div", { class: `ch-best${c.streak > bestStreak() ? " beaten" : ""}` },
       h("small", null, t("내 최고 기록")),
       h("b", null, String(Math.max(bestStreak(), c.streak))),
-      h("span", null, c.streak > bestStreak() ? t("새 기록!") : bestStreak() - c.streak === 0 ? t("타이 기록!") : t("{n}개 남음", { n: bestStreak() - c.streak }))),
+      h("span", { class: bestStreak() > 0 && c.streak <= bestStreak() && bestStreak() - c.streak <= 2 ? "near" : null }, c.streak > bestStreak() ? t("새 기록!") : bestStreak() - c.streak === 0 ? t("타이 기록!") : t("{n}개 남음", { n: bestStreak() - c.streak }))),
     h("div", { class: "ch-stage" }, h("i", { "aria-hidden": "true" }, art(look.icon)),
       h("b", null, t("{n}단계", { n: stage + 1 })), h("small", null, `${t(look.name)} · +${stagePoints(stage)}`)));
   // Ten lamps: one lights with every right answer; the tenth opens the next stage.
   const lamps = h("div", { class: "stage-lamps", role: "img", "aria-label": t("다음 단계까지 {n}개", { n: step - inStage }) },
-    Array.from({ length: step }, (_, i) => h("i", { class: i < inStage ? "on" : i === inStage && c.phase === "ask" ? "next" : "" })));
+    Array.from({ length: step }, (_, i) => h("i", { class: i < inStage ? "on" : i === inStage && c.phase === "ask" ? "next" : "" })),
+    // close to the next stage: said in words too
+    step - inStage <= 3 && h("small", { class: "lamps-near" }, t("다음 단계까지 {n}개", { n: step - inStage })));
   if (c.phase === "stage") {
     // Just reached a new stage: its name and what changes, for a moment, before the next word.
     return [
@@ -2980,7 +3043,7 @@ async function settleLeague() {
   state.settling = true;
   try {
     const tier = myTier();
-    let result = tier > 0 ? "rest" : "none", rank = 0;
+    let result = tier > 0 ? "rest" : "none", rank = 0, board = [];
     if (done.earned > 0) {
       const lastWeek = weekKey(new Date(weekStart().getTime() - 3 * 86400000));
       let others = [];
@@ -2992,12 +3055,15 @@ async function settleLeague() {
         }
       }
       const monday = new Date(`${done.week}T00:00:00`);
-      const characters = leagueCharacters(done.week, monday, tier, monday.getTime() + 8 * 86400000).map((c) => ({ bot: true, score: c.final }));
+      const characters = leagueCharacters(done.week, monday, tier, monday.getTime() + 8 * 86400000).map((c) => ({ bot: true, score: c.final, name: t(c.character.name) }));
       const rows = place([...others, { me: true, score: done.earned }, ...characters]);
       rank = rows.find((row) => row.me).rank;
+      board = rows.map((row) => ({ rank: row.rank, score: row.score, me: Boolean(row.me), name: row.me ? "" : row.bot ? row.name : nameOf(row.nickname, row.tag) }));
       result = outcome(rows, tier);
     }
     const next = tier + (result === "up" ? 1 : result === "down" || result === "rest" ? -1 : 0);
+    // Kept on this computer, to look at again (the home screen and the ranking tab lead to it).
+    if (result !== "none") localStorage.setItem(lastLeagueKey(), JSON.stringify({ week: done.week, result, rank, from: tier, to: next, rows: board.filter((row) => row.rank <= 5 || row.me) }));
     const { settle, ...weekly } = state.user.weekly;
     state.user.weekly = { ...weekly, tier: next, top: Math.max(topTier(), next) };
     await api.saveProfile({ weekly: state.user.weekly }).catch(console.error);
@@ -3049,12 +3115,11 @@ async function settleLeague() {
   }
 }
 
-function leagueRows() {
+function leagueRows(rankings = state.rankings, friendsOnly = state.rankScope === "friends") {
   const lang = ["ko", "en", "zh"].indexOf(getLang());
-  const friendsOnly = state.rankScope === "friends";
-  const weekly = Boolean(state.rankings?.week);
+  const weekly = Boolean(rankings?.week);
   const mine = { me: true, nickname: state.user.nickname || "", tag: myTag(), score: weekEarned(), character: myShop().character, motto: state.user.motto || "" };
-  const others = weekly ? (state.rankings?.points || []).filter((row) => !row.me && row.score > 0) : [];
+  const others = weekly ? (rankings?.points || []).filter((row) => !row.me && row.score > 0) : [];
   const characters = friendsOnly ? [] : leagueCharacters(weekKey(), weekStart(), myTier()).map((c) => ({
     bot: true, nickname: t(c.character.name), character: c.character.id, score: c.score, final: c.final,
     motto: CHARACTER_LINES[c.character.id]?.[Math.max(0, lang)] || "",
@@ -3082,6 +3147,76 @@ function noteClimb() {
 const leagueStyle = (league) => `--league-bg:${league.bg};--league-mid:${league.mid};--league-ink:${league.ink}`;
 const leagueBadge = (league) => h("span", { class: "league-badge", "aria-hidden": "true" }, scenic(art(league.icon)));
 
+// What to do next in the league, in one line (the league card says it, and the line on the home screen).
+function leagueHint(rows, friendsOnly = false) {
+  const tier = myTier(), me = rows.find((row) => row.me);
+  const ahead = [...rows].reverse().find((row) => row.score > me.score);
+  const safe = rows[rows.length - MOVE - 1]; // the last place that stays
+  return friendsOnly || (tier === TIERS.length - 1 && me.zone !== "down")
+    ? (!ahead ? t("1등이에요! 이 자리를 지켜 봐요.")
+        : t("{n}점만 더 모으면 {r}등 {name}을(를) 앞질러요.", { name: ahead.bot ? ahead.nickname : nameOf(ahead.nickname, ahead.tag), n: ahead.score - me.score + 1, r: ahead.rank }))
+    : me.zone === "up" ? t("승급권이에요! 일요일까지 지키면 {name}로 올라가요.", { name: tierName(tier + 1) })
+    : me.zone === "down" ? t("강등권이에요. {n}점만 더 모으면 벗어나요.", { n: safe.score - me.score + 1 })
+    : t("{n}점만 더 모으면 승급권({r}등)이에요.", { n: rows[MOVE - 1].score - me.score + 1, r: MOVE });
+}
+
+// ----- the league on the home screen: one line, and only when there is something to say -----
+// Last week's result (Monday to Wednesday, until it has been opened once), or this week's place
+// when it is about to change my tier (the places that go up or down) or the week is ending
+// (Friday to Sunday). At other times there is no line. A tap goes to the ranking tab.
+const lastLeagueKey = () => `wb_league_last_${state.user.id}`;
+function lastLeague() {
+  try {
+    const kept = JSON.parse(localStorage.getItem(lastLeagueKey()));
+    return kept?.week === lastWeekKey() ? kept : null;
+  } catch { return null; }
+}
+let homeLeagueAt = 0;
+async function loadHomeLeague(force = false) {
+  if (!state.user?.grade || weekEarned() === 0) return;
+  if (!force && Date.now() - homeLeagueAt < 10 * 60000) return;
+  homeLeagueAt = Date.now();
+  try {
+    state.homeRank = await api.getRankings(state.user.grade, false);
+    if (state.tab === "search") render();
+  } catch (err) { console.error(err); }
+}
+const resultWord = (kept) => (kept.result === "up" ? t("승급!") : kept.result === "down" || kept.result === "rest" ? t("한 등급 내려왔어요") : t("유지"));
+// Last week's final board, to look at again.
+function lastLeagueSheet() {
+  const kept = lastLeague();
+  if (!kept) return;
+  localStorage.setItem(lastLeagueKey(), JSON.stringify({ ...kept, seen: true }));
+  const shown = kept.rows.filter((row) => row.rank <= 5 || row.me);
+  sheet({
+    art: kept.rank >= 1 && kept.rank <= 3 ? h("span", { class: "sheet-medal" }, medal(kept.rank), art(TIERS[kept.to].icon)) : art(TIERS[kept.to].icon),
+    title: t("지난주 리그 결과"),
+    text: kept.rank > 0 ? `${t("지난주 {old}에서 {r}등", { old: tierName(kept.from), r: kept.rank })} · ${resultWord(kept)}` : t("지난주에 리그를 쉬어서 한 등급 내려왔어요. 이번 주에 다시 올라가 봐요!"),
+    body: shown.length > 0 && h("ol", { class: "last-board" }, shown.map((row) =>
+      h("li", { class: row.me ? "me" : null }, h("b", null, String(row.rank)), h("span", null, row.me ? t("나") : row.name), h("em", null, String(row.score))))),
+    actions: [{ label: t("확인"), kind: "main", run: () => true }],
+  });
+}
+function leagueNote() {
+  if (!state.user?.grade) return null;
+  const day = nowDate().getDay(); // 0 = Sunday
+  const kept = lastLeague();
+  if (kept && !kept.seen && day >= 1 && day <= 3) {
+    return h("button", { class: "league-note themed", style: leagueStyle(TIERS[kept.to]), onclick: async () => { await openRankings(); lastLeagueSheet(); } },
+      leagueBadge(TIERS[kept.to]),
+      h("span", null, h("b", null, kept.rank > 0 ? t("지난주 {old}에서 {r}등", { old: tierName(kept.from), r: kept.rank }) : t("지난주 리그 결과")), " · ", resultWord(kept)),
+      h("i", { "aria-hidden": "true" }, "›"));
+  }
+  if (!state.homeRank || weekEarned() === 0) return null;
+  const rows = leagueRows(state.homeRank, false), me = rows.find((row) => row.me);
+  if (!me || !(me.zone || day === 0 || day >= 5)) return null;
+  const league = TIERS[myTier()];
+  return h("button", { class: `league-note themed${me.zone ? ` ${me.zone}` : ""}`, style: leagueStyle(league), onclick: () => { state.rankScope = "all"; state.rankKind = "points"; openRankings(); } },
+    leagueBadge(league),
+    h("span", null, h("b", null, t("{name} {r}등", { name: tierName(myTier()), r: me.rank })), " · ", leagueHint(rows)),
+    h("i", { "aria-hidden": "true" }, "›"));
+}
+
 function leagueCard(rows) {
   const tier = myTier(), league = TIERS[tier];
   const index = rows.findIndex((row) => row.me), me = rows[index];
@@ -3090,12 +3225,7 @@ function leagueCard(rows) {
   const up = state.leagueUp > 0;
   const friendsOnly = state.rankScope === "friends";
   const safe = rows[rows.length - MOVE - 1]; // the last place that stays
-  const hint = friendsOnly || (tier === TIERS.length - 1 && me.zone !== "down")
-    ? (!ahead ? t("1등이에요! 이 자리를 지켜 봐요.")
-        : t("{n}점만 더 모으면 {r}등 {name}을(를) 앞질러요.", { name: ahead.bot ? ahead.nickname : nameOf(ahead.nickname, ahead.tag), n: ahead.score - me.score + 1, r: ahead.rank }))
-    : me.zone === "up" ? t("승급권이에요! 일요일까지 지키면 {name}로 올라가요.", { name: tierName(tier + 1) })
-    : me.zone === "down" ? t("강등권이에요. {n}점만 더 모으면 벗어나요.", { n: safe.score - me.score + 1 })
-    : t("{n}점만 더 모으면 승급권({r}등)이에요.", { n: rows[MOVE - 1].score - me.score + 1, r: MOVE });
+  const hint = leagueHint(rows, friendsOnly);
   return h("button", { class: `league themed${up ? " up" : ""}`, style: leagueStyle(league), title: t("리그 안내 보기"), onclick: () => { state.leagueInfo = true; render(); } },
     leagueBadge(league),
     h("div", { class: "league-text" },
@@ -3276,6 +3406,7 @@ function rankView() {
               state.rankScope === "friends" && h("p", { style: "margin-top:12px" }, h("button", { class: "btn ghost", onclick: () => openPage("friends") }, t("친구 추가하기"))))
           : [
               league && leagueCard(league),
+              league && lastLeague() && h("p", { class: "center act-note" }, h("button", { class: "link", onclick: lastLeagueSheet }, t("지난주 결과 보기"))),
               h("ol", { class: "rank-list" }, lines(top)),
               mine && !top.includes(mine) && [h("div", { class: "rank-gap" }, "⋯"), h("ol", { class: "rank-list" }, lines([mine]))],
             ],
@@ -3403,6 +3534,12 @@ function quizSetup() {
   ];
 }
 
+// One or two right answers from the longest run ever: said beside the run, so there is something to play for.
+function nearRecord(run) {
+  const best = bestRun();
+  if (run < 2 || best < 4 || run > best || best - run > 1) return null;
+  return h("small", { class: "qz-near" }, run === best ? t("하나 더 맞히면 새 기록!") : t("최고 기록까지 {n}개!", { n: best - run + 1 }));
+}
 function quizProgress() {
   const { cards, index, phase } = state.quiz;
   const done = index + (phase === "result" ? 1 : 0);
@@ -3412,11 +3549,13 @@ function quizProgress() {
     return h("div", { class: "progress dots" },
       h("span", null, `${Math.min(index + 1, cards.length)} / ${cards.length}`),
       h("div", { class: "qz-dots", "aria-hidden": "true" }, cards.map((_, i) => h("i", { class: results[i] ? (results[i].correct ? "ok" : "no") : i === index ? "now" : "" }))),
-      run >= 2 && h("b", { class: "qz-run" }, art("fire"), ` ${t("{n}연속", { n: run })}`));
+      run >= 2 && h("b", { class: "qz-run" }, art("fire"), ` ${t("{n}연속", { n: run })}`), nearRecord(run));
   }
+  const run = quizRun(state.quiz);
   return h("div", { class: "progress" },
     `${Math.min(index + 1, cards.length)} / ${cards.length}`,
-    h("div", { class: "bar" }, h("i", { style: `width:${(done / cards.length) * 100}%` })));
+    h("div", { class: "bar" }, h("i", { style: `width:${(done / cards.length) * 100}%` })),
+    run >= 2 && h("b", { class: "qz-run" }, art("fire"), ` ${t("{n}연속", { n: run })}`), nearRecord(run));
 }
 
 // The quiz leads with the language of the screen: Korean on a Korean screen, English otherwise.
@@ -3458,19 +3597,22 @@ function quizAsk() {
     quiz.limit > 0 && hurry(quiz.deadline),
     quiz.limit > 0 && h("div", { class: "timer", role: "timer", "aria-label": t("남은 시간") },
       h("i", { style: `animation-duration:${quiz.limit}ms;animation-delay:-${Math.max(0, quiz.limit - (quiz.deadline - Date.now()))}ms` })),
-    h("div", { class: `question${(first || "").length > (main === "ko" ? 55 : 95) ? " long" : ""}` },
+    h("div", { class: `question${(first || "").length > (main === "ko" ? 55 : 95) ? " long" : ""}${quiz.cards.length >= 4 && quiz.index >= quiz.cards.length - 2 ? " late" : ""}` },
+      // The character solves along (the desktop frame has its yard for that): after a while without an answer it wonders.
       h("div", { class: "q-label" }, cloze ? t("빈칸에 들어갈 단어는?") : t("이 뜻을 가진 단어는?"),
         question.sense?.part_of_speech && h("span", { class: "sense-pos" }, posIn(question.sense.part_of_speech)),
         // How far this word is from being learned: right answers in a row, and whether one was typed.
         // (For a word with several meanings: of the meaning asked. A meaning beyond the counted ones is practice.)
         question.extra ? h("span", { class: "badge plain", title: t("주요 뜻이 아니라서 익힘에는 들어가지 않아요.") }, t("연습"))
         : h("span", { class: `badge${asked.r ? "" : " plain"}`, title: question.sense ? t("주요 뜻마다 {n}번 연속 맞히고, 한 번은 써서 맞히면 다 익힌 단어가 돼요.", { n: MASTER_STREAK }) : t("{n}번 연속(쓰기 1번 포함) 맞히면 다 익힌 단어가 되어 퀴즈에서 빠져요.", { n: MASTER_STREAK }) },
-          `${asked.r ? `${t("복습")} ` : ""}${"●".repeat(Math.min(asked.s, MASTER_STREAK))}${"○".repeat(Math.max(0, MASTER_STREAK - asked.s))}${word.typed_ok ? " ✎" : ""}`)),
+          `${asked.r ? `${t("복습")} ` : ""}${"●".repeat(Math.min(asked.s, MASTER_STREAK))}${"○".repeat(Math.max(0, MASTER_STREAK - asked.s))}${word.typed_ok ? " ✎" : ""}`),
+        // The character solves along (the desktop frame has its yard for that): after a while without an answer it wonders.
+        !WIDE() && !focusOn() && h("span", { class: "q-pal", "aria-hidden": "true" }, portrait(myLook()))),
       h("p", { class: "q-ko" }, cloze ? first : mask(first || second, c)),
       defLang() === "mix" && second && h("p", { class: "q-en" }, cloze ? second : mask(second, c))),
     question.kind === "choice"
       ? [h("div", { class: `choices act${question.options.some((o) => wordIn(o.content, shownIn).length > 13) ? " wide" : ""}` }, question.options.map((option, i) =>
-          h("button", { class: "choice", onclick: () => submitAnswer(option.headword, option) },
+          h("button", { class: "choice", onclick: (e) => pickAnswer(e.currentTarget, option) },
             h("span", { class: "num" }, String(i + 1)), cloze ? englishOf(option.content) : wordIn(option === word ? c : option.content, main)))),
          h("p", { class: "small muted center act-note" }, t("알맞은 단어를 골라 보세요."))]
       : [h("form", { class: "search answer act", onsubmit: (e) => { e.preventDefault(); if (input.value.trim()) submitAnswer(input.value); } },
@@ -3561,8 +3703,14 @@ function quizDone() {
     comboFx(0);
     if (ratio >= 0.6) { confetti(ratio === 1 ? 110 : 60, 1); setTimeout(() => fireworks(ratio === 1 ? 5 : 2), 200); }
   }
+  // The first time it is shown, the result comes line after line, each with a note that climbs.
+  const reveal = !state.quiz.revealed;
+  if (reveal) {
+    state.quiz.revealed = true;
+    if (!focusOn()) [0, 1, 2, 3].forEach((k) => setTimeout(() => { if (state.quiz?.revealed && state.tab === "quiz") sfx.count(k); }, 350 + k * 320));
+  }
   return [
-    h("div", { class: "card center" },
+    h("div", { class: `card center${reveal && !focusOn() ? " reveal" : ""}` },
       h("div", { class: "score-art", "aria-hidden": "true" }, reaction(myLook(), ratio >= 0.6 ? "cheer" : "comfort")),
       h("div", { class: "score" }, `${results.length - wrong.length} / ${results.length}`),
       h("p", { class: "small muted" }, wrong.length ? t("틀린 단어는 다음 퀴즈에 다시 나와요.") : t("모두 맞혔어요! 최고예요!")),
@@ -3589,6 +3737,7 @@ function duel() {
     h, t, state, api, render, award, fail, reaction, portrait, myShop, myLook, displayName, nameOf,
     guideHero, guideSteps, guideStat, coin, toastText, locale, sfx,
     cheer: () => { cheerYard(); if (WIDE()) confetti(16, 0.7); },
+    burst: burstChoice, stamp,
     miss: () => { if (WIDE()) missFx(); },
     win: () => { if (WIDE()) { fireworks(4); confetti(90, 1); } },
     winBonus: () => (using("lion") ? LION_BONUS : 0),

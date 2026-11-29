@@ -4,10 +4,10 @@
 //
 // This file holds the rules and the screens. It gets what it needs from app.js through `c`
 // (the element builder, translations, the shared state, points, the character drawings).
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9922";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9922";
-import { clockNow } from "./clock.js?v=0.1.29-tp9922";
-import { defKind } from "./prefs.js?v=0.1.29-tp9922";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9a8v";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9a8v";
+import { clockNow } from "./clock.js?v=0.1.29-tp9a8v";
+import { defKind } from "./prefs.js?v=0.1.29-tp9a8v";
 
 export const DUEL_LENGTHS = [60, 100, 180]; // seconds; the challenger chooses
 export const DUEL_CHARGES = 3; // challenges a student can hold
@@ -205,12 +205,13 @@ export function initDuel(c) {
     if (!waiting.length && !news.length) return null;
     return h("div", { class: "duel-banners" },
       waiting.slice(0, 2).map((d) =>
-        h("button", { class: "duel-banner", onclick: () => start(d) },
+        // On the home screen a challenge leads to the duel tab (it starts there, not from here).
+        h("button", { class: "duel-banner", onclick: openTab },
           h("span", { class: "duel-vs", "aria-hidden": "true" }, "VS"),
           h("span", { class: "duel-text" },
             h("b", null, t("{name}의 도전이 왔어요!", { name: who(d.other) })),
             h("small", null, t("{n}개를 넘으면 승리", { n: d.their_score }))),
-          h("span", { class: "go" }, t("받기"), " · ", c.coin(), String(Math.min(FEE, state.user.points || 0))))),
+          h("span", { class: "go" }, t("보기")))),
       news.slice(0, 1).map((d) =>
         h("button", { class: "duel-banner news", onclick: openTab },
           h("span", { class: "duel-vs", "aria-hidden": "true" }, d.my_score > d.their_score ? "W" : d.my_score === d.their_score ? "=" : "L"),
@@ -483,10 +484,17 @@ export function initDuel(c) {
     if (!d || d.mode !== "play") return clearInterval(ticker);
     const left = d.endsAt - Date.now();
     if (left <= 0) return finish();
+    // The last ten seconds are their own stretch: they are announced, the clock grows, every
+    // second ticks, and the last three tick twice as fast.
+    if (left <= 10000 && !d.final) { d.final = true; c.stamp?.(t("10초 남았어요!"), "last"); c.sfx.drum?.(); }
+    const beat = left <= 3000 ? Math.ceil(left / 500) : Math.ceil(left / 1000);
+    if (left <= 10000 && beat !== d.ticked) { d.ticked = beat; c.sfx.tick?.(); }
+    checkLead(d);
     const clock = document.getElementById("duel-clock");
     if (clock) {
       clock.textContent = clockText(left);
       clock.classList.toggle("hurry", left < 20000);
+      clock.classList.toggle("final", left <= 10000);
     }
     const bar = document.querySelector("#duel-bar i");
     if (bar) bar.style.width = `${(left / d.ms) * 100}%`;
@@ -504,20 +512,35 @@ export function initDuel(c) {
     if (freeze && d.frozenUntil) freeze.textContent = String(Math.max(1, Math.ceil((d.frozenUntil - Date.now()) / 1000)));
   }
 
+  // Taking the lead, or losing it: a stamp and a sound at the moment it happens (said gently:
+  // "앞서가요!", "다시 따라가요!").
+  function checkLead(d) {
+    if (!d.their) return;
+    const ahead = d.score > ghostNow(d);
+    if (ahead === Boolean(d.ahead)) return;
+    d.ahead = ahead;
+    if (ahead) { c.stamp?.(t("앞서가요!"), "combo"); c.sfx.pass?.(); }
+    else if (d.score > 0) { c.stamp?.(t("다시 따라가요!"), "last"); c.sfx.caught?.(); }
+  }
+
   function pick(option) {
     const d = state.duel;
     if (!d || d.mode !== "play" || d.frozenUntil > Date.now()) return;
     const q = d.questions[d.index % d.questions.length];
     if (option === q.answer) {
-      c.sfx.right(c.myShop().character);
+      d.run = (d.run || 0) + 1; // right answers in a row ring higher and higher
+      (c.sfx.rightRun || c.sfx.right)(c.myShop().character, d.run);
+      c.burst?.(option);
       c.cheer?.();
       d.score += 1;
       d.marks.push(Math.round((Date.now() - d.startedAt) / 1000));
       d.index += 1;
+      checkLead(d);
     } else {
       // Wrong: the right answer is shown and everything stops for three seconds.
       c.sfx.wrong();
       c.miss?.();
+      d.run = 0;
       d.picked = option;
       d.frozenUntil = Date.now() + FREEZE_MS;
       setTimeout(() => {
@@ -689,7 +712,7 @@ export function initDuel(c) {
     const mark = (option) => (!frozen ? "" : option === q.answer ? " ok" : option === d.picked ? " no" : " dim");
     return [
       h("div", { class: "duel-top" },
-        h("div", { class: `duel-clock${left < 20000 ? " hurry" : ""}`, id: "duel-clock", role: "timer" }, clockText(left)),
+        h("div", { class: `duel-clock${left < 20000 ? " hurry" : ""}${left <= 10000 ? " final" : ""}`, id: "duel-clock", role: "timer" }, clockText(left)),
         d.their && h("div", { class: "duel-target" }, t("목표"), h("b", null, String(d.their.score))),
         h("div", { class: "duel-score" }, h("b", null, String(d.score)), h("span", null, t("개")))),
       h("div", { class: "duel-bar", id: "duel-bar" }, h("i", { style: `width:${(left / d.ms) * 100}%` })),

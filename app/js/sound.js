@@ -246,10 +246,46 @@ export const sfx = {
     pop(f * 0.8, 0, 0.09);
     boing(f, 0.05, 0.2, { gain: 0.11 });
   },
+  // A right answer in a quiz: the same "bo-ing", one step of the scale higher with every right
+  // answer in a row (it falls back to the first note after a miss). From three in a row a small
+  // bell rings on top, and every fifth the character joins in with its own sound.
+  rightRun(id, run = 1) {
+    const step = [0, 2, 4, 5, 7, 9, 11, 12][Math.min(Math.max(run, 1), 8) - 1];
+    const f = pitchOf(id) * 0.75 * 2 ** (step / 12);
+    pop(f * 0.8, 0, 0.09);
+    boing(f, 0.05, 0.2, { gain: 0.11 });
+    if (run >= 3) bell(f * 4, 0.16, 0.25, 0.03);
+    if (run >= 5 && run % 5 === 0) setTimeout(() => sfx.chirp(id), 320);
+  },
+  // Going past the other runner in a duel: a quick whoosh up and a bright note.
+  pass() {
+    noise(0, 0.22, { from: 500, to: 5200, q: 2, gain: 0.07, attack: 0.04 });
+    note(784, 0.12, 0.1, { wave: "triangle", gain: 0.1 });
+    note(1175, 0.2, 0.22, { wave: "triangle", gain: 0.1 });
+  },
+  // Being caught up with: two small notes down.
+  caught() {
+    note(659, 0, 0.1, { wave: "triangle", gain: 0.08 });
+    note(494, 0.1, 0.18, { wave: "triangle", gain: 0.08 });
+  },
+  // The last seconds of a question: one dry tick a second.
+  tick() {
+    click(0, 1900, 0.045);
+  },
+  // The last question: a short roll on a drum, and a beat.
+  drum() {
+    times(7, 0.055, (at, i) => thump(190, at, 0.05 + i * 0.012, 0.07));
+    thump(120, 0.42, 0.2, 0.22);
+  },
+  // The result being counted, line by line: k = which line (0, 1, 2…).
+  count(k = 0) {
+    note(880 * 2 ** (k * 2 / 12), 0, 0.09, { wave: "triangle", gain: 0.08 });
+  },
   // The streak challenge: every right answer of a stage rings one step higher than the last,
   // so the last one of the stage lands on the octave. k = which answer of the stage (1..step).
-  climb(k, step) {
-    const f = 392 * 2 ** (Math.min(k, step) / step);
+  // The higher the stage, the higher the whole climb starts (a whole tone a stage, up to five).
+  climb(k, step, stage = 0) {
+    const f = 392 * 2 ** (Math.min(stage, 5) / 6) * 2 ** (Math.min(k, step) / step);
     pop(f * 0.8, 0, 0.09);
     boing(f, 0.05, 0.2, { gain: 0.11 });
   },
