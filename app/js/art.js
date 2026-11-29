@@ -69,6 +69,25 @@ export function art(name, cls = "") {
   el.innerHTML = ART[name] || ART.star;
   return el;
 }
+// The same picture with each flat colour running from light to deep, top to bottom: the look of
+// the golden-capsule skins, for places that should feel like them (the road of levels).
+const toward = (hex, to, k) => { // hex mixed k of the way to another colour
+  const rgb = (x) => { const v = x.length === 4 ? x.slice(1).replace(/./g, "$&$&") : x.slice(1); return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16)); };
+  const a = rgb(hex), b = rgb(to);
+  return `#${a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, "0")).join("")}`;
+};
+export function glossy(el) {
+  const made = {};
+  for (const node of el.querySelectorAll("[fill]")) {
+    const fill = node.getAttribute("fill");
+    if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(fill)) continue;
+    const id = `ag-${fill.slice(1).toLowerCase()}`;
+    made[id] = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${toward(fill, "#ffffff", 0.5)}"/><stop offset=".55" stop-color="${fill}"/><stop offset="1" stop-color="${toward(fill, "#3b3550", 0.24)}"/></linearGradient>`;
+    node.setAttribute("fill", `url(#${id})`);
+  }
+  el.insertAdjacentHTML("afterbegin", `<defs>${Object.values(made).join("")}</defs>`);
+  return el;
+}
 export const artUrl = (name) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 24 24">${ART[name] || ART.star}</svg>`)}")`;
 // The pictures CSS draws by itself (before a streak count, on the urgent band).
 export function artToCss() {

@@ -4,9 +4,9 @@
 // file is what is done with them and how it is shown. Everything is kept with the account:
 // `level` { xp, got }, `bag` { tickets: { basic, gold } }, `hearts` { n, all }, and in `shop`: what
 // is owned ("wear:glasses", "skin:rabbit-moon", "concept:space"), `wear` { slot: id }, `skin` { character: id }.
-import { CONCEPTS, WEARS, SLOTS, wearById, SKINS, skinKey, skinName, MACHINES, MACHINE_KINDS, HEARTS_FOR_DRAW, wearCost, wearSpecial, LEVEL_MAX, needFor, levelFor, levelGift } from "./goods.js?v=0.1.29-tp96j9";
-import { lookOf } from "./characters.js?v=0.1.29-tp96j9";
-import { art } from "./art.js?v=0.1.29-tp96j9"; // eslint-disable-line no-unused-vars
+import { CONCEPTS, WEARS, SLOTS, wearById, SKINS, skinKey, skinName, MACHINES, MACHINE_KINDS, HEARTS_FOR_DRAW, wearCost, wearSpecial, LEVEL_MAX, needFor, levelFor, levelGift } from "./goods.js?v=0.1.29-tp96u0";
+import { lookOf } from "./characters.js?v=0.1.29-tp96u0";
+import { art, glossy } from "./art.js?v=0.1.29-tp96u0"; // eslint-disable-line no-unused-vars
 
 const TWICE_POINTS = 100; // a present the student already has turns into points
 
@@ -160,7 +160,7 @@ export function initGrow(c) {
   }
   const badge = (lv, part, cls = "", pieces = 0) => { const r = ringDash(part, pieces); return svg("0 0 44 44", `lv-badge ${cls}${r.bg ? " pieces" : ""} z${Math.min(4, Math.floor((lv - 1) / 10))}`, // coloured by its range of levels, like the small ones before names
     `<circle class="lv-ring-bg" cx="22" cy="22" r="19.5"${r.bg ? ` stroke-dasharray="${r.bg}"` : ""} transform="rotate(-90 22 22)"/><circle class="lv-ring" cx="22" cy="22" r="19.5" stroke-dasharray="${r.dash}" stroke-dashoffset="${r.off}" transform="rotate(-90 22 22)"/>` +
-    `<circle class="lv-seal" cx="22" cy="22" r="14"/><text x="22" y="22" text-anchor="middle" dominant-baseline="central">${lv}</text>`); };
+    `<defs><linearGradient id="lv-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1d1a3a" stop-opacity=".25"/></linearGradient></defs><circle class="lv-seal" cx="22" cy="22" r="14"/><circle cx="22" cy="22" r="14" fill="url(#lv-gloss)"/><text x="22" y="22" text-anchor="middle" dominant-baseline="central">${lv}</text>`); };
   // At the top left of every screen. A dot says that presents wait. A press opens the road of levels.
   function levelChip() {
     if (!state.user?.grade) return null;
@@ -237,19 +237,19 @@ export function initGrow(c) {
         if (!gate) return null;
         const y = (yOf(z * ZONE) + yOf(z * ZONE + 1)) / 2;
         return [
-          h("i", { class: `lv-mark big m-${gate[0]}`, "aria-hidden": "true", style: `top:${y + 26}px;left:20%` }, art(gate[0])),
-          h("i", { class: `lv-mark mid m-${gate[1]}`, "aria-hidden": "true", style: `top:${y - 30}px;left:80%` }, art(gate[1])),
-          h("i", { class: `lv-cloud m-${gate[2]}`, "aria-hidden": "true", style: `top:${y - 54}px;left:60%;animation-delay:-${z * 1.7}s` }, art(gate[2])),
-          h("i", { class: `lv-mark small m-${gate[3]}`, "aria-hidden": "true", style: `top:${y - 56}px;left:10%;animation-delay:-${z * 0.9}s` }, art(gate[3])),
+          h("i", { class: `lv-mark big m-${gate[0]}`, "aria-hidden": "true", style: `top:${y + 26}px;left:20%` }, glossy(art(gate[0]))),
+          h("i", { class: `lv-mark mid m-${gate[1]}`, "aria-hidden": "true", style: `top:${y - 30}px;left:80%` }, glossy(art(gate[1]))),
+          h("i", { class: `lv-cloud m-${gate[2]}`, "aria-hidden": "true", style: `top:${y - 54}px;left:60%;animation-delay:-${z * 1.7}s` }, glossy(art(gate[2]))),
+          h("i", { class: `lv-mark small m-${gate[3]}`, "aria-hidden": "true", style: `top:${y - 56}px;left:10%;animation-delay:-${z * 0.9}s` }, glossy(art(gate[3]))),
         ];
       }),
-      h("i", { class: "lv-goal", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 60}px;left:${xOf(LEVEL_MAX)}%` }, art("crown")),
-      h("i", { class: "lv-mark m-flag", "aria-hidden": "true", style: `top:${yOf(1)}px;left:72%` }, art("flag")),
+      h("i", { class: "lv-goal", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 60}px;left:${xOf(LEVEL_MAX)}%` }, glossy(art("crown"))),
+      h("i", { class: "lv-mark m-flag", "aria-hidden": "true", style: `top:${yOf(1)}px;left:72%` }, glossy(art("flag"))),
       // under the first stone, and in the sky over the last
-      h("i", { class: "lv-mark mid m-tree", "aria-hidden": "true", style: `top:${yOf(1) + 62}px;left:80%` }, art("tree")),
-      h("i", { class: "lv-mark small m-butterfly", "aria-hidden": "true", style: `top:${yOf(1) + 60}px;left:14%` }, art("butterfly")),
-      h("i", { class: "lv-twinkle", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 82}px;left:14%` }, art("spark")),
-      h("i", { class: "lv-twinkle", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 78}px;left:38%;animation-delay:-.8s` }, art("star")),
+      h("i", { class: "lv-mark mid m-tree", "aria-hidden": "true", style: `top:${yOf(1) + 62}px;left:80%` }, glossy(art("tree"))),
+      h("i", { class: "lv-mark small m-butterfly", "aria-hidden": "true", style: `top:${yOf(1) + 60}px;left:14%` }, glossy(art("butterfly"))),
+      h("i", { class: "lv-twinkle", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 82}px;left:14%` }, glossy(art("spark"))),
+      h("i", { class: "lv-twinkle", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 78}px;left:38%;animation-delay:-.8s` }, glossy(art("star"))),
       path("all"), path("done", lv), path("mid", lv),
       Array.from({ length: LEVEL_MAX }, (_, i) => {
         const n = i + 1;
@@ -259,7 +259,7 @@ export function initGrow(c) {
         const near = Math.abs(n - lv);
         const land = LANDS[Math.min(LANDS_N - 1, Math.floor((n - 1) / ZONE))];
         return [
-          h("i", { class: `lv-scene s${n % 3} a${n % 5}`, "aria-hidden": "true", style: `top:${yOf(n)}px;${left ? "left:3%" : "right:3%"};animation-delay:-${(n % 7) * 0.6}s` }, art(land[n % 5])),
+          h("i", { class: `lv-scene s${n % 3} a${n % 5}`, "aria-hidden": "true", style: `top:${yOf(n)}px;${left ? "left:3%" : "right:3%"};animation-delay:-${(n % 7) * 0.6}s` }, glossy(art(land[n % 5]))),
           h("button", { class: `lv-step lv-stone ${where}${big ? " big" : ""}${n === lv ? " here" : ""}${n === just ? " just" : ""}`, style: `left:${xOf(n)}%;top:${yOf(n)}px;${at == null && near < 7 ? `animation-delay:${near * 60}ms` : ""}`, disabled: where !== "ready",
             title: where === "ready" ? t("받기") : t("단어 {n}개", { n: needFor(n) }), "aria-label": `Lv.${n}`, onclick: () => claim(n) },
             where === "got" ? h("i", { class: "check-i", "aria-hidden": "true" }) : String(n),

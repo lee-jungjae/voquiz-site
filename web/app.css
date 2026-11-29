@@ -3692,6 +3692,18 @@ html[data-concept="aurora"] .use b { color: #f08a7a; }
 .lv-badge.z3 .lv-seal { fill: #7a6fd0; }
 .lv-badge.z4 .lv-seal { fill: #e0569a; }
 .lv-badge text { fill: #fff; }
+/* The road of levels in the look of the golden-capsule skins: colours run light to deep. */
+.lv-zone { --tint: 24%; background: linear-gradient(180deg, color-mix(in srgb, var(--z) calc(var(--tint) * .45), var(--surface)), color-mix(in srgb, var(--z) calc(var(--tint) * 1.7), var(--surface))) !important; }
+.lv-zone::before { background: color-mix(in srgb, var(--z) calc(var(--tint) * .45), var(--surface)); }
+.lv-zone.z0 { --z: #8fcf6b; } .lv-zone.z1 { --z: #ffd84d; } .lv-zone.z2 { --z: #7cc6fe; } .lv-zone.z3 { --z: #cfe3f5; --tint: 55%; } .lv-zone.z4 { --z: #9aa5ff; --tint: 26%; }
+.lv-stone { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 82%, #fff), color-mix(in srgb, var(--bg) 84%, var(--accent))); }
+.lv-stone.locked { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 86%, #fff), color-mix(in srgb, var(--bg) 78%, var(--border))); }
+.lv-stone.start, .lv-stone.got { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 60%, #fff), var(--accent) 58%, color-mix(in srgb, var(--accent) 80%, #1d1a3a)); }
+.lv-stone.big { background: linear-gradient(180deg, #fff7c9, #ffe08a 52%, #f7bd3d); }
+.lv-stone.big.got { background: linear-gradient(180deg, #ffd84d, #e6a700 55%, #c98a14); }
+.lv-road .gift-b { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 84%, #fff), color-mix(in srgb, var(--bg) 88%, var(--accent))); }
+.lv-road .lv-tag.big .gift-b { background: linear-gradient(180deg, #fffbe6, #ffeeb0); color: #5a3d00; }
+.lv-duo::before { background: repeating-conic-gradient(color-mix(in srgb, #ffe45c 50%, transparent) 0 2deg, color-mix(in srgb, #ffa01e 38%, transparent) 12deg, transparent 12deg 24deg); }
 .lv-pill .lv-seal { fill: #fff; }
 .lv-pill .lv-badge text { fill: var(--accent); }
 
