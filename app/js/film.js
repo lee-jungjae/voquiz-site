@@ -229,12 +229,13 @@ function make() {
   // It plays only while it can be seen: off the screen or in a hidden panel it waits, then starts the scene again.
   const sync = () => {
     if (calm) return;
-    const can = seen && root.isConnected && !document.hidden && !paused;
+    const can = seen && root.isConnected && !document.hidden && !paused && !document.querySelector(".intro-cover"); // the name's story first, then the film
     if (can && !running) show(index);
     else if (!can && running) stop();
   };
   new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; sync(); }, { threshold: 0.25 }).observe(root);
   document.addEventListener("visibilitychange", sync);
+  window.addEventListener("voquiz:intro", sync); // the cover of the name's story has come or gone
 
   // Called every time the screen is drawn: the labels follow the screen's language, and so does the scene.
   function redraw() {

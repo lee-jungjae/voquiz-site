@@ -1,36 +1,36 @@
-import { api, DEMO } from "./api.js?v=0.1.29-tp90t1";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp90t1";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp90t1";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp90t1";
-import { cleanEntry } from "./clean.js?v=0.1.29-tp90t1";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp90t1";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp90t1";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp90t1";
-import { initGrow } from "./grow.js?v=0.1.29-tp90t1";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp90t1";
-import { art, artToCss } from "./art.js?v=0.1.29-tp90t1";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp90t1";
+import { api, DEMO } from "./api.js?v=0.1.29-tp9416";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp9416";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp9416";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp9416";
+import { cleanEntry } from "./clean.js?v=0.1.29-tp9416";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp9416";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp9416";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp9416";
+import { initGrow } from "./grow.js?v=0.1.29-tp9416";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp9416";
+import { art, artToCss } from "./art.js?v=0.1.29-tp9416";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp9416";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.29-tp90t1";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp90t1";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.29-tp90t1";
-import { initDesktop } from "./desktop.js?v=0.1.29-tp90t1";
-import { clockNow } from "./clock.js?v=0.1.29-tp90t1";
-import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp90t1";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp90t1";
-import { initDuel } from "./duel.js?v=0.1.29-tp90t1";
-import { initFriends } from "./friends.js?v=0.1.29-tp90t1";
-import { MOTTOS } from "./mottos.js?v=0.1.29-tp90t1";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp90t1";
-import { SIGNATURES } from "./signatures.js?v=0.1.29-tp90t1";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp90t1";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp90t1";
-import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp90t1";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp90t1";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp90t1";
-import { refreshWords } from "./words-remote.js?v=0.1.29-tp90t1";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp90t1";
+import { film } from "./film.js?v=0.1.29-tp9416";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp9416";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.29-tp9416";
+import { initDesktop } from "./desktop.js?v=0.1.29-tp9416";
+import { clockNow } from "./clock.js?v=0.1.29-tp9416";
+import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp9416";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp9416";
+import { initDuel } from "./duel.js?v=0.1.29-tp9416";
+import { initFriends } from "./friends.js?v=0.1.29-tp9416";
+import { MOTTOS } from "./mottos.js?v=0.1.29-tp9416";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp9416";
+import { SIGNATURES } from "./signatures.js?v=0.1.29-tp9416";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp9416";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp9416";
+import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp9416";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9416";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9416";
+import { refreshWords } from "./words-remote.js?v=0.1.29-tp9416";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp9416";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -139,8 +139,10 @@ function introOnce() {
   if (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
   localStorage.setItem(INTRO_DAY, todayKey());
   const el = h("div", { class: "intro-cover", role: "img", "aria-label": "VOQUIZ", onclick: () => close() }, wordmarkIntro(WIDE() ? 84 : 58, true));
-  const close = () => { el.classList.add("out"); setTimeout(() => el.remove(), 300); };
+  const told = () => window.dispatchEvent(new Event("voquiz:intro")); // the intro film waits for the cover to go
+  const close = () => { el.classList.add("out"); setTimeout(() => { el.remove(); told(); }, 300); };
   document.body.append(el);
+  told();
   setTimeout(close, INTRO_MS + 250);
 }
 if (DEMO) globalThis.voquizIntro = () => { localStorage.removeItem(INTRO_DAY); introOnce(); };
@@ -4359,12 +4361,13 @@ function gradePicker() {
 const TYPED_CODE = "wb_invite_typed";
 const typedCode = () => localStorage.getItem(TYPED_CODE) || "";
 function loginView() {
-  // The web version: the logo first, the film in the middle, then the invite code and the way in.
+  // The web version: like the extension (the film, one line, the way in), then the invite code.
+  // The name's story plays over the screen once a day, not as a logo in it.
+  if (WEB) introOnce();
   if (WEB) return h("div", { class: "step splash with-film web-login" },
-    h("h1", { class: "brand" }, introBrand()),
-    h("p", { class: "web-tag" }, t("한국어와 영어, 두 언어로 단어를 쉽게 익혀요.")),
     film(),
     h("div", { class: "after-film" },
+      h("p", { class: "lang-word" }, t("한국어와 영어, 두 언어로 단어를 쉽게 익혀요.")),
       // The way in for everyone who has joined already: no code is asked for.
       h("button", { class: "btn", disabled: state.busy, onclick: () => { localStorage.removeItem(TYPED_CODE); signIn(); } }, DEMO ? t("데모로 시작하기") : t("Google 계정으로 로그인")),
       noticeBox(),

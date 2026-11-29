@@ -139,8 +139,10 @@ function introOnce() {
   if (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
   localStorage.setItem(INTRO_DAY, todayKey());
   const el = h("div", { class: "intro-cover", role: "img", "aria-label": "VOQUIZ", onclick: () => close() }, wordmarkIntro(WIDE() ? 84 : 58, true));
-  const close = () => { el.classList.add("out"); setTimeout(() => el.remove(), 300); };
+  const told = () => window.dispatchEvent(new Event("voquiz:intro")); // the intro film waits for the cover to go
+  const close = () => { el.classList.add("out"); setTimeout(() => { el.remove(); told(); }, 300); };
   document.body.append(el);
+  told();
   setTimeout(close, INTRO_MS + 250);
 }
 if (DEMO) globalThis.voquizIntro = () => { localStorage.removeItem(INTRO_DAY); introOnce(); };
@@ -4359,12 +4361,13 @@ function gradePicker() {
 const TYPED_CODE = "wb_invite_typed";
 const typedCode = () => localStorage.getItem(TYPED_CODE) || "";
 function loginView() {
-  // The web version: the logo first, the film in the middle, then the invite code and the way in.
+  // The web version: like the extension (the film, one line, the way in), then the invite code.
+  // The name's story plays over the screen once a day, not as a logo in it.
+  if (WEB) introOnce();
   if (WEB) return h("div", { class: "step splash with-film web-login" },
-    h("h1", { class: "brand" }, introBrand()),
-    h("p", { class: "web-tag" }, t("한국어와 영어, 두 언어로 단어를 쉽게 익혀요.")),
     film(),
     h("div", { class: "after-film" },
+      h("p", { class: "lang-word" }, t("한국어와 영어, 두 언어로 단어를 쉽게 익혀요.")),
       // The way in for everyone who has joined already: no code is asked for.
       h("button", { class: "btn", disabled: state.busy, onclick: () => { localStorage.removeItem(TYPED_CODE); signIn(); } }, DEMO ? t("데모로 시작하기") : t("Google 계정으로 로그인")),
       noticeBox(),

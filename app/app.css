@@ -2752,7 +2752,8 @@ nav button.gulp svg { animation: tab-gulp .38s ease-out; }
 .web-login { align-items: stretch; text-align: center; }
 .web-login > h1.brand { margin: 10px 0 0; display: flex; justify-content: center; }
 .web-login > .web-tag { margin: 8px 0 18px; color: var(--muted); font-size: 15px; }
-.web-login .after-film { margin: 0; padding: 20px 4px 4px; gap: 14px; }
+.web-login .after-film { margin: 0; padding: 22px 4px 4px; gap: 14px; }
+.web-login .after-film .lang-word { margin-bottom: 4px; }
 .login-code { display: grid; gap: 6px; text-align: left; }
 .login-code label { font-size: 13px; font-weight: 600; }
 .login-code input { width: 100%; padding: 13px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); font-size: 17px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
