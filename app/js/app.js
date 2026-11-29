@@ -14,7 +14,7 @@ artToCss();
 setTimeout(() => peekSoon(true), 0);
 import { film } from "./film.js";
 import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins } from "./fx.js";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js";
 import { initDesktop } from "./desktop.js";
 import { clockNow } from "./clock.js";
 import { BANDS, bandOf } from "./levels.js";
@@ -740,7 +740,8 @@ function startQuiz() {
   api.saveProfile({ quizStarts: state.user.quizStarts }).catch(console.error);
   // Each card becomes a typed question or a multiple-choice one, mixed at random.
   const questions = quizQuestions(cards);
-  state.quiz = { cards, questions, fee, index: 0, phase: "ask", typed: "", correct: false, results: [] };
+  state.quiz = { cards, questions, fee, index: 0, phase: "ask", typed: "", correct: false, results: [], placeBefore: leaguePlace() };
+  if (!state.homeRank) loadHomeLeague(true); // so that the result can say where the quiz took me in the league
   state.focus = "answer";
   if (WIDE()) comboFx(0);
   stamp(t("시작!"), "go");
@@ -2816,6 +2817,7 @@ function nextChallengeWord() {
     if (state.challenge !== c || c.phase !== "ask" || c.question !== question) return;
     Object.assign(c, { timedOut: true, picked: "", phase: "wrong" });
     sfx.time();
+    endScene(c);
     render();
     setTimeout(() => { if (state.challenge === c && c.phase === "wrong") missChallenge(); }, 1700);
   }, c.limit);
@@ -2863,6 +2865,7 @@ function pickChallenge(option) {
     sfx.wrong();
     if (WIDE()) { missFx(); comboFx(0); }
     c.phase = "wrong"; // show the right answer for a moment before the result
+    endScene(c);
     setTimeout(() => { if (state.challenge === c && c.phase === "wrong") missChallenge(); }, 1700);
   }
   render();
@@ -2880,6 +2883,15 @@ function missChallenge() {
   render();
 }
 
+// A run about to end (no character left to save it): its lamps go out one after another and the
+// run is stamped, before the result. A run longer than ever keeps its lamps, in gold.
+const runEnding = (c) => !(["skull", "rose"].some(using) && !c.revived);
+function endScene(c) {
+  if (!runEnding(c) || c.streak === 0) return;
+  const record = c.streak > bestStreak();
+  if (!record) setTimeout(() => { if (state.challenge === c && c.phase === "wrong") sfx.out(Math.min(6, (c.streak % streakRules().step) || 3)); }, 450);
+  setTimeout(() => { if (state.challenge === c && c.phase === "wrong") stamp(t("{n}연속", { n: c.streak }), record ? "combo hot" : "last"); }, 950);
+}
 function finishChallenge(clearedAll) {
   const c = state.challenge;
   if (c.phase === "over") return;
@@ -2939,7 +2951,7 @@ function challengeView() {
     h("div", { class: "ch-stage" }, h("i", { "aria-hidden": "true" }, art(look.icon)),
       h("b", null, t("{n}단계", { n: stage + 1 })), h("small", null, `${t(look.name)} · +${stagePoints(stage)}`)));
   // Ten lamps: one lights with every right answer; the tenth opens the next stage.
-  const lamps = h("div", { class: "stage-lamps", role: "img", "aria-label": t("다음 단계까지 {n}개", { n: step - inStage }) },
+  const lamps = h("div", { class: `stage-lamps${c.phase === "wrong" && runEnding(c) ? (c.streak > bestStreak() ? " gold" : " out") : ""}`, role: "img", "aria-label": t("다음 단계까지 {n}개", { n: step - inStage }) },
     Array.from({ length: step }, (_, i) => h("i", { class: i < inStage ? "on" : i === inStage && c.phase === "ask" ? "next" : "" })),
     // close to the next stage: said in words too
     step - inStage <= 3 && h("small", { class: "lamps-near" }, t("다음 단계까지 {n}개", { n: step - inStage })));
@@ -3171,14 +3183,32 @@ function lastLeague() {
     return kept?.week === lastWeekKey() ? kept : null;
   } catch { return null; }
 }
+// My place in this week's league as far as it is known here (null before the first point of the week).
+function leaguePlace() {
+  if (!state.homeRank || weekEarned() === 0) return null;
+  const me = leagueRows(state.homeRank, false).find((row) => row.me);
+  return me ? { rank: me.rank, zone: me.zone } : null;
+}
+// After a quiz: the place it took me to, when that is better than before.
+function leagueMove(quiz) {
+  if (quiz.retry) return null;
+  const now = leaguePlace(), was = quiz.placeBefore;
+  if (!now || (was && now.rank >= was.rank)) return null;
+  const league = TIERS[myTier()];
+  return h("button", { class: "league-note themed move", style: leagueStyle(league), onclick: () => { state.quiz = null; state.rankScope = "all"; state.rankKind = "points"; openRankings(); } },
+    leagueBadge(league),
+    h("span", null, h("b", null, was ? t("리그 {a}등 → {b}등!", { a: was.rank, b: now.rank }) : t("이번 주 리그 {b}등!", { b: now.rank })),
+      now.zone === "up" && was?.zone !== "up" && [" · ", t("승급권에 들어왔어요!")]),
+    h("i", { "aria-hidden": "true" }, "›"));
+}
 let homeLeagueAt = 0;
 async function loadHomeLeague(force = false) {
-  if (!state.user?.grade || weekEarned() === 0) return;
+  if (!state.user?.grade || (!force && weekEarned() === 0)) return;
   if (!force && Date.now() - homeLeagueAt < 10 * 60000) return;
   homeLeagueAt = Date.now();
   try {
     state.homeRank = await api.getRankings(state.user.grade, false);
-    if (state.tab === "search") render();
+    if (state.tab === "search" || (state.tab === "quiz" && state.quiz && state.quiz.index >= state.quiz.cards.length)) render();
   } catch (err) { console.error(err); }
 }
 const resultWord = (kept) => (kept.result === "up" ? t("승급!") : kept.result === "down" || kept.result === "rest" ? t("한 등급 내려왔어요") : t("유지"));
@@ -3714,7 +3744,8 @@ function quizDone() {
       h("div", { class: "score-art", "aria-hidden": "true" }, reaction(myLook(), ratio >= 0.6 ? "cheer" : "comfort")),
       h("div", { class: "score" }, `${results.length - wrong.length} / ${results.length}`),
       h("p", { class: "small muted" }, wrong.length ? t("틀린 단어는 다음 퀴즈에 다시 나와요.") : t("모두 맞혔어요! 최고예요!")),
-      state.quiz.retry ? h("p", { class: "small muted" }, t("연습이라 포인트와 기록은 그대로예요.")) : settlement(state.quiz)),
+      state.quiz.retry ? h("p", { class: "small muted" }, t("연습이라 포인트와 기록은 그대로예요.")) : settlement(state.quiz),
+      leagueMove(state.quiz)),
     wrong.length > 0 && h("div", { class: "list", style: "margin-top:10px" }, wrong.map(({ word }) =>
       h("div", { class: "item" },
         h("div", { class: "avatar", "aria-hidden": "true" }, [...word.headword][0].toUpperCase()),
@@ -3738,6 +3769,7 @@ function duel() {
     guideHero, guideSteps, guideStat, coin, toastText, locale, sfx,
     cheer: () => { cheerYard(); if (WIDE()) confetti(16, 0.7); },
     burst: burstChoice, stamp,
+    thaw: () => { thaw(); sfx.crack(); },
     miss: () => { if (WIDE()) missFx(); },
     win: () => { if (WIDE()) { fireworks(4); confetti(90, 1); } },
     winBonus: () => (using("lion") ? LION_BONUS : 0),

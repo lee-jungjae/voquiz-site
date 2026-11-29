@@ -546,6 +546,7 @@ export function initDuel(c) {
       setTimeout(() => {
         if (state.duel !== d || d.mode !== "play") return;
         Object.assign(d, { frozenUntil: 0, picked: null, index: d.index + 1 });
+        c.thaw?.(); // the ice breaks
         c.render();
       }, FREEZE_MS);
     }
@@ -718,6 +719,7 @@ export function initDuel(c) {
       h("div", { class: "duel-bar", id: "duel-bar" }, h("i", { style: `width:${(left / d.ms) * 100}%` })),
       raceView(),
       h("div", { class: `ch-prompt${q.long ? " long" : ""}` }, q.prompt),
+      frozen && h("i", { class: "duel-frost", "aria-hidden": "true" }),
       frozen && h("p", { class: "duel-freeze act-note" }, t("틀렸어요! 잠깐 멈춤"), h("b", { id: "duel-freeze" }, String(Math.ceil((d.frozenUntil - Date.now()) / 1000)))),
       h("div", { class: `choices act${q.options.some((o) => o.length > 9) ? " wide" : ""}` }, q.options.map((option, i) =>
         h("button", { class: `choice${mark(option)}`, disabled: frozen, onclick: () => pick(option) },

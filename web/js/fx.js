@@ -3,7 +3,7 @@
 // stamp for the run, a glow round the window that grows with it, a shake and a red flash on a
 // wrong answer, fireworks at a good result. Nothing here changes a game; it only shows it.
 // (A phone, and the extension's side panel, never call any of this.)
-import { focusOn } from "./prefs.js?v=0.1.29-tp9a8v";
+import { focusOn } from "./prefs.js?v=0.1.29-tp9f56";
 const still = () => Boolean(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 const COLORS = ["#655f9f", "#bbd86b", "#ffd166", "#ff8fab", "#7cc6fe", "#23552b", "#a9a4d4", "#ff9f43"];
 const can = () => !still() && !focusOn() && Boolean(document.body.animate);
@@ -95,6 +95,15 @@ export function burst(el, amount = 9) {
     star.animate([{ transform: "translate(0, 0) scale(.3) rotate(0deg)", opacity: 1 }, { transform: `translate(${Math.cos(turn) * far}px, ${Math.sin(turn) * far - 14}px) scale(1) rotate(${140 + Math.random() * 120}deg)`, opacity: 1, offset: 0.6 }, { transform: `translate(${Math.cos(turn) * far * 1.15}px, ${Math.sin(turn) * far * 1.15 + 6}px) scale(.4) rotate(260deg)`, opacity: 0 }],
       { duration: 520 + Math.random() * 200, easing: "cubic-bezier(.2, .8, .3, 1)", fill: "forwards" });
   }
+}
+// The ice of a pause breaking: a pale flash over the window, and splinters from the choices.
+export function thaw() {
+  if (!can()) return;
+  const flash = document.createElement("div");
+  flash.className = "fx-thaw";
+  flash.setAttribute("aria-hidden", "true");
+  document.body.append(flash);
+  setTimeout(() => flash.remove(), 450);
 }
 // Coins flying from where they were won to the purse at the top, which gives a little jump.
 export function flyCoins(from, to, amount = 3) {

@@ -257,6 +257,15 @@ export const sfx = {
     if (run >= 3) bell(f * 4, 0.16, 0.25, 0.03);
     if (run >= 5 && run % 5 === 0) setTimeout(() => sfx.chirp(id), 320);
   },
+  // The lamps of a run going out one after another: small notes stepping down.
+  out(n = 5) {
+    times(Math.min(Math.max(n, 2), 6), 0.11, (at, i) => note(660 * 2 ** (-i * 2 / 12), at, 0.09, { wave: "triangle", gain: 0.07 }));
+  },
+  // Ice breaking (the pause after a miss in a duel is over): a bright crack and splinters.
+  crack() {
+    noise(0, 0.08, { type: "highpass", from: 5000, gain: 0.09, attack: 0.002 });
+    [3136, 3951, 2637].forEach((f, i) => note(f, 0.03 + i * 0.035, 0.12, { gain: 0.04 }));
+  },
   // Going past the other runner in a duel: a quick whoosh up and a bright note.
   pass() {
     noise(0, 0.22, { from: 500, to: 5200, q: 2, gain: 0.07, attack: 0.04 });

@@ -96,6 +96,15 @@ export function burst(el, amount = 9) {
       { duration: 520 + Math.random() * 200, easing: "cubic-bezier(.2, .8, .3, 1)", fill: "forwards" });
   }
 }
+// The ice of a pause breaking: a pale flash over the window, and splinters from the choices.
+export function thaw() {
+  if (!can()) return;
+  const flash = document.createElement("div");
+  flash.className = "fx-thaw";
+  flash.setAttribute("aria-hidden", "true");
+  document.body.append(flash);
+  setTimeout(() => flash.remove(), 450);
+}
 // Coins flying from where they were won to the purse at the top, which gives a little jump.
 export function flyCoins(from, to, amount = 3) {
   if (!can() || !from?.isConnected || !to?.isConnected) return;

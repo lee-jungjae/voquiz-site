@@ -4,10 +4,10 @@
 //
 // This file holds the rules and the screens. It gets what it needs from app.js through `c`
 // (the element builder, translations, the shared state, points, the character drawings).
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9a8v";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9a8v";
-import { clockNow } from "./clock.js?v=0.1.29-tp9a8v";
-import { defKind } from "./prefs.js?v=0.1.29-tp9a8v";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9f56";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9f56";
+import { clockNow } from "./clock.js?v=0.1.29-tp9f56";
+import { defKind } from "./prefs.js?v=0.1.29-tp9f56";
 
 export const DUEL_LENGTHS = [60, 100, 180]; // seconds; the challenger chooses
 export const DUEL_CHARGES = 3; // challenges a student can hold
@@ -546,6 +546,7 @@ export function initDuel(c) {
       setTimeout(() => {
         if (state.duel !== d || d.mode !== "play") return;
         Object.assign(d, { frozenUntil: 0, picked: null, index: d.index + 1 });
+        c.thaw?.(); // the ice breaks
         c.render();
       }, FREEZE_MS);
     }
@@ -718,6 +719,7 @@ export function initDuel(c) {
       h("div", { class: "duel-bar", id: "duel-bar" }, h("i", { style: `width:${(left / d.ms) * 100}%` })),
       raceView(),
       h("div", { class: `ch-prompt${q.long ? " long" : ""}` }, q.prompt),
+      frozen && h("i", { class: "duel-frost", "aria-hidden": "true" }),
       frozen && h("p", { class: "duel-freeze act-note" }, t("틀렸어요! 잠깐 멈춤"), h("b", { id: "duel-freeze" }, String(Math.ceil((d.frozenUntil - Date.now()) / 1000)))),
       h("div", { class: `choices act${q.options.some((o) => o.length > 9) ? " wide" : ""}` }, q.options.map((option, i) =>
         h("button", { class: `choice${mark(option)}`, disabled: frozen, onclick: () => pick(option) },
