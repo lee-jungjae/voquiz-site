@@ -3277,13 +3277,14 @@ function leagueCard(rows) {
   const friendsOnly = state.rankScope === "friends";
   const safe = rows[rows.length - MOVE - 1]; // the last place that stays
   const hint = leagueHint(rows, friendsOnly);
-  return h("button", { class: `league themed${up ? " up" : ""}`, style: leagueStyle(league), title: t("리그 안내 보기"), onclick: () => { state.leagueInfo = true; render(); } },
-    leagueBadge(league),
+  // Friends can be in other leagues, so their board carries no tier name, colours or badge.
+  return h(friendsOnly ? "div" : "button", friendsOnly ? { class: "league" } : { class: `league themed${up ? " up" : ""}`, style: leagueStyle(league), title: t("리그 안내 보기"), onclick: () => { state.leagueInfo = true; render(); } },
+    !friendsOnly && leagueBadge(league),
     h("div", { class: "league-text" },
-      h("small", null, h("strong", null, tierName(tier)), " · ", left <= 1 ? t("오늘 끝나요") : t("{n}일 남음", { n: left })),
+      h("small", null, h("strong", null, friendsOnly ? t("친구 순위") : tierName(tier)), " · ", left <= 1 ? t("오늘 끝나요") : t("{n}일 남음", { n: left })),
       h("b", null, up ? t("▲ {n}계단 올랐어요! 지금 {r}등", { n: state.leagueUp, r: me.rank }) : t("지금 {r}등 · 이번 주 {p}점", { r: me.rank, p: me.score })),
       h("span", null, hint)),
-    h("i", { class: "league-more", "aria-hidden": "true" }, "›"));
+    !friendsOnly && h("i", { class: "league-more", "aria-hidden": "true" }, "›"));
 }
 
 // What the league is, when it starts again, how points are earned, and who is playing this week
@@ -4293,7 +4294,7 @@ function shopSection() {
   const whole = conceptById(myShop().concept);
   const look = ["concept", "theme", "bg", "font"].includes(state.lookKind) ? state.lookKind : "all";
   // While a whole theme is on, the colour and the background are the theme's own.
-  const wholeNote = () => whole.vars && h("p", { class: "small muted whole-note" }, t("지금은 ‘{name}’ 테마를 쓰고 있어요. 여기서 하나를 고르면 기본 테마로 돌아가요.", { name: t(whole.name) }));
+  const wholeNote = () => whole.vars && h("p", { class: "small muted whole-note" }, t("지금은 ‘{name}’ 테마를 쓰고 있어요. 여기서 색상이나 배경을 고르면 기본 테마로 돌아가요.", { name: t(whole.name) }));
   return h("section", { class: "shop" },
     h("div", { class: "segment many", role: "tablist" }, tabs.map(([id, label, count]) =>
       h("button", { role: "tab", "aria-selected": String(tab === id), onclick: () => { markShopSeen(); Object.assign(state, { shopTab: id, confirmBuy: null }); render(); } },
@@ -4310,7 +4311,7 @@ function shopSection() {
         h("button", { class: "chip", "aria-pressed": String(look === id), onclick: () => { Object.assign(state, { lookKind: id, confirmBuy: null }); render(); } }, label, h("small", null, String(count))))),
     tab === "concept" && [
       (look === "all" || look === "concept") && shelf("concept", look === "all" ? t("테마") : null, CONCEPTS),
-      look !== "concept" && wholeNote(),
+      look !== "concept" && look !== "font" && wholeNote(), // a font keeps the theme
       (look === "all" || look === "theme") && shelf("theme", look === "all" ? t("색상") : null, THEMES),
       (look === "all" || look === "bg") && shelf("bg", look === "all" ? t("배경") : null, BACKGROUNDS),
       (look === "all" || look === "font") && shelf("font", look === "all" ? t("글꼴") : null, FONTS)]);

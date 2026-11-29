@@ -1,36 +1,36 @@
-import { api, DEMO } from "./api.js?v=0.1.29-tp9gsl";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp9gsl";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp9gsl";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp9gsl";
-import { cleanEntry } from "./clean.js?v=0.1.29-tp9gsl";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp9gsl";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp9gsl";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp9gsl";
-import { initGrow } from "./grow.js?v=0.1.29-tp9gsl";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp9gsl";
-import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.29-tp9gsl";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp9gsl";
+import { api, DEMO } from "./api.js?v=0.1.29-tp9l34";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp9l34";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp9l34";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp9l34";
+import { cleanEntry } from "./clean.js?v=0.1.29-tp9l34";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp9l34";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp9l34";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp9l34";
+import { initGrow } from "./grow.js?v=0.1.29-tp9l34";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp9l34";
+import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.29-tp9l34";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp9l34";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.29-tp9gsl";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp9gsl";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.29-tp9gsl";
-import { initDesktop } from "./desktop.js?v=0.1.29-tp9gsl";
-import { clockNow } from "./clock.js?v=0.1.29-tp9gsl";
-import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp9gsl";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp9gsl";
-import { initDuel } from "./duel.js?v=0.1.29-tp9gsl";
-import { initFriends } from "./friends.js?v=0.1.29-tp9gsl";
-import { MOTTOS } from "./mottos.js?v=0.1.29-tp9gsl";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp9gsl";
-import { SIGNATURES } from "./signatures.js?v=0.1.29-tp9gsl";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp9gsl";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp9gsl";
-import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp9gsl";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9gsl";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9gsl";
-import { refreshWords } from "./words-remote.js?v=0.1.29-tp9gsl";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp9gsl";
+import { film } from "./film.js?v=0.1.29-tp9l34";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp9l34";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.29-tp9l34";
+import { initDesktop } from "./desktop.js?v=0.1.29-tp9l34";
+import { clockNow } from "./clock.js?v=0.1.29-tp9l34";
+import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp9l34";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp9l34";
+import { initDuel } from "./duel.js?v=0.1.29-tp9l34";
+import { initFriends } from "./friends.js?v=0.1.29-tp9l34";
+import { MOTTOS } from "./mottos.js?v=0.1.29-tp9l34";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp9l34";
+import { SIGNATURES } from "./signatures.js?v=0.1.29-tp9l34";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp9l34";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp9l34";
+import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp9l34";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9l34";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9l34";
+import { refreshWords } from "./words-remote.js?v=0.1.29-tp9l34";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp9l34";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -3277,13 +3277,14 @@ function leagueCard(rows) {
   const friendsOnly = state.rankScope === "friends";
   const safe = rows[rows.length - MOVE - 1]; // the last place that stays
   const hint = leagueHint(rows, friendsOnly);
-  return h("button", { class: `league themed${up ? " up" : ""}`, style: leagueStyle(league), title: t("리그 안내 보기"), onclick: () => { state.leagueInfo = true; render(); } },
-    leagueBadge(league),
+  // Friends can be in other leagues, so their board carries no tier name, colours or badge.
+  return h(friendsOnly ? "div" : "button", friendsOnly ? { class: "league" } : { class: `league themed${up ? " up" : ""}`, style: leagueStyle(league), title: t("리그 안내 보기"), onclick: () => { state.leagueInfo = true; render(); } },
+    !friendsOnly && leagueBadge(league),
     h("div", { class: "league-text" },
-      h("small", null, h("strong", null, tierName(tier)), " · ", left <= 1 ? t("오늘 끝나요") : t("{n}일 남음", { n: left })),
+      h("small", null, h("strong", null, friendsOnly ? t("친구 순위") : tierName(tier)), " · ", left <= 1 ? t("오늘 끝나요") : t("{n}일 남음", { n: left })),
       h("b", null, up ? t("▲ {n}계단 올랐어요! 지금 {r}등", { n: state.leagueUp, r: me.rank }) : t("지금 {r}등 · 이번 주 {p}점", { r: me.rank, p: me.score })),
       h("span", null, hint)),
-    h("i", { class: "league-more", "aria-hidden": "true" }, "›"));
+    !friendsOnly && h("i", { class: "league-more", "aria-hidden": "true" }, "›"));
 }
 
 // What the league is, when it starts again, how points are earned, and who is playing this week
@@ -4293,7 +4294,7 @@ function shopSection() {
   const whole = conceptById(myShop().concept);
   const look = ["concept", "theme", "bg", "font"].includes(state.lookKind) ? state.lookKind : "all";
   // While a whole theme is on, the colour and the background are the theme's own.
-  const wholeNote = () => whole.vars && h("p", { class: "small muted whole-note" }, t("지금은 ‘{name}’ 테마를 쓰고 있어요. 여기서 하나를 고르면 기본 테마로 돌아가요.", { name: t(whole.name) }));
+  const wholeNote = () => whole.vars && h("p", { class: "small muted whole-note" }, t("지금은 ‘{name}’ 테마를 쓰고 있어요. 여기서 색상이나 배경을 고르면 기본 테마로 돌아가요.", { name: t(whole.name) }));
   return h("section", { class: "shop" },
     h("div", { class: "segment many", role: "tablist" }, tabs.map(([id, label, count]) =>
       h("button", { role: "tab", "aria-selected": String(tab === id), onclick: () => { markShopSeen(); Object.assign(state, { shopTab: id, confirmBuy: null }); render(); } },
@@ -4310,7 +4311,7 @@ function shopSection() {
         h("button", { class: "chip", "aria-pressed": String(look === id), onclick: () => { Object.assign(state, { lookKind: id, confirmBuy: null }); render(); } }, label, h("small", null, String(count))))),
     tab === "concept" && [
       (look === "all" || look === "concept") && shelf("concept", look === "all" ? t("테마") : null, CONCEPTS),
-      look !== "concept" && wholeNote(),
+      look !== "concept" && look !== "font" && wholeNote(), // a font keeps the theme
       (look === "all" || look === "theme") && shelf("theme", look === "all" ? t("색상") : null, THEMES),
       (look === "all" || look === "bg") && shelf("bg", look === "all" ? t("배경") : null, BACKGROUNDS),
       (look === "all" || look === "font") && shelf("font", look === "all" ? t("글꼴") : null, FONTS)]);

@@ -68,14 +68,14 @@ export const CONCEPTS = [
 ];
 export const conceptById = (id) => CONCEPTS.find((x) => x.id === id) || CONCEPTS[0];
 
-import { THEMED } from "./skins-themed.js?v=0.1.29-tp9gsl";
-import { PATTERNS, AURAS } from "./skin-art.js?v=0.1.29-tp9gsl";
-import { getLang } from "./i18n.js?v=0.1.29-tp9gsl";
-import { stroke, star, twinkle, heart } from "./wear-art.js?v=0.1.29-tp9gsl";
-import { HEAD_WEARS } from "./wears-head.js?v=0.1.29-tp9gsl";
-import { FACE_WEARS } from "./wears-face.js?v=0.1.29-tp9gsl";
-import { HOLD_WEARS } from "./wears-hold.js?v=0.1.29-tp9gsl";
-import { AROUND_WEARS } from "./wears-around.js?v=0.1.29-tp9gsl";
+import { THEMED } from "./skins-themed.js?v=0.1.29-tp9l34";
+import { PATTERNS, AURAS } from "./skin-art.js?v=0.1.29-tp9l34";
+import { getLang } from "./i18n.js?v=0.1.29-tp9l34";
+import { stroke, star, twinkle, heart } from "./wear-art.js?v=0.1.29-tp9l34";
+import { HEAD_WEARS } from "./wears-head.js?v=0.1.29-tp9l34";
+import { FACE_WEARS } from "./wears-face.js?v=0.1.29-tp9l34";
+import { HOLD_WEARS } from "./wears-hold.js?v=0.1.29-tp9l34";
+import { AROUND_WEARS } from "./wears-around.js?v=0.1.29-tp9l34";
 
 // ----- things to wear -----
 // slot: only one thing of a slot is worn at a time (head, eyes, cheek, hand, neck, back, aura). layer "back" is drawn behind the body.
@@ -249,7 +249,7 @@ export const skinKey = (skin) => `skin:${skin.of}-${skin.id}`;
 
 // ----- the capsule machines -----
 // A machine is turned for a capsule with a prize inside. There are two: the everyday one (paid
-// with ten hearts from friends, a ticket, or points) and the golden one (a golden ticket, or
+// with five hearts from friends, a ticket, or points) and the golden one (a golden ticket, or
 // many points) where the rare things are. What may be inside: [what, how often]. `what` is
 //   ["points", least, most]   points, in steps of ten
 //   ["wear", most rare]       something to wear the student does not have yet, up to that rarity
@@ -259,7 +259,7 @@ export const skinKey = (skin) => `skin:${skin.of}-${skin.id}`;
 //   ["ticket", kind]          a ticket for another turn
 // When there is nothing left of a kind to give, the capsule pays `again` points instead.
 export const MACHINES = {
-  basic: { name: "기본 캡슐", ticket: "기본 캡슐", hearts: 10, again: 40, // not for points: it would often give back fewer than it took
+  basic: { name: "기본 캡슐", ticket: "기본 캡슐", hearts: 5, again: 40, // not for points: it would often give back fewer than it took
     inside: [[["points", 20, 120], 55], [["wear", 2], 32], [["bg", false], 5], [["theme"], 4], [["skin", 2], 3], [["ticket", "gold"], 1]] }, // no capsule of its own kind inside (a capsule that gives a capsule reads as nothing won); the golden one, rarely, is the big win
   // The golden machine gives things only, never points and never another capsule. When
   // there is nothing left to win it cannot be turned.

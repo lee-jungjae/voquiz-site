@@ -3,9 +3,9 @@
 // tools/words_file.rb), fetched at most once a day and kept in this browser. Until it arrives, and
 // whenever it cannot be had or is not in the right form, the lists that came with the app are used.
 // Only words and sentences are taken from it, never code.
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9gsl";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9gsl";
-import { WORDS_BUILT } from "./words-built.js?v=0.1.29-tp9gsl";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9l34";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9l34";
+import { WORDS_BUILT } from "./words-built.js?v=0.1.29-tp9l34";
 
 const URL_ = "https://lee-jungjae.github.io/voquiz-site/words.json";
 const KEY = "wb_words";

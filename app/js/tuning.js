@@ -27,7 +27,7 @@ const DEFAULTS = {
   play: { quizFee: 3, freeQuizzes: 3, questionMs: 10000, typedMs: 20000, weekGoals: [10, 20, 35, 50, 70], weekDefault: 10, tapChance: 0.1, tapMax: 20, catchMost: 5, catchDaily: 10 },
   // The shop: what a common and a rare prop cost, the hearts a basic capsule takes, the points it
   // pays when nothing is left to give, and the points a golden capsule costs.
-  shop: { wearCommon: 200, wearRare: 400, basicHearts: 10, basicAgain: 40, goldPoints: 600 },
+  shop: { wearCommon: 200, wearRare: 400, basicHearts: 5, basicAgain: 40, goldPoints: 600 },
 };
 const KEY = "wb_tuning";
 let remote = {};

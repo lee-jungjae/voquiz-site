@@ -96,7 +96,7 @@ export function initFriends(c) {
   // Collects every gift that waits: the points arrive, and the app says who they came from.
   // Takes the hearts that wait: all of them, or one friend's (from: that friend's id). back: a
   // heart goes back to each friend whose heart was taken (unless they had one from me today).
-  // A heart is not points: ten of them are an egg (grow.js).
+  // A heart is not points: five of them are a capsule (grow.js).
   async function collect(from, back) {
     const mine = waiting().filter((g) => !from || g.from.id === from);
     if (ui.busy || !mine.length) return;
