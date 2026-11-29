@@ -3747,6 +3747,53 @@ html[data-concept="aurora"] .use b { color: #f08a7a; }
 .capsule-big.yellow i { background: linear-gradient(180deg, #fff0a8, #ffd84d 55%, #f2a81e); }
 .capsule-big.gold i { background: linear-gradient(180deg, #fff0a8, #ffc93c 50%, #f2891e); }
 .capsule-big.gold u { background: linear-gradient(180deg, #fffbe6, #ffe9a0); }
+/* Every picture on the road moves in its own way: trees and flowers sway from the ground, a
+   butterfly flaps and wanders, fish swim, the sun turns, clouds and wind drift, gems glint.
+   Things that stand (an island, a mountain, a shell) stay still. */
+.lv-map i[class*="k-"] { animation: none; }
+.lv-map i.k-tree, .lv-map i.k-pine, .lv-map i.k-flower { transform-origin: 50% 96%; animation: kf-sway 3.8s ease-in-out infinite; }
+.lv-map i.k-pine { animation-duration: 5s; }
+.lv-map i.k-sprout { transform-origin: 50% 100%; animation: kf-grow 3s ease-in-out infinite; }
+.lv-map i.k-leaf { transform-origin: 20% 80%; animation: kf-leaf 3.4s ease-in-out infinite; }
+.lv-map i.k-butterfly { animation: kf-wander 7s ease-in-out infinite; }
+.lv-map i.k-butterfly svg { animation: kf-flap .34s ease-in-out infinite alternate; }
+.lv-map i.k-fish { animation: kf-swim 5s ease-in-out infinite; }
+.lv-map i.k-whale { animation: kf-whale 5.5s ease-in-out infinite; }
+.lv-map i.k-sun, .lv-map i.k-snow { animation: lv-rays 20s linear infinite; }
+.lv-map i.k-cloud { animation: lv-drift 9s ease-in-out infinite alternate; }
+.lv-map i.k-wind { animation: kf-wind 3.6s ease-in-out infinite; }
+.lv-map i.k-gem, .lv-map i.k-star, .lv-map i.k-spark { animation: kf-glint 2.6s ease-in-out infinite; }
+.lv-map i.k-snowman { transform-origin: 50% 100%; animation: kf-wobble 4s ease-in-out infinite; }
+.lv-map i.k-planet, .lv-map i.k-moon { animation: kf-rock 7s ease-in-out infinite; }
+.lv-map i.k-balloon { animation: kf-rise 4.5s ease-in-out infinite; }
+.lv-map i.k-rocket { animation: lv-fly 5s ease-in-out infinite; }
+.lv-map i.k-rainbow { animation: kf-fade 4s ease-in-out infinite; }
+.lv-map i.k-flag { transform-origin: 26% 100%; animation: kf-sway 2.4s ease-in-out infinite; }
+.lv-map i.k-crown { animation: here-bob 2.2s ease-in-out infinite; }
+@keyframes kf-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes kf-grow { 0%, 100% { transform: scaleY(.94); } 50% { transform: scaleY(1.06); } }
+@keyframes kf-leaf { 0%, 100% { transform: rotate(-12deg) translateY(0); } 50% { transform: rotate(10deg) translateY(3px); } }
+@keyframes kf-wander { 0%, 100% { transform: translate(0, 0) rotate(-6deg); } 25% { transform: translate(14px, -10px) rotate(8deg); } 50% { transform: translate(26px, 2px) rotate(-4deg); } 75% { transform: translate(10px, 8px) rotate(6deg); } }
+@keyframes kf-flap { from { transform: scaleX(1); } to { transform: scaleX(.45); } }
+@keyframes kf-swim { 0% { transform: translateX(-14px) rotate(-3deg); } 45% { transform: translateX(14px) rotate(3deg); } 50% { transform: translateX(14px) scaleX(-1); } 95% { transform: translateX(-14px) scaleX(-1) rotate(3deg); } 100% { transform: translateX(-14px) rotate(-3deg); } }
+@keyframes kf-whale { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
+@keyframes kf-wind { 0% { transform: translateX(-16px); opacity: 0; } 30%, 70% { opacity: 1; } 100% { transform: translateX(18px); opacity: 0; } }
+@keyframes kf-glint { 0%, 70%, 100% { transform: scale(1); filter: none; } 80% { transform: scale(1.16) rotate(8deg); filter: brightness(1.35); } }
+@keyframes kf-wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes kf-rock { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes kf-rise { 0%, 100% { transform: translateY(4px) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+@keyframes kf-fade { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+/* The present of a level sits on its stone (reach the stone, get the present). It does not float:
+   now and then it gives a quick shake that catches the eye. */
+.lv-tag.over { transform: translate(-50%, -100%); max-width: 150px; justify-items: center; gap: 0; z-index: 3; }
+.lv-tag.over .lv-gifts { justify-content: center; flex-wrap: wrap-reverse; gap: 3px; }
+.lv-map .lv-tag.over .gift-b { height: 30px; min-width: 30px; padding: 0 8px; font-size: 12px; box-shadow: 0 2px 0 rgba(40, 30, 90, .14); transform-origin: 50% 100%; animation: gift-jolt 3.4s ease-in-out var(--d, 0s) infinite; }
+.lv-map .lv-tag.over .gift-b.item { width: 36px; height: 36px; padding: 0; }
+.lv-map .lv-tag.over .gift-b .coin-i { width: 16px; height: 16px; }
+.lv-map .lv-tag.over.got { opacity: .45; } .lv-map .lv-tag.over.got .gift-b { animation: none; }
+.lv-tag.over::after { content: ""; width: 0; height: 0; margin-top: -1px; border: 6px solid transparent; border-top-color: color-mix(in srgb, var(--bg) 88%, var(--accent)); border-bottom-width: 0; filter: drop-shadow(0 1px 0 rgba(40, 30, 90, .14)); }
+.lv-tag.over.big::after { border-top-color: #ffeeb0; }
+@keyframes gift-jolt { 0%, 80%, 100% { transform: none; } 83% { transform: rotate(-10deg) scale(1.1); } 86% { transform: rotate(9deg) scale(1.1); } 89% { transform: rotate(-7deg) scale(1.06); } 92% { transform: rotate(6deg) scale(1.04); } 96% { transform: rotate(-3deg); } }
 /* Where the student is on the road: a ring of light around that stone (no character there). */
 .lv-stone.here { box-shadow: 0 0 0 4px color-mix(in srgb, #ffd84d 85%, transparent), 0 0 0 9px color-mix(in srgb, #ffd84d 30%, transparent), 0 3px 0 rgba(0, 0, 0, .08); animation: here-ring 1.8s ease-in-out infinite; }
 @keyframes here-ring { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, #ffd84d 85%, transparent), 0 0 0 14px color-mix(in srgb, #ffd84d 16%, transparent), 0 3px 0 rgba(0, 0, 0, .08); } }
@@ -4063,3 +4110,10 @@ button.qz-tag:hover { color: var(--text); }
 .review-sheet .review-list li + li { border-top: 1px solid var(--border); }
 .review-sheet .review-list span { min-width: 0; color: var(--muted); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .review-sheet .setting { margin: 0 0 14px; text-align: left; }
+
+/* A stone the student has reached takes the colour of its level on the home screen (the level
+   badge), so the colour of each stretch of levels can be read from the road itself. */
+.lv-stone.on { --zc: #58a862; background: linear-gradient(180deg, color-mix(in srgb, var(--zc) 62%, #fff), var(--zc) 58%, color-mix(in srgb, var(--zc) 80%, #1d1a3a)); border-color: color-mix(in srgb, var(--zc) 74%, #1d1a3a); color: #fff; }
+.lv-stone.on.z1 { --zc: #e0a21a; } .lv-stone.on.z2 { --zc: #3f95d9; } .lv-stone.on.z3 { --zc: #7a6fd0; } .lv-stone.on.z4 { --zc: #e0569a; }
+.lv-stone.on.big { border-color: #e6a700; }
+.lv-stone.on .check-i { background-color: #fff; }

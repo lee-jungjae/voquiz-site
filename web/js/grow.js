@@ -4,9 +4,9 @@
 // file is what is done with them and how it is shown. Everything is kept with the account:
 // `level` { xp, got }, `bag` { tickets: { basic, gold } }, `hearts` { n, all }, and in `shop`: what
 // is owned ("wear:glasses", "skin:rabbit-moon", "concept:space"), `wear` { slot: id }, `skin` { character: id }.
-import { CONCEPTS, WEARS, SLOTS, wearById, SKINS, skinKey, skinName, MACHINES, MACHINE_KINDS, HEARTS_FOR_DRAW, wearCost, wearSpecial, LEVEL_MAX, needFor, levelFor, levelGift } from "./goods.js?v=0.1.29-tp97bs";
-import { lookOf } from "./characters.js?v=0.1.29-tp97bs";
-import { art, gloss, scenic, deeper, twinkleArt } from "./art.js?v=0.1.29-tp97bs"; // eslint-disable-line no-unused-vars
+import { CONCEPTS, WEARS, SLOTS, wearById, SKINS, skinKey, skinName, MACHINES, MACHINE_KINDS, HEARTS_FOR_DRAW, wearCost, wearSpecial, LEVEL_MAX, needFor, levelFor, levelGift } from "./goods.js?v=0.1.29-tp987h";
+import { lookOf } from "./characters.js?v=0.1.29-tp987h";
+import { art, gloss, scenic, deeper, twinkleArt } from "./art.js?v=0.1.29-tp987h"; // eslint-disable-line no-unused-vars
 
 const TWICE_POINTS = 100; // a present the student already has turns into points
 
@@ -237,19 +237,19 @@ export function initGrow(c) {
         if (!gate) return null;
         const y = (yOf(z * ZONE) + yOf(z * ZONE + 1)) / 2;
         return [
-          h("i", { class: `lv-mark big m-${gate[0]}`, "aria-hidden": "true", style: `top:${y + 26}px;left:20%` }, scenic(art(gate[0]), true)),
-          h("i", { class: `lv-mark mid m-${gate[1]}`, "aria-hidden": "true", style: `top:${y - 30}px;left:80%` }, scenic(art(gate[1]), z % 2 === 0)),
-          h("i", { class: `lv-cloud m-${gate[2]}`, "aria-hidden": "true", style: `top:${y - 54}px;left:60%;animation-delay:-${z * 1.7}s` }, scenic(art(gate[2]), false)),
-          h("i", { class: `lv-mark small m-${gate[3]}`, "aria-hidden": "true", style: `top:${y - 56}px;left:10%;animation-delay:-${z * 0.9}s` }, scenic(art(gate[3]), true)),
+          h("i", { class: `lv-mark big m-${gate[0]} k-${gate[0]}`, "aria-hidden": "true", style: `top:${y + 26}px;left:20%` }, scenic(art(gate[0]), true)),
+          h("i", { class: `lv-mark mid m-${gate[1]} k-${gate[1]}`, "aria-hidden": "true", style: `top:${y - 30}px;left:80%` }, scenic(art(gate[1]), z % 2 === 0)),
+          h("i", { class: `lv-cloud m-${gate[2]} k-${gate[2]}`, "aria-hidden": "true", style: `top:${y - 54}px;left:60%;animation-delay:-${z * 1.7}s` }, scenic(art(gate[2]), false)),
+          h("i", { class: `lv-mark small m-${gate[3]} k-${gate[3]}`, "aria-hidden": "true", style: `top:${y - 56}px;left:10%;animation-delay:-${z * 0.9}s` }, scenic(art(gate[3]), true)),
         ];
       }),
-      h("i", { class: "lv-goal", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 60}px;left:${xOf(LEVEL_MAX)}%` }, scenic(art("crown"), true)),
-      h("i", { class: "lv-mark m-flag", "aria-hidden": "true", style: `top:${yOf(1)}px;left:72%` }, scenic(art("flag"), false)),
+      h("i", { class: "lv-goal k-crown", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 60}px;left:${xOf(LEVEL_MAX)}%` }, scenic(art("crown"), true)),
+      h("i", { class: "lv-mark m-flag k-flag", "aria-hidden": "true", style: `top:${yOf(1)}px;left:72%` }, scenic(art("flag"), false)),
       // under the first stone, and in the sky over the last
-      h("i", { class: "lv-mark mid m-tree", "aria-hidden": "true", style: `top:${yOf(1) + 62}px;left:80%` }, scenic(art("tree"), false)),
-      h("i", { class: "lv-mark small m-butterfly", "aria-hidden": "true", style: `top:${yOf(1) + 60}px;left:14%` }, scenic(art("butterfly"), false)),
-      h("i", { class: "lv-twinkle", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 82}px;left:14%` }, scenic(art("spark"), false)),
-      h("i", { class: "lv-twinkle", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 78}px;left:38%;animation-delay:-.8s` }, scenic(art("star"), false)),
+      h("i", { class: "lv-mark mid m-tree k-tree", "aria-hidden": "true", style: `top:${yOf(1) + 62}px;left:80%` }, scenic(art("tree"), false)),
+      h("i", { class: "lv-mark small m-butterfly k-butterfly", "aria-hidden": "true", style: `top:${yOf(1) + 60}px;left:14%` }, scenic(art("butterfly"), false)),
+      h("i", { class: "lv-twinkle k-spark", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 82}px;left:14%` }, scenic(art("spark"), false)),
+      h("i", { class: "lv-twinkle k-star", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 78}px;left:38%;animation-delay:-.8s` }, scenic(art("star"), false)),
       path("all"), path("done", lv), path("mid", lv),
       Array.from({ length: LEVEL_MAX }, (_, i) => {
         const n = i + 1;
@@ -259,14 +259,14 @@ export function initGrow(c) {
         const near = Math.abs(n - lv);
         const land = LANDS[Math.min(LANDS_N - 1, Math.floor((n - 1) / ZONE))];
         return [
-          h("i", { class: `lv-scene s${n % 3} a${n % 5}`, "aria-hidden": "true", style: `top:${yOf(n)}px;${left ? "left:3%" : "right:3%"};animation-delay:-${(n % 7) * 0.6}s` }, scenic(art(land[n % 5]), n % 4 === 0)),
-          (n - 1) % ZONE !== 0 && h("i", { class: `lv-scene lv-bit b${n % 4} a${(n + 2) % 5}`, "aria-hidden": "true", style: `top:${yOf(n) + STEP / 2}px;${left ? `right:${5 + (n % 3) * 5}%` : `left:${5 + (n % 3) * 5}%`};animation-delay:-${(n % 5) * 0.8}s` }, scenic(art(land[(n + 2) % 5]))),
-          h("button", { class: `lv-step lv-stone ${where}${big ? " big" : ""}${n === lv ? " here" : ""}${n === just ? " just" : ""}`, style: `left:${xOf(n)}%;top:${yOf(n)}px;${at == null && near < 7 ? `animation-delay:${near * 60}ms` : ""}`, disabled: where !== "ready",
+          h("i", { class: `lv-scene s${n % 3} a${n % 5} k-${land[n % 5]}`, "aria-hidden": "true", style: `top:${yOf(n)}px;${left ? "right:6%" : "left:6%"};animation-delay:-${(n % 7) * 0.6}s` }, scenic(art(land[n % 5]), n % 4 === 0)),
+          (n - 1) % ZONE !== 0 && h("i", { class: `lv-scene lv-bit b${n % 4} a${(n + 2) % 5} k-${land[(n + 2) % 5]}`, "aria-hidden": "true", style: `top:${yOf(n) + STEP / 2}px;${left ? `left:${4 + (n % 3) * 5}%` : `right:${4 + (n % 3) * 5}%`};animation-delay:-${(n % 5) * 0.8}s` }, scenic(art(land[(n + 2) % 5]))),
+          h("button", { class: `lv-step lv-stone ${where}${n <= lv ? ` on z${Math.min(4, Math.floor((n - 1) / 10))}` : ""}${big ? " big" : ""}${n === lv ? " here" : ""}${n === just ? " just" : ""}`, style: `left:${xOf(n)}%;top:${yOf(n)}px;${at == null && near < 7 ? `animation-delay:${near * 60}ms` : ""}`, disabled: where !== "ready",
             title: where === "ready" ? t("받기") : t("단어 {n}개", { n: needFor(n) }), "aria-label": `Lv.${n}`, onclick: () => claim(n) },
             where === "got" ? h("i", { class: "check-i", "aria-hidden": "true" }) : String(n),
             n === just && h("span", { class: "lv-confetti", "aria-hidden": "true" }, Array.from({ length: 12 }, (_, k) => h("i", { style: `--a:${k * 30}deg;--c:${["#ff8fb8", "#ffd84d", "#7fd6c2", "#9aa5ff", "#ffa45c"][k % 5]};--d:${46 + (k % 3) * 14}px` })))),
           where === "ready" && h("button", { class: "lv-claim", style: `left:${xOf(n)}%;top:${yOf(n) + (big ? 44 : 38)}px`, onclick: () => claim(n) }, t("받기")),
-          n > 1 && h("div", { class: `lv-tag ${left ? "right" : "left"} ${where}${big ? " big" : ""}`, style: `top:${yOf(n)}px;${left ? "left:52%" : "right:52%"}` },
+          n > 1 && h("div", { class: `lv-tag over ${where}${big ? " big" : ""}`, style: `left:${xOf(n)}%;top:${yOf(n) - (big ? 20 : 14)}px;--d:${((n * 7) % 10) * 0.37}s` }, // on the stone itself: what reaching this level gives
             h("span", { class: "lv-gifts" }, gifts.map(giftArt))),
         ];
       }),
