@@ -1213,6 +1213,15 @@ function celebrate(points, label, text = `+${points}`) {
   setTimeout(() => { el.remove(); if (WEB) syncStage(); }, 2000);
 }
 
+// The twinkles around the level badge: the same four-point star the golden-capsule skins have
+// behind them, in a gold that runs to orange.
+function lvSparks() {
+  const el = h("span", { class: "lv-up-sparks", "aria-hidden": "true" });
+  const star = (x, y, r, i) => `<path class="lv-spark" style="--i:${i}" d="M${x} ${y - r} q${r * 0.2} ${r * 0.8} ${r} ${r} q-${r * 0.8} ${r * 0.2} -${r} ${r} q-${r * 0.2} -${r * 0.8} -${r} -${r} q${r * 0.8} -${r * 0.2} ${r} -${r} z"/>`;
+  el.innerHTML = `<svg viewBox="0 0 270 270"><defs><linearGradient id="lv-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ff9a2e"/></linearGradient></defs><g fill="url(#lv-gold)">${
+    [[38, 60, 11], [236, 48, 13], [22, 150, 8], [250, 156, 10], [70, 232, 9], [206, 236, 11], [135, 14, 9], [96, 30, 6], [182, 22, 6]].map(([x, y, r], i) => star(x, y, r, i)).join("")}</g></svg>`;
+  return el;
+}
 // A new level: the badge lands in the middle of the screen, the number rolls over to the new one,
 // light turns behind it and paper flies. A press (or three seconds) puts it away.
 function levelUp(n) {
@@ -1221,8 +1230,9 @@ function levelUp(n) {
   const el = h("div", { class: "lv-up", role: "status", onclick: () => close() },
     h("div", { class: "lv-up-stage" },
       h("div", { class: "lv-up-rays", "aria-hidden": "true" }),
+      lvSparks(),
       h("i", { class: "lv-up-ring", "aria-hidden": "true" }), h("i", { class: "lv-up-ring late", "aria-hidden": "true" }),
-      h("div", { class: "lv-up-badge" }, h("small", null, "Lv."),
+      h("div", { class: "lv-up-badge" }, h("i", { class: "lv-up-shine", "aria-hidden": "true" }), h("small", null, "Lv."),
         h("b", null, h("span", { "aria-hidden": "true" }, String(n - 1)), h("span", null, String(n))))),
     h("p", { class: "lv-up-title" }, t("레벨 업!")),
     h("p", { class: "lv-up-sub" }, t("단어를 익혀서 Lv.{n}이 됐어요!", { n })),
