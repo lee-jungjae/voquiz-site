@@ -1,36 +1,36 @@
-import { api, DEMO } from "./api.js?v=0.1.29-tp9f56";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp9f56";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp9f56";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp9f56";
-import { cleanEntry } from "./clean.js?v=0.1.29-tp9f56";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp9f56";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp9f56";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp9f56";
-import { initGrow } from "./grow.js?v=0.1.29-tp9f56";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp9f56";
-import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.29-tp9f56";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp9f56";
+import { api, DEMO } from "./api.js?v=0.1.29-tp9gsl";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp9gsl";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp9gsl";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp9gsl";
+import { cleanEntry } from "./clean.js?v=0.1.29-tp9gsl";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp9gsl";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp9gsl";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp9gsl";
+import { initGrow } from "./grow.js?v=0.1.29-tp9gsl";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp9gsl";
+import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.29-tp9gsl";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp9gsl";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.29-tp9f56";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp9f56";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.29-tp9f56";
-import { initDesktop } from "./desktop.js?v=0.1.29-tp9f56";
-import { clockNow } from "./clock.js?v=0.1.29-tp9f56";
-import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp9f56";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp9f56";
-import { initDuel } from "./duel.js?v=0.1.29-tp9f56";
-import { initFriends } from "./friends.js?v=0.1.29-tp9f56";
-import { MOTTOS } from "./mottos.js?v=0.1.29-tp9f56";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp9f56";
-import { SIGNATURES } from "./signatures.js?v=0.1.29-tp9f56";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp9f56";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp9f56";
-import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp9f56";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9f56";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9f56";
-import { refreshWords } from "./words-remote.js?v=0.1.29-tp9f56";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp9f56";
+import { film } from "./film.js?v=0.1.29-tp9gsl";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp9gsl";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.29-tp9gsl";
+import { initDesktop } from "./desktop.js?v=0.1.29-tp9gsl";
+import { clockNow } from "./clock.js?v=0.1.29-tp9gsl";
+import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp9gsl";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp9gsl";
+import { initDuel } from "./duel.js?v=0.1.29-tp9gsl";
+import { initFriends } from "./friends.js?v=0.1.29-tp9gsl";
+import { MOTTOS } from "./mottos.js?v=0.1.29-tp9gsl";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp9gsl";
+import { SIGNATURES } from "./signatures.js?v=0.1.29-tp9gsl";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp9gsl";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp9gsl";
+import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp9gsl";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9gsl";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9gsl";
+import { refreshWords } from "./words-remote.js?v=0.1.29-tp9gsl";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp9gsl";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -1101,7 +1101,9 @@ function weeklyGoalSheet() {
         h("div", { class: "pt-total" }, h("b", null, String(count)), h("span", null, `/ ${goal}`)),
         h("div", { class: `goal-road${done ? " done" : ""}`, role: "img", "aria-label": `${count} / ${goal}` },
           h("i", { class: "goal-fill", style: `width:${Math.min(100, (count / goal) * 100)}%` }),
-          h("span", { class: "goal-end" }, art(done ? "party" : "flag"), h("b", null, h("i", { class: "coin-i", "aria-hidden": "true" }, "P"), `+${p}`))),
+          // halfway along: part of the bonus is paid there already (checkWeekly)
+          h("span", { class: `goal-mid${count * 2 >= goal ? " got" : ""}`, title: t("절반을 익히면 먼저 받아요") }, h("b", null, h("i", { class: "coin-i", "aria-hidden": "true" }, "P"), `+${Math.round(p * 0.3)}`)),
+          h("span", { class: "goal-end" }, art(done ? "party" : "flag"), h("b", null, h("i", { class: "coin-i", "aria-hidden": "true" }, "P"), `+${p - Math.round(p * 0.3)}`))),
         // The words learned this week, newest first, as chips: what the number is made of.
         learnedNow.length > 0 && h("div", { class: "week-words" },
           h("small", null, t("이번 주 익힌 단어")),
@@ -1113,7 +1115,7 @@ function weeklyGoalSheet() {
           h("div", { class: "week-chips" }, reviewNow.slice(0, WEEK_CHIPS).map((w) => h("span", { class: "week-word" }, w.headword)),
             reviewNow.length > WEEK_CHIPS && h("span", { class: "week-word more" }, `+${reviewNow.length - WEEK_CHIPS}`))),
       ],
-      note: t("다음 주 월요일에 새 목표를 정해요."),
+      note: [!done && count * 2 < goal && t("절반({n}개)만 익혀도 보상의 일부를 먼저 받아요.", { n: Math.ceil(goal / 2) }), t("다음 주 월요일에 새 목표를 정해요.")].filter(Boolean).join(" "),
       actions: [{ label: done ? t("야호!") : t("힘낼게요!"), kind: "main", run: () => true }],
     });
   }
@@ -1272,7 +1274,7 @@ function celebrate(points, label, text = `+${points}`) {
 function levelUp(n) {
   if (focusOn()) return toastText(`${t("레벨 업!")} Lv.${n}`);
   document.querySelector(".lv-up")?.remove();
-  const el = h("div", { class: "lv-up", role: "status", onclick: () => close() },
+  const el = h("div", { class: `lv-up z${Math.min(4, Math.floor((n - 1) / 10))}`, role: "status", onclick: () => close() }, // the colour of the level's stretch, as on the home badge
     h("div", { class: "lv-up-stage" },
       h("div", { class: "lv-up-rays", "aria-hidden": "true" }),
       h("i", { class: "lv-up-ring", "aria-hidden": "true" }), h("i", { class: "lv-up-ring late", "aria-hidden": "true" }),
@@ -3177,6 +3179,24 @@ function leagueHint(rows, friendsOnly = false) {
 // when it is about to change my tier (the places that go up or down) or the week is ending
 // (Friday to Sunday). At other times there is no line. A tap goes to the ranking tab.
 const lastLeagueKey = () => `wb_league_last_${state.user.id}`;
+// A banner on the home screen that does not go away by itself (the league line, an urgent notice)
+// can be closed: a small × at its corner. What was closed is
+// remembered here (by what the banner was about), and the thing itself stays in its own menu.
+const closedKey = () => `wb_closed_${state.user?.id}`;
+const closedList = () => { try { return JSON.parse(localStorage.getItem(closedKey())) || []; } catch { return []; } };
+const closeBanner = (key) => localStorage.setItem(closedKey(), JSON.stringify([...closedList().filter((k) => k !== key), key].slice(-60)));
+// A banner that leads to its menu (a challenge, hearts, a friend's request) has no ×: going there
+// by it is what puts it away, until a new one comes. `banner(key, node)` shows it while not gone.
+const banner = (key, make) => (closedList().includes(key) ? null : make(() => closeBanner(key)));
+function closable(key, node, cls) {
+  if (!node || closedList().includes(key)) return null;
+  return h("div", { class: `closable${cls ? ` ${cls}` : ""}` }, node,
+    h("button", { type: "button", class: "close-x", "aria-label": t("닫기"), title: t("닫기"), onclick: (e) => {
+      e.preventDefault(); e.stopPropagation();
+      closeBanner(key);
+      render();
+    } }, "×"));
+}
 function lastLeague() {
   try {
     const kept = JSON.parse(localStorage.getItem(lastLeagueKey()));
@@ -3232,19 +3252,20 @@ function leagueNote() {
   const day = nowDate().getDay(); // 0 = Sunday
   const kept = lastLeague();
   if (kept && !kept.seen && day >= 1 && day <= 3) {
-    return h("button", { class: "league-note themed", style: leagueStyle(TIERS[kept.to]), onclick: async () => { await openRankings(); lastLeagueSheet(); } },
+    return closable(`lastleague:${kept.week}`, h("button", { class: "league-note themed", style: leagueStyle(TIERS[kept.to]), onclick: async () => { await openRankings(); lastLeagueSheet(); } },
       leagueBadge(TIERS[kept.to]),
       h("span", null, h("b", null, kept.rank > 0 ? t("지난주 {old}에서 {r}등", { old: tierName(kept.from), r: kept.rank }) : t("지난주 리그 결과")), " · ", resultWord(kept)),
-      h("i", { "aria-hidden": "true" }, "›"));
+      h("i", { "aria-hidden": "true" }, "›")));
   }
   if (!state.homeRank || weekEarned() === 0) return null;
   const rows = leagueRows(state.homeRank, false), me = rows.find((row) => row.me);
   if (!me || !(me.zone || day === 0 || day >= 5)) return null;
   const league = TIERS[myTier()];
-  return h("button", { class: `league-note themed${me.zone ? ` ${me.zone}` : ""}`, style: leagueStyle(league), onclick: () => { state.rankScope = "all"; state.rankKind = "points"; openRankings(); } },
+  // Closed for today; it comes back sooner only when my place moves into or out of a zone.
+  return closable(`league:${todayKey()}:${me.zone || ""}`, h("button", { class: `league-note themed${me.zone ? ` ${me.zone}` : ""}`, style: leagueStyle(league), onclick: () => { state.rankScope = "all"; state.rankKind = "points"; openRankings(); } },
     leagueBadge(league),
     h("span", null, h("b", null, t("{name} {r}등", { name: tierName(myTier()), r: me.rank })), " · ", leagueHint(rows)),
-    h("i", { "aria-hidden": "true" }, "›"));
+    h("i", { "aria-hidden": "true" }, "›")));
 }
 
 function leagueCard(rows) {
@@ -3768,7 +3789,7 @@ function duel() {
     h, t, state, api, render, award, fail, reaction, portrait, myShop, myLook, displayName, nameOf,
     guideHero, guideSteps, guideStat, coin, toastText, locale, sfx,
     cheer: () => { cheerYard(); if (WIDE()) confetti(16, 0.7); },
-    burst: burstChoice, stamp,
+    burst: burstChoice, stamp, banner,
     thaw: () => { thaw(); sfx.crack(); },
     miss: () => { if (WIDE()) missFx(); },
     win: () => { if (WIDE()) { fireworks(4); confetti(90, 1); } },
@@ -3782,7 +3803,7 @@ let friendsModule = null;
 function friends() {
   return (friendsModule ||= initFriends({
     h, t, state, api, render, fail, nameOf, toastText, openPage, storeUrl, logoIcon, displayName, award, locale,
-    today: todayKey,
+    today: todayKey, banner,
     startDuel: (other) => duel().start({ other }),
     addHearts: (n) => grow().addHearts(n), heartBox: () => grow().heartBox(), loadLevels, levelMini,
   }));
@@ -4024,13 +4045,18 @@ function tryLook() {
   return myLook();
 }
 // The bar at the bottom of the shop while something is tried on: what it is, and how to have it.
+// (The bar pops in only when it opens. While it stays open and another thing is tried, the bar
+// keeps still and only the character changes, with a small hop.)
+let tryWas = null; // what the bar showed the last time it was drawn
 function tryBar() {
   const on = state.tryOn;
-  if (!on) return null;
+  if (!on) { tryWas = null; return null; }
+  const now = JSON.stringify(on), stay = tryWas != null, changed = stay && tryWas !== now;
+  tryWas = now;
   const shop = myShop(), points = state.user.points || 0;
   const list = { character: CHARACTERS, concept: CONCEPTS, theme: THEMES, bg: BACKGROUNDS, font: FONTS }[on.kind];
   const item = list ? list.find((x) => x.id === on.id) : on.kind === "wear" ? wearById(on.id) : SKINS.find((x) => skinKey(x) === on.id);
-  if (!item) return null;
+  if (!item) { tryWas = null; return null; }
   const key = on.kind === "skin" ? on.id : `${on.kind}:${on.id}`;
   const owned = (list && item.cost === 0 && !item.earn) || shop.owned.includes(key);
   // A character is looked at in one of its skins: that skin is a thing of its own, which the
@@ -4054,8 +4080,8 @@ function tryBar() {
   // preview sheet; what changes the whole screen (theme, colour, background, lettering) keeps the
   // small bar, because the screen itself is the preview.
   const big = ["character", "wear", "skin"].includes(on.kind);
-  return h("div", { class: `try-bar${big ? " big" : ""}`, role: "status" },
-    ["character", "wear", "skin"].includes(on.kind) && h("span", { class: "try-art", "aria-hidden": "true" }, portrait(tryLook())),
+  return h("div", { class: `try-bar${big ? " big" : ""}${stay ? " stay" : ""}`, role: "status" },
+    ["character", "wear", "skin"].includes(on.kind) && h("span", { class: `try-art${changed ? " swap" : ""}`, "aria-hidden": "true" }, portrait(tryLook())),
     h("div", { class: "try-text" }, h("small", null, t("미리 보는 중")), h("b", null, on.kind === "skin" ? skinName(item, t) : t(item.name))),
     // A character's skins can be looked at before it is bought: the plain look, then its three skins.
     on.kind === "character" && h("div", { class: "try-skins", role: "group", "aria-label": t("스킨") },
@@ -4644,8 +4670,8 @@ function showNews() {
 function urgentBand() {
   const urgent = (state.notices || []).filter((n) => n.kind === "urgent").slice(0, 2);
   if (!urgent.length) return null;
-  return h("div", { class: "urgent", role: "alert" }, urgent.map((n) =>
-    h("p", null, h("b", null, inMyLanguage(n.title)), inMyLanguage(n.body) && h("span", null, inMyLanguage(n.body)))));
+  return closable(`urgent:${urgent.map((n) => n.id).join(",")}`, h("div", { class: "urgent", role: "alert" }, urgent.map((n) =>
+    h("p", null, h("b", null, inMyLanguage(n.title)), inMyLanguage(n.body) && h("span", null, inMyLanguage(n.body))))), "band");
 }
 
 // ----- is this the newest version? -----

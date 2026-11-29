@@ -183,22 +183,24 @@ export function initFriends(c) {
 
   function banner() {
     const first = incoming()[0], gift = waiting()[0];
-    if (!first && !gift) return null;
-    return h("div", { class: "duel-banners" },
+    // Going to the friends page by a banner puts it away, until someone new sends one.
+    const shown = [
       // A gift from a friend: pressing it goes to where the hearts are taken (the friends page's
       // gifts tab), so the student sees who sent them and can send one back.
-      gift && h("button", { class: "duel-banner gift", onclick: () => { ui.sharing = null; ui.tab = "gifts"; if (state.tab !== "friends") c.openPage("friends"); else c.render(); } },
+      gift && c.banner(`gift:${gift.id}:${waiting().length}`, (gone) => h("button", { class: "duel-banner gift", onclick: () => { gone(); ui.sharing = null; ui.tab = "gifts"; if (state.tab !== "friends") c.openPage("friends"); else c.render(); } },
         h("span", { class: "duel-vs", "aria-hidden": "true" }, h("i", { class: "heart-i" })),
         h("span", { class: "duel-text" },
           h("b", null, t("{name}의 하트가 왔어요", { name: who(gift.from) })),
           waiting().length > 1 && h("small", null, t("외 {n}명", { n: waiting().length - 1 }))),
-        h("span", { class: "go" }, t("하트 받기"))),
-      first && h("button", { class: "duel-banner friend", onclick: open },
+        h("span", { class: "go" }, t("하트 받기")))),
+      first && c.banner(`friend:${first.id}:${incoming().length}`, (gone) => h("button", { class: "duel-banner friend", onclick: () => { gone(); open(); } },
         h("span", { class: "duel-vs", "aria-hidden": "true" }, "+"),
         h("span", { class: "duel-text" },
           h("b", null, t("{name}의 친구 신청이 왔어요", { name: who(first.other) })),
           incoming().length > 1 && h("small", null, t("외 {n}명", { n: incoming().length - 1 }))),
-        h("span", { class: "go" }, t("보기"))));
+        h("span", { class: "go" }, t("보기")))),
+    ].filter(Boolean);
+    return shown.length ? h("div", { class: "duel-banners" }, shown) : null;
   }
 
   function open() {

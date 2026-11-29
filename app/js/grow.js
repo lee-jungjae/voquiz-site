@@ -54,6 +54,21 @@ export function initGrow(c) {
     return null;
   }
   const giftText = (g) => (g.points ? `+${g.points}` : g.ticket ? `${t(MACHINES[g.ticket].ticket)}${(g.n || 1) > 1 ? ` ×${g.n}` : ""}` : `${t(KIND_NAMES[itemOf(g.item)?.kind] || "선물")} · ${itemOf(g.item)?.name || ""}`);
+  // What a present is, in a sentence (for the bubble that opens when a present on the road is tapped).
+  const KIND_HELP = { wear: "캐릭터에게 씌워 줄 수 있는 소품이에요.", skin: "캐릭터의 새로운 모습이에요.", concept: "앱 전체의 색과 분위기를 바꾸는 테마예요.", bg: "화면 뒤에 깔리는 배경이에요.", theme: "앱의 색을 바꿔요.", character: "새 캐릭터 친구예요." };
+  const giftHelp = (g) => (g.points ? t("포인트예요. 상점에서 쓸 수 있어요.") : g.ticket === "gold" ? t("상점에서 열면 귀한 꾸미기가 나와요.") : g.ticket ? t("상점에서 열면 꾸미기가 나와요.") : t(KIND_HELP[itemOf(g.item)?.kind] || ""));
+  function giftTip(n, x, y, where) {
+    const old = document.querySelector(".lv-tip"), same = old?.dataset.n === String(n);
+    old?.remove();
+    if (same) return;
+    const { gifts } = levelGift(n);
+    const tip = h("div", { class: "lv-tip", role: "status", "data-n": String(n), style: `left:50%;top:${y}px`, onclick: () => tip.remove() },
+      h("b", null, t("Lv.{n} 선물", { n })),
+      gifts.map((g) => h("p", null, h("strong", null, g.points ? t("{p}포인트", { p: g.points }) : giftText(g)), h("span", null, giftHelp(g)))),
+      h("small", null, where === "got" ? t("받았어요") : where === "ready" ? t("지금 받을 수 있어요!") : t("단어 {n}개를 익히면 받아요", { n: needFor(n) })));
+    document.querySelector(".lv-map-in")?.append(tip);
+    setTimeout(() => tip.remove(), 6000);
+  }
   // A present as a picture: the coin with its number, the ticket, or the thing itself.
   const giftArt = (g) => h("span", { class: `gift-b${g.points ? " points" : g.ticket ? ` ticket ${g.ticket}` : " item"}`, title: giftText(g), role: "img", "aria-label": giftText(g) },
     g.points ? [coin(), h("b", null, `+${g.points}`)] : g.ticket ? [ticketArt(g.ticket), (g.n || 1) > 1 && h("b", null, `×${g.n}`)] : itemOf(g.item)?.art());
@@ -266,7 +281,7 @@ export function initGrow(c) {
             where === "got" ? h("i", { class: "check-i", "aria-hidden": "true" }) : String(n),
             n === just && h("span", { class: "lv-confetti", "aria-hidden": "true" }, Array.from({ length: 12 }, (_, k) => h("i", { style: `--a:${k * 30}deg;--c:${["#ff8fb8", "#ffd84d", "#7fd6c2", "#9aa5ff", "#ffa45c"][k % 5]};--d:${46 + (k % 3) * 14}px` })))),
           where === "ready" && h("button", { class: "lv-claim", style: `left:${xOf(n)}%;top:${yOf(n) + (big ? 44 : 38)}px`, onclick: () => claim(n) }, t("받기")),
-          n > 1 && h("div", { class: `lv-tag over ${where}${big ? " big" : ""}`, style: `left:${xOf(n)}%;top:${yOf(n) - (big ? 20 : 14)}px;--d:${((n * 7) % 10) * 0.37}s` }, // on the stone itself: what reaching this level gives
+          n > 1 && h("button", { class: `lv-tag over ${where}${big ? " big" : ""}`, "aria-label": t("Lv.{n} 선물", { n }), style: `left:${xOf(n)}%;top:${yOf(n) - (big ? 20 : 14)}px;--d:${((n * 7) % 10) * 0.37}s`, onclick: () => giftTip(n, xOf(n), yOf(n) + (where === "ready" ? 62 : 30), where) }, // on the stone itself: what reaching this level gives (a tap says what it is)
             h("span", { class: "lv-gifts" }, gifts.map(giftArt))),
         ];
       }),

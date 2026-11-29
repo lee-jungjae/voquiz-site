@@ -202,23 +202,25 @@ export function initDuel(c) {
   function banner() {
     const waiting = incoming();
     const news = (state.duelNews || []).map((id) => (state.duels || []).find((d) => d.id === id)).filter(Boolean);
-    if (!waiting.length && !news.length) return null;
-    return h("div", { class: "duel-banners" },
-      waiting.slice(0, 2).map((d) =>
+    // Going to the duel tab by a banner puts it away (the challenge itself stays in the tab).
+    const shown = [
+      ...waiting.slice(0, 2).map((d) =>
         // On the home screen a challenge leads to the duel tab (it starts there, not from here).
-        h("button", { class: "duel-banner", onclick: openTab },
+        c.banner(`duel:${d.id}`, (gone) => h("button", { class: "duel-banner", onclick: () => { gone(); openTab(); } },
           h("span", { class: "duel-vs", "aria-hidden": "true" }, "VS"),
           h("span", { class: "duel-text" },
             h("b", null, t("{name}의 도전이 왔어요!", { name: who(d.other) })),
             h("small", null, t("{n}개를 넘으면 승리", { n: d.their_score }))),
-          h("span", { class: "go" }, t("보기")))),
-      news.slice(0, 1).map((d) =>
-        h("button", { class: "duel-banner news", onclick: openTab },
+          h("span", { class: "go" }, t("보기"))))),
+      ...news.slice(0, 1).map((d) =>
+        c.banner(`duelnews:${d.id}`, (gone) => h("button", { class: "duel-banner news", onclick: () => { gone(); openTab(); } },
           h("span", { class: "duel-vs", "aria-hidden": "true" }, d.my_score > d.their_score ? "W" : d.my_score === d.their_score ? "=" : "L"),
           h("span", { class: "duel-text" },
             h("b", null, t("{name}와의 대결 결과가 나왔어요", { name: who(d.other) })),
             h("small", null, `${d.my_score} : ${d.their_score}`)),
-          h("span", { class: "go" }, t("보기")))));
+          h("span", { class: "go" }, t("보기"))))),
+    ].filter(Boolean);
+    return shown.length ? h("div", { class: "duel-banners" }, shown) : null;
   }
 
   // ---------- the duel tab ----------
