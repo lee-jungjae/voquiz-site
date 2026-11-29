@@ -68,11 +68,14 @@ export const CONCEPTS = [
 ];
 export const conceptById = (id) => CONCEPTS.find((x) => x.id === id) || CONCEPTS[0];
 
-import { stroke, star, twinkle, heart } from "./wear-art.js?v=0.1.29-tp9416";
-import { HEAD_WEARS } from "./wears-head.js?v=0.1.29-tp9416";
-import { FACE_WEARS } from "./wears-face.js?v=0.1.29-tp9416";
-import { HOLD_WEARS } from "./wears-hold.js?v=0.1.29-tp9416";
-import { AROUND_WEARS } from "./wears-around.js?v=0.1.29-tp9416";
+import { THEMED } from "./skins-themed.js?v=0.1.29-tp95zj";
+import { PATTERNS, AURAS } from "./skin-art.js?v=0.1.29-tp95zj";
+import { getLang } from "./i18n.js?v=0.1.29-tp95zj";
+import { stroke, star, twinkle, heart } from "./wear-art.js?v=0.1.29-tp95zj";
+import { HEAD_WEARS } from "./wears-head.js?v=0.1.29-tp95zj";
+import { FACE_WEARS } from "./wears-face.js?v=0.1.29-tp95zj";
+import { HOLD_WEARS } from "./wears-hold.js?v=0.1.29-tp95zj";
+import { AROUND_WEARS } from "./wears-around.js?v=0.1.29-tp95zj";
 
 // ----- things to wear -----
 // slot: only one thing of a slot is worn at a time (head, eyes, cheek, hand, neck, back, aura). layer "back" is drawn behind the body.
@@ -152,8 +155,8 @@ export const wearById = (id) => WEARS.find((x) => x.id === id);
 const ears = (fill, inner) => `<circle cx="72" cy="56" r="12" fill="${fill}"/><circle cx="128" cy="56" r="12" fill="${fill}"/><circle cx="72" cy="56" r="6" fill="${inner}"/><circle cx="128" cy="56" r="6" fill="${inner}"/>`;
 export const SKINS = [
   { id: "candy", of: "bubble", name: "솜사탕 말풍이", rare: 2, paint: { fill: "#ffd6e8", stroke: "#f092bd", limb: "#e0569a" } },
-  { id: "star", of: "bubble", name: "별빛 말풍이", rare: 3, level: 20, added: 21, paint: { fill: "#4a4f96", stroke: "#2f3470", limb: "#2f3470", deco: twinkle(80, 66, 3.2, "#ffe89a") + twinkle(122, 62, 2.6, "#ffe89a") + twinkle(116, 104, 2.4, "#fff3b0") + twinkle(84, 102, 2, "#fff3b0") } },
-  { id: "gold", of: "bubble", name: "황금 말풍이", rare: 3, level: 50, paint: { fill: "#ffe08a", stroke: "#e0a82e", limb: "#c98a14" } },
+  { id: "star", of: "bubble", name: "별빛 말풍이", rare: 3, level: 20, added: 21, fx: "g:#5a5fb0,#2f3470 a:sparkles:#f2c84b", paint: { fill: "#4a4f96", stroke: "#2f3470", limb: "#2f3470", deco: twinkle(80, 66, 3.2, "#ffe89a") + twinkle(122, 62, 2.6, "#ffe89a") + twinkle(116, 104, 2.4, "#fff3b0") + twinkle(84, 102, 2, "#fff3b0") } },
+  { id: "gold", of: "bubble", name: "황금 말풍이", rare: 3, level: 50, fx: "g:#fff3b0,#f2b01e p:gem:#fff7d6 a:rays:#f2b84d", paint: { fill: "#ffe08a", stroke: "#e0a82e", limb: "#c98a14" } },
   { id: "moon", of: "rabbit", name: "달빛 토토", rare: 2,
     paint: { fill: "#ece8ff", stroke: "#b9aef0", limb: "#9a8fe0",
       back: '<path d="M86 62 q-12 -32 -1 -40 q11 8 8 38 z M114 62 q12 -32 1 -40 q-11 8 -8 38 z" fill="#ece8ff" stroke="#b9aef0" stroke-width="2.5" stroke-linejoin="round"/><path d="M86 54 q-6 -18 -1 -24 M114 54 q6 -18 1 -24" fill="none" stroke="#cfc5ff" stroke-width="4" stroke-linecap="round"/>' } },
@@ -161,10 +164,6 @@ export const SKINS = [
     paint: { fill: "#ffffff", stroke: "#cfe3f5", limb: "#9ec3e6", back: ears("#ffffff", "#d9ecfb").replace(/fill="#ffffff"\/>/g, 'fill="#ffffff" stroke="#cfe3f5" stroke-width="2"/>'), deco: '<ellipse cx="100" cy="93" rx="13" ry="9" fill="#eef7ff"/>' } },
   { id: "berry", of: "chick", name: "딸기 삐약이", rare: 2,
     paint: { fill: "#ffc2d9", limb: "#e86a9a", topper: stroke("M100 46 q-6 -10 -12 -8 M100 46 q0 -12 6 -12 M100 46 q8 -8 12 -4", "#58a55c", 3) } },
-  { id: "night", of: "cat", name: "밤하늘 냥냥이", rare: 3,
-    paint: { fill: "#3b3f5c", stroke: "#262a44", limb: "#262a44",
-      back: '<path d="M134 104 q20 -2 15 -24" fill="none" stroke="#262a44" stroke-width="5" stroke-linecap="round"/>',
-      deco: '<path d="M78 56 l1 -8 l7 5 z M122 56 l-1 -8 l-7 5 z" fill="#9aa5ff"/><path d="M68 91 h-10 M69 96 l-9 3 M132 91 h10 M131 96 l9 3" fill="none" stroke="#c0c7ff" stroke-width="1.8" stroke-linecap="round"/>' + twinkle(118, 64, 3, "#ffe89a") } },
 ];
 // Every character has three coats of paint. The hand-made ones above come first; the rest are
 // made here from three styles, so a new character gets its skins by itself. A style repaints the
@@ -177,9 +176,57 @@ const STYLES = [
 ];
 const SKINS_EACH = 3;
 const NOT_FOR = { rabbit: ["candy"], chick: ["candy"] }; // too close to how they already look
+const shade = (hex) => { // a darker shade of a colour, for an outline nobody chose
+  const full = hex.length === 4 ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}` : hex;
+  return `#${[1, 3, 5].map((i) => Math.round(parseInt(full.slice(i, i + 2), 16) * 0.82).toString(16).padStart(2, "0")).join("")}`;
+};
+// The skins made for one character (skins-themed.js): its own colours and its other colours
+// (icing, a mane, a cap) are repainted in one pass, so no colour is repainted twice.
+// The pattern on the body and what is behind the character, from a skin's effects ("g:… p:… a:…").
+// The pattern is cut to the body's shape; @@ becomes the drawing's own number (mascot.js).
+function effects(who, id, fx, outline) {
+  const key = `${who.id}-${id}-@@`;
+  let grad = "", inside = "", aura = "";
+  for (const token of fx.split(" ").filter(Boolean)) {
+    const [kind, a, b] = token.split(":");
+    if (kind === "g") {
+      const stops = a.split(",");
+      grad = `<linearGradient id="skg-${key}" x1="0" y1="0" x2="0" y2="1">${stops.map((c, i) => `<stop offset="${(i / (stops.length - 1)).toFixed(2)}" stop-color="${c}"/>`).join("")}</linearGradient>`;
+    } else if (kind === "p") inside += PATTERNS[a](b);
+    else if (kind === "a") aura += AURAS[a](b);
+  }
+  const box = (who.body.match(/-?\d+(\.\d+)?/g) || []).length ? "" : "";
+  const coat = grad || inside
+    ? `<defs><clipPath id="skc-${key}"><path d="${who.body}"/></clipPath>${grad}</defs><g clip-path="url(#skc-${key})">${grad ? `<rect x="20" y="${GRAD_TOP}" width="160" height="${GRAD_BOTTOM - GRAD_TOP}" fill="url(#skg-${key})"/>` : ""}${inside}</g>`
+      + (outline ? `<path d="${who.body}" fill="none" stroke="${outline}" stroke-width="${who.strokeWidth || 2.5}" stroke-linejoin="round"/>` : "")
+    : "";
+  return { ...(coat ? { coat } : {}), ...(aura ? { aura } : {}) };
+}
+const GRAD_TOP = 40, GRAD_BOTTOM = 120; // where bodies are, so the whole run of colour shows on them
+function themedSkins(who, have) {
+  for (const line of THEMED[who.id] || []) {
+    const [id, names, fill, limb, stroke, swaps, fx] = line.split("|");
+    if (have.length >= SKINS_EACH) break;
+    if (have.some((x) => x.id === id)) continue;
+    const theme = names.split("/");
+    const map = {};
+    const put = (from, to) => { if (from && to) map[from.toLowerCase()] = to; };
+    const outline = stroke || (who.stroke ? shade(fill) : "");
+    put(who.fill, fill); put(who.stroke, outline); put(who.limb, limb);
+    for (const pair of (swaps || "").split(" ").filter(Boolean)) put(...pair.split(">"));
+    const repaint = (art) => art.replace(/#[0-9a-fA-F]{3,6}\b/g, (hex) => map[hex.toLowerCase()] || hex);
+    const paint = { fill, limb, ...(outline ? { stroke: outline } : {}) };
+    for (const part of ["back", "deco", "topper"]) if (who[part]) paint[part] = repaint(who[part]);
+    if (fx) Object.assign(paint, effects(who, id, fx, outline));
+    const skin = { id, of: who.id, theme, who: who.name, name: `${theme[0]} ${who.name}`, rare: id === "night" ? 3 : 2, paint };
+    SKINS.push(skin); have.push(skin);
+  }
+}
 export function addSkins(characters) {
   for (const who of characters) {
     const have = SKINS.filter((x) => x.of === who.id);
+    for (const skin of have) if (skin.fx) Object.assign(skin.paint, effects(who, skin.id, skin.fx, skin.paint.stroke));
+    themedSkins(who, have);
     for (const style of STYLES) {
       if (have.length >= SKINS_EACH) break;
       if (have.some((x) => x.id === style.id) || NOT_FOR[who.id]?.includes(style.id)) continue;
@@ -193,7 +240,10 @@ export function addSkins(characters) {
   }
 }
 // A skin's name in the student's language (made skins are named from their style and character).
-export const skinName = (skin, t) => (skin.style ? t(skin.style, { name: t(skin.who) }) : t(skin.name));
+export const skinName = (skin, t) => {
+  if (skin.theme) { const at = ["ko", "en", "zh"].indexOf(getLang()); return `${skin.theme[Math.max(at, 0)]}${at === 2 ? "" : " "}${t(skin.who)}`; }
+  return skin.style ? t(skin.style, { name: t(skin.who) }) : t(skin.name);
+};
 export const skinById = (of, id) => SKINS.find((x) => x.of === of && x.id === id);
 export const skinKey = (skin) => `skin:${skin.of}-${skin.id}`;
 

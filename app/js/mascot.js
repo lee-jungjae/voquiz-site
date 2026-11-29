@@ -47,8 +47,10 @@ const FACE = `
 
 // Builds a character's drawing on the shared skeleton. Colours not given by the character
 // (the default one) come from the theme, in app.css.
+let drawn = 0; // every drawing gets its own number, so the ids inside it (a skin's clip, its gradient) are its own
 function draw(character) {
   const c = character;
+  const own = ++drawn;
   const paint = (fill, stroke, width) =>
     [fill && `fill:${fill}`, stroke && `stroke:${stroke};stroke-width:${width || 2.5};stroke-linejoin:round`].filter(Boolean).join(";");
   const limb = c.limb ? ` style="stroke:${c.limb}"` : "";
@@ -66,17 +68,19 @@ function draw(character) {
     <path class="m-leg r"${limb} d="M111 106 v24 h8"/>
   </g>
   <g class="m-bob">
+    ${c.aura || ""}
     <path class="m-arm l"${limb} d="M72 80 Q50 72 58 52"/>
     <path class="m-arm r"${limb} d="M128 80 Q150 72 142 52"/>
     ${c.wearBack ? `<g class="m-wear back">${c.wearBack}</g>` : ""}
     ${c.back || ""}
     <path class="m-body" d="${c.body}"${c.fill || c.stroke ? ` style="${paint(c.fill, c.stroke, c.strokeWidth)}"` : ""}/>
+    ${c.coat || ""}
     ${c.deco || ""}
     ${c.topper || ""}
     ${FACE}
     ${c.wearFront ? `<g class="m-wear">${c.wearFront}</g>` : ""}
   </g>
-</svg>`;
+</svg>`.replace(/@@/g, own);
 }
 
 // A character's drawing as markup, for scenes that move it themselves (the story film).
