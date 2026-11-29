@@ -6,7 +6,7 @@
 // is owned ("wear:glasses", "skin:rabbit-moon", "concept:space"), `wear` { slot: id }, `skin` { character: id }.
 import { CONCEPTS, WEARS, SLOTS, wearById, SKINS, skinKey, skinName, MACHINES, MACHINE_KINDS, HEARTS_FOR_DRAW, wearCost, wearSpecial, LEVEL_MAX, needFor, levelFor, levelGift } from "./goods.js";
 import { lookOf } from "./characters.js";
-import { art, glossy } from "./art.js"; // eslint-disable-line no-unused-vars
+import { art, gloss, scenic, deeper, twinkleArt } from "./art.js"; // eslint-disable-line no-unused-vars
 
 const TWICE_POINTS = 100; // a present the student already has turns into points
 
@@ -160,7 +160,7 @@ export function initGrow(c) {
   }
   const badge = (lv, part, cls = "", pieces = 0) => { const r = ringDash(part, pieces); return svg("0 0 44 44", `lv-badge ${cls}${r.bg ? " pieces" : ""} z${Math.min(4, Math.floor((lv - 1) / 10))}`, // coloured by its range of levels, like the small ones before names
     `<circle class="lv-ring-bg" cx="22" cy="22" r="19.5"${r.bg ? ` stroke-dasharray="${r.bg}"` : ""} transform="rotate(-90 22 22)"/><circle class="lv-ring" cx="22" cy="22" r="19.5" stroke-dasharray="${r.dash}" stroke-dashoffset="${r.off}" transform="rotate(-90 22 22)"/>` +
-    `<defs><linearGradient id="lv-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1d1a3a" stop-opacity=".25"/></linearGradient></defs><circle class="lv-seal" cx="22" cy="22" r="14"/><circle cx="22" cy="22" r="14" fill="url(#lv-gloss)"/><text x="22" y="22" text-anchor="middle" dominant-baseline="central">${lv}</text>`); };
+    `<circle class="lv-seal" cx="22" cy="22" r="14"/><text x="22" y="22" text-anchor="middle" dominant-baseline="central">${lv}</text>`); };
   // At the top left of every screen. A dot says that presents wait. A press opens the road of levels.
   function levelChip() {
     if (!state.user?.grade) return null;
@@ -229,7 +229,7 @@ export function initGrow(c) {
     };
     if (at == null || !state.lvSay) state.lvSay = cheer(next ? next - xp() : null); // a new cheer each time the road is opened (not when a present is taken)
     const walk = at == null && !just && lv > 1; // the character walks in from the stone before
-    const here = h("span", { class: `lv-here${walk ? " walking" : ""}`, style: `left:${xOf(walk ? lv - 1 : lv)}%;top:${yOf(walk ? lv - 1 : lv)}px`, "aria-hidden": "true" }, c.portrait(myLook()));
+    const here = h("span", { class: `lv-here${walk ? " walking" : ""}`, style: `left:${xOf(walk ? lv - 1 : lv)}%;top:${yOf(walk ? lv - 1 : lv)}px`, "aria-hidden": "true" }); // only the place (the character itself is at the top of the sheet, not on the road too)
     const road = h("div", { class: "lv-road lv-map" }, h("div", { class: "lv-map-in", style: `height:${tall}px` },
       Array.from({ length: LANDS_N }, (_, z) => h("i", { class: `lv-zone z${z}`, "aria-hidden": "true", style: `top:${landTop(z)}px;height:${(z === 0 ? tall : landTop(z - 1)) - landTop(z)}px` })),
       // the gates: on the lower left and the upper right of the stretch, where the road does not go
@@ -237,19 +237,19 @@ export function initGrow(c) {
         if (!gate) return null;
         const y = (yOf(z * ZONE) + yOf(z * ZONE + 1)) / 2;
         return [
-          h("i", { class: `lv-mark big m-${gate[0]}`, "aria-hidden": "true", style: `top:${y + 26}px;left:20%` }, glossy(art(gate[0]))),
-          h("i", { class: `lv-mark mid m-${gate[1]}`, "aria-hidden": "true", style: `top:${y - 30}px;left:80%` }, glossy(art(gate[1]))),
-          h("i", { class: `lv-cloud m-${gate[2]}`, "aria-hidden": "true", style: `top:${y - 54}px;left:60%;animation-delay:-${z * 1.7}s` }, glossy(art(gate[2]))),
-          h("i", { class: `lv-mark small m-${gate[3]}`, "aria-hidden": "true", style: `top:${y - 56}px;left:10%;animation-delay:-${z * 0.9}s` }, glossy(art(gate[3]))),
+          h("i", { class: `lv-mark big m-${gate[0]}`, "aria-hidden": "true", style: `top:${y + 26}px;left:20%` }, scenic(art(gate[0]), true)),
+          h("i", { class: `lv-mark mid m-${gate[1]}`, "aria-hidden": "true", style: `top:${y - 30}px;left:80%` }, scenic(art(gate[1]), z % 2 === 0)),
+          h("i", { class: `lv-cloud m-${gate[2]}`, "aria-hidden": "true", style: `top:${y - 54}px;left:60%;animation-delay:-${z * 1.7}s` }, scenic(art(gate[2]), false)),
+          h("i", { class: `lv-mark small m-${gate[3]}`, "aria-hidden": "true", style: `top:${y - 56}px;left:10%;animation-delay:-${z * 0.9}s` }, scenic(art(gate[3]), true)),
         ];
       }),
-      h("i", { class: "lv-goal", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 60}px;left:${xOf(LEVEL_MAX)}%` }, glossy(art("crown"))),
-      h("i", { class: "lv-mark m-flag", "aria-hidden": "true", style: `top:${yOf(1)}px;left:72%` }, glossy(art("flag"))),
+      h("i", { class: "lv-goal", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 60}px;left:${xOf(LEVEL_MAX)}%` }, scenic(art("crown"), true)),
+      h("i", { class: "lv-mark m-flag", "aria-hidden": "true", style: `top:${yOf(1)}px;left:72%` }, scenic(art("flag"), false)),
       // under the first stone, and in the sky over the last
-      h("i", { class: "lv-mark mid m-tree", "aria-hidden": "true", style: `top:${yOf(1) + 62}px;left:80%` }, glossy(art("tree"))),
-      h("i", { class: "lv-mark small m-butterfly", "aria-hidden": "true", style: `top:${yOf(1) + 60}px;left:14%` }, glossy(art("butterfly"))),
-      h("i", { class: "lv-twinkle", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 82}px;left:14%` }, glossy(art("spark"))),
-      h("i", { class: "lv-twinkle", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 78}px;left:38%;animation-delay:-.8s` }, glossy(art("star"))),
+      h("i", { class: "lv-mark mid m-tree", "aria-hidden": "true", style: `top:${yOf(1) + 62}px;left:80%` }, scenic(art("tree"), false)),
+      h("i", { class: "lv-mark small m-butterfly", "aria-hidden": "true", style: `top:${yOf(1) + 60}px;left:14%` }, scenic(art("butterfly"), false)),
+      h("i", { class: "lv-twinkle", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 82}px;left:14%` }, scenic(art("spark"), false)),
+      h("i", { class: "lv-twinkle", "aria-hidden": "true", style: `top:${yOf(LEVEL_MAX) - 78}px;left:38%;animation-delay:-.8s` }, scenic(art("star"), false)),
       path("all"), path("done", lv), path("mid", lv),
       Array.from({ length: LEVEL_MAX }, (_, i) => {
         const n = i + 1;
@@ -259,7 +259,8 @@ export function initGrow(c) {
         const near = Math.abs(n - lv);
         const land = LANDS[Math.min(LANDS_N - 1, Math.floor((n - 1) / ZONE))];
         return [
-          h("i", { class: `lv-scene s${n % 3} a${n % 5}`, "aria-hidden": "true", style: `top:${yOf(n)}px;${left ? "left:3%" : "right:3%"};animation-delay:-${(n % 7) * 0.6}s` }, glossy(art(land[n % 5]))),
+          h("i", { class: `lv-scene s${n % 3} a${n % 5}`, "aria-hidden": "true", style: `top:${yOf(n)}px;${left ? "left:3%" : "right:3%"};animation-delay:-${(n % 7) * 0.6}s` }, scenic(art(land[n % 5]), n % 4 === 0)),
+          (n - 1) % ZONE !== 0 && h("i", { class: `lv-scene lv-bit b${n % 4} a${(n + 2) % 5}`, "aria-hidden": "true", style: `top:${yOf(n) + STEP / 2}px;${left ? `right:${5 + (n % 3) * 5}%` : `left:${5 + (n % 3) * 5}%`};animation-delay:-${(n % 5) * 0.8}s` }, scenic(art(land[(n + 2) % 5]))),
           h("button", { class: `lv-step lv-stone ${where}${big ? " big" : ""}${n === lv ? " here" : ""}${n === just ? " just" : ""}`, style: `left:${xOf(n)}%;top:${yOf(n)}px;${at == null && near < 7 ? `animation-delay:${near * 60}ms` : ""}`, disabled: where !== "ready",
             title: where === "ready" ? t("받기") : t("단어 {n}개", { n: needFor(n) }), "aria-label": `Lv.${n}`, onclick: () => claim(n) },
             where === "got" ? h("i", { class: "check-i", "aria-hidden": "true" }) : String(n),
@@ -297,18 +298,20 @@ export function initGrow(c) {
 
   // ----- the capsule machines -----
   const CAPS = [[38, 62, "#ff8fb8", -20], [56, 70, "#ffd84d", 30], [76, 66, "#7fd6c2", -40], [88, 52, "#9aa5ff", 15], [30, 46, "#ffd84d", 50], [48, 48, "#9aa5ff", -10], [66, 48, "#ff8fb8", 70], [58, 30, "#7fd6c2", 20], [78, 34, "#ffd84d", -60], [40, 30, "#ff8fb8", 40]];
-  const capsule = (x, y, colour, turn, cls = "") => `<g class="${cls}" transform="translate(${x} ${y}) rotate(${turn})"><circle r="9" fill="#fff" stroke="#3b3550" stroke-width="1.6"/><path d="M-9 0 a9 9 0 0 1 18 0 z" fill="${colour}" stroke="#3b3550" stroke-width="1.6" stroke-linejoin="round"/></g>`;
-  const machineArt = (kind, cls = "") => svg("0 0 120 150", `gm ${kind} ${cls}`,
+  const capsule = (x, y, colour, turn, cls = "") => `<g class="${cls}" transform="translate(${x} ${y}) rotate(${turn})"><circle r="9" fill="#fff" stroke="${deeper(colour)}" stroke-width="1.1"/><path d="M-9 0 a9 9 0 0 1 18 0 z" fill="${colour}" stroke="${deeper(colour)}" stroke-width="1.1" stroke-linejoin="round"/></g>`;
+  const machineArt = (kind, cls = "") => svg("0 0 120 150", `gm ${kind} ${cls}`, gloss(
+    (kind === "gold" ? `<g class="gm-aura"><circle cx="60" cy="70" r="86" fill="#ffd84d" opacity=".14"/><circle cx="60" cy="70" r="70" fill="#ffd84d" opacity=".16"/><g class="gm-twinkles">${twinkleArt(-8, 14, 8)}${twinkleArt(126, 4, 9)}${twinkleArt(132, 96, 6)}${twinkleArt(-12, 104, 5)}${twinkleArt(60, -12, 5)}</g></g>` : "") +
     `<ellipse class="gm-shadow" cx="60" cy="145" rx="42" ry="4"/>` +
     `<circle class="gm-dome" cx="60" cy="50" r="44"/><g class="gm-caps">${CAPS.map(([x, y, colour, turn], i) => capsule(x, y, kind === "gold" && i % 2 ? "#ffc93c" : colour, turn, `gm-cap c${i % 3}`)).join("")}</g>` +
     `<path class="gm-shine" d="M27 34 q9 -15 25 -19"/>` +
     `<rect class="gm-body" x="16" y="86" width="88" height="54" rx="14"/><rect class="gm-rim" x="12" y="82" width="96" height="12" rx="6"/>` +
     `<g class="gm-knob"><circle class="gm-knob-c" cx="44" cy="117" r="14"/><rect class="gm-knob-h" x="40" y="105" width="8" height="24" rx="4"/></g>` +
-    `<rect class="gm-chute" x="68" y="106" width="26" height="24" rx="7"/><g class="gm-drop">${capsule(81, 118, kind === "gold" ? "#ffc93c" : "#ff8fb8", 25)}</g>`);
+    `<rect class="gm-chute" x="68" y="106" width="26" height="24" rx="7"/><g class="gm-drop">${capsule(81, 118, kind === "gold" ? "#ffc93c" : "#ff8fb8", 25)}</g>`));
+  gloss('<i fill="#8f88d8"/><i fill="#f0b400"/><i fill="#eaf4ff"/>'); // the machine's own colours (app.css paints them by these names)
 
   // The same machine, small and still (the button that leads to it).
-  const machineMini = () => `<circle class="gm-dome" cx="60" cy="50" r="44"/>${CAPS.slice(0, 6).map(([x, y, colour, turn]) => capsule(x, y, colour, turn)).join("")}` +
-    `<rect class="gm-body" x="16" y="86" width="88" height="54" rx="14"/><rect class="gm-rim" x="12" y="82" width="96" height="12" rx="6"/><circle class="gm-knob-c" cx="44" cy="117" r="14"/><rect class="gm-chute" x="68" y="106" width="26" height="24" rx="7"/>`;
+  const machineMini = () => gloss(`<circle class="gm-dome" cx="60" cy="50" r="44"/>${CAPS.slice(0, 6).map(([x, y, colour, turn]) => capsule(x, y, colour, turn)).join("")}` +
+    `<rect class="gm-body" x="16" y="86" width="88" height="54" rx="14"/><rect class="gm-rim" x="12" y="82" width="96" height="12" rx="6"/><circle class="gm-knob-c" cx="44" cy="117" r="14"/><rect class="gm-chute" x="68" y="106" width="26" height="24" rx="7"/>`);
   const one = (list) => list[Math.floor(Math.random() * list.length)];
   // The things of a kind that a capsule may hold: null for points and tickets (there are always
   // more of those), otherwise the keys of that kind.

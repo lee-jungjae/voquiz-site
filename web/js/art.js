@@ -2,6 +2,7 @@
 // like the characters, a flat colour inside one dark line. art("fire") gives the picture as an
 // element sized by the font size around it (1.15em); artUrl("fire") as an address for CSS.
 // Every picture is drawn in a box of 24 x 24.
+const NS = "http://www.w3.org/2000/svg";
 const INK = "#3b3550";
 const O = `stroke="${INK}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"`;
 const L = `fill="none" ${O}`;
@@ -60,35 +61,71 @@ const ART = {
   cloud: `<path d="M7 18.500a4 4 0 0 1-.5-8 5.500 5.500 0 0 1 10.600-1A4.500 4.500 0 0 1 17 18.500z" fill="#fff" ${O}/>`,
 };
 
-const NS = "http://www.w3.org/2000/svg";
 export function art(name, cls = "") {
   const el = document.createElementNS(NS, "svg");
   el.setAttribute("viewBox", "0 0 24 24");
   el.setAttribute("class", `art-i ${cls}`.trim());
   el.setAttribute("aria-hidden", "true");
-  el.innerHTML = ART[name] || ART.star;
+  el.innerHTML = gloss(ART[name] || ART.star);
   return el;
 }
-// The same picture with each flat colour running from light to deep, top to bottom: the look of
-// the golden-capsule skins, for places that should feel like them (the road of levels).
-const toward = (hex, to, k) => { // hex mixed k of the way to another colour
-  const rgb = (x) => { const v = x.length === 4 ? x.slice(1).replace(/./g, "$&$&") : x.slice(1); return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16)); };
-  const a = rgb(hex), b = rgb(to);
-  return `#${a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, "0")).join("")}`;
-};
-export function glossy(el) {
-  const made = {};
-  for (const node of el.querySelectorAll("[fill]")) {
-    const fill = node.getAttribute("fill");
-    if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(fill)) continue;
-    const id = `ag-${fill.slice(1).toLowerCase()}`;
-    made[id] = `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${toward(fill, "#ffffff", 0.5)}"/><stop offset=".55" stop-color="${fill}"/><stop offset="1" stop-color="${toward(fill, "#3b3550", 0.24)}"/></linearGradient>`;
-    node.setAttribute("fill", `url(#${id})`);
+// Flat colours running from light to deep, top to bottom: the look of the golden-capsule skins,
+// for every small picture. gloss(markup) repaints fill="#colour" in a drawing; the gradients
+// themselves live once in the page (an empty svg at the end of the body), named by their colour,
+// so a drawing that is hidden never takes another one's colours away. White and the dark line
+// colours stay as they are. strong: a deeper run, for big pictures (the road of levels).
+const rgbOf = (hex) => { const v = hex.length === 4 ? hex.slice(1).replace(/./g, "$&$&") : hex.slice(1); return [0, 2, 4].map((i) => parseInt(v.slice(i, i + 2), 16)); };
+const toward = (hex, to, k) => { const a = rgbOf(hex), b = rgbOf(to); return `#${a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, "0")).join("")}`; };
+const plain = (hex) => { const [r, g, b] = rgbOf(hex), light = (r * 299 + g * 587 + b * 114) / 255000; return light > 0.97 || light < 0.3; };
+const stops = (hex, strong) => `<stop offset="0" stop-color="${toward(hex, "#ffffff", strong ? 0.62 : 0.5)}"/><stop offset=".5" stop-color="${hex}"/><stop offset="1" stop-color="${toward(hex, "#4a2f7a", strong ? 0.42 : 0.26)}"/>`;
+const made = new Set();
+function gradientFor(hex, strong) {
+  const id = `ag${strong ? "s" : ""}-${hex.slice(1).toLowerCase()}`;
+  if (!made.has(id) && typeof document !== "undefined") {
+    let store = document.getElementById("art-gradients");
+    if (!store) { store = document.createElementNS(NS, "svg"); store.id = "art-gradients"; store.setAttribute("aria-hidden", "true"); store.style.cssText = "position:absolute;width:0;height:0;overflow:hidden"; store.innerHTML = "<defs></defs>"; (document.body || document.documentElement).append(store); }
+    store.firstChild.insertAdjacentHTML("beforeend", `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops(hex, strong)}</linearGradient>`);
+    made.add(id);
   }
-  el.insertAdjacentHTML("afterbegin", `<defs>${Object.values(made).join("")}</defs>`);
+  return id;
+}
+export const gloss = (markup, strong = false) => markup.replace(/fill="(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}))"/g, (all, hex) => (plain(hex) ? all : `fill="url(#${gradientFor(hex, strong)})"`));
+// A picture already made, repainted with the deeper run.
+export function glossy(el) {
+  for (const node of el.querySelectorAll("[fill]")) {
+    const fill = node.getAttribute("fill"), was = /^url\(#ags?-([0-9a-f]{3,6})\)$/.exec(fill);
+    const hex = was ? `#${was[1]}` : fill;
+    if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex) && !plain(hex)) node.setAttribute("fill", `url(#${gradientFor(hex, true)})`);
+  }
   return el;
 }
-export const artUrl = (name) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 24 24">${ART[name] || ART.star}</svg>`)}")`;
+// A picture for the road of levels, in the manner of the golden-capsule skins: the deeper run of
+// colour, a thin outline in a deeper shade of the shape's own colour (not the dark line of the
+// small pictures), and, for the ones marked special, a soft light behind and twinkles.
+const hexOf = (fill) => { const m = /^url\(#ags?-([0-9a-f]{3,6})\)$/.exec(fill || ""); return m ? `#${m[1]}` : /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(fill || "") ? fill : null; };
+const twinkleAt = (x, y, r) => `<path d="M${x} ${y - r} q${r * 0.2} ${r * 0.8} ${r} ${r} q-${r * 0.8} ${r * 0.2} -${r} ${r} q-${r * 0.2} -${r * 0.8} -${r} -${r} q${r * 0.8} -${r * 0.2} ${r} -${r} z" fill="#ffe89a" stroke="#f2b84d" stroke-width=".4" stroke-linejoin="round"/>`;
+// The outline colour of the road's pictures, for drawings made elsewhere in the same manner.
+export const deeper = (hex) => toward(hex, "#4a2f7a", 0.42);
+export const twinkleArt = twinkleAt;
+export function scenic(el, special = false) {
+  glossy(el);
+  const shapes = [...el.querySelectorAll("*")];
+  const main = shapes.map((node) => hexOf(node.getAttribute("fill"))).find((hex) => hex && !plain(hex)) || "#9aa5ff";
+  for (const node of shapes) {
+    if ((node.getAttribute("stroke") || "").toLowerCase() !== INK) continue;
+    const own = hexOf(node.getAttribute("fill"));
+    node.setAttribute("stroke", toward(own && !plain(own) ? own : main, "#4a2f7a", own ? 0.42 : 0.5));
+    node.setAttribute("stroke-width", own ? "1" : "1.2");
+  }
+  if (special) {
+    el.insertAdjacentHTML("afterbegin", `<circle cx="12" cy="12" r="15" fill="${main}" opacity=".14"/><circle cx="12" cy="12" r="11.5" fill="${main}" opacity=".18"/>`);
+    el.insertAdjacentHTML("beforeend", twinkleAt(21.5, 3.5, 2.4) + twinkleAt(2.5, 8, 1.5) + twinkleAt(20, 21, 1.3));
+  }
+  return el;
+}
+// On its own (a picture used as a CSS address), the gradients go inside the drawing.
+const glossAlone = (markup) => { const defs = []; return markup.replace(/fill="(#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}))"/g, (all, hex) => { if (plain(hex)) return all; const id = `g${defs.length}`; defs.push(`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops(hex)}</linearGradient>`); return `fill="url(#${id})"`; }).replace(/^/, () => `<defs>${defs.join("")}</defs>`); };
+export const artUrl = (name) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="${NS}" viewBox="0 0 24 24">${glossAlone(ART[name] || ART.star)}</svg>`)}")`;
 // The pictures CSS draws by itself (before a streak count, on the urgent band).
 export function artToCss() {
   for (const name of ["fire", "megaphone"]) document.documentElement.style.setProperty(`--art-${name}`, artUrl(name));

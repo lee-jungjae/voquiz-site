@@ -1,36 +1,36 @@
-import { api, DEMO } from "./api.js?v=0.1.29-tp96u0";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp96u0";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp96u0";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp96u0";
-import { cleanEntry } from "./clean.js?v=0.1.29-tp96u0";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp96u0";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp96u0";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp96u0";
-import { initGrow } from "./grow.js?v=0.1.29-tp96u0";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp96u0";
-import { art, artToCss } from "./art.js?v=0.1.29-tp96u0";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp96u0";
+import { api, DEMO } from "./api.js?v=0.1.29-tp97bs";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp97bs";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp97bs";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp97bs";
+import { cleanEntry } from "./clean.js?v=0.1.29-tp97bs";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp97bs";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp97bs";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp97bs";
+import { initGrow } from "./grow.js?v=0.1.29-tp97bs";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp97bs";
+import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.29-tp97bs";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp97bs";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.29-tp96u0";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp96u0";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.29-tp96u0";
-import { initDesktop } from "./desktop.js?v=0.1.29-tp96u0";
-import { clockNow } from "./clock.js?v=0.1.29-tp96u0";
-import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp96u0";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp96u0";
-import { initDuel } from "./duel.js?v=0.1.29-tp96u0";
-import { initFriends } from "./friends.js?v=0.1.29-tp96u0";
-import { MOTTOS } from "./mottos.js?v=0.1.29-tp96u0";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp96u0";
-import { SIGNATURES } from "./signatures.js?v=0.1.29-tp96u0";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp96u0";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp96u0";
-import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp96u0";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp96u0";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp96u0";
-import { refreshWords } from "./words-remote.js?v=0.1.29-tp96u0";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp96u0";
+import { film } from "./film.js?v=0.1.29-tp97bs";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp97bs";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.29-tp97bs";
+import { initDesktop } from "./desktop.js?v=0.1.29-tp97bs";
+import { clockNow } from "./clock.js?v=0.1.29-tp97bs";
+import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp97bs";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp97bs";
+import { initDuel } from "./duel.js?v=0.1.29-tp97bs";
+import { initFriends } from "./friends.js?v=0.1.29-tp97bs";
+import { MOTTOS } from "./mottos.js?v=0.1.29-tp97bs";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp97bs";
+import { SIGNATURES } from "./signatures.js?v=0.1.29-tp97bs";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp97bs";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp97bs";
+import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp97bs";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp97bs";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp97bs";
+import { refreshWords } from "./words-remote.js?v=0.1.29-tp97bs";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp97bs";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -3080,7 +3080,7 @@ function noteClimb() {
 }
 // A tier's colours and picture.
 const leagueStyle = (league) => `--league-bg:${league.bg};--league-mid:${league.mid};--league-ink:${league.ink}`;
-const leagueBadge = (league) => h("span", { class: "league-badge", "aria-hidden": "true" }, art(league.icon));
+const leagueBadge = (league) => h("span", { class: "league-badge", "aria-hidden": "true" }, scenic(art(league.icon)));
 
 function leagueCard(rows) {
   const tier = myTier(), league = TIERS[tier];
@@ -3190,7 +3190,7 @@ function medal(rank) {
     <path class="spark late" d="M3.5 36 l.9 2 l2 .9 l-2 .9 l-.9 2 l-.9 -2 l-2 -.9 l2 -.9 z" fill="#fff" stroke="${c.rim}" stroke-width=".7" stroke-linejoin="round"/>` : "";
   const size = { 1: 16.5, 2: 15, 3: 13.5 }[rank];
   el.innerHTML = `<svg viewBox="0 0 44 50" aria-hidden="true">
-    ${ribbon}${disc}
+    ${gloss(ribbon + disc)}
     <path d="M${rank === 3 ? 14.6 : 13.6} 28 a9 9 0 0 1 ${rank === 3 ? 8 : 9.4} -${rank === 3 ? 4.6 : 5.4}" fill="none" stroke="${c.glow}" stroke-width="2.4" stroke-linecap="round"/>
     <text x="22" y="${(32 + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size}" font-weight="900" fill="#fff" stroke="${c.deep}" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke">${rank}</text>
     ${extras}

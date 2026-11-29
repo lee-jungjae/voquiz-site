@@ -8,7 +8,7 @@ import { CHARACTERS, baseOf, lookOf } from "./characters.js";
 import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js";
 import { initGrow } from "./grow.js";
 import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js";
-import { art, artToCss } from "./art.js";
+import { art, artToCss, gloss, scenic } from "./art.js";
 import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
@@ -3080,7 +3080,7 @@ function noteClimb() {
 }
 // A tier's colours and picture.
 const leagueStyle = (league) => `--league-bg:${league.bg};--league-mid:${league.mid};--league-ink:${league.ink}`;
-const leagueBadge = (league) => h("span", { class: "league-badge", "aria-hidden": "true" }, art(league.icon));
+const leagueBadge = (league) => h("span", { class: "league-badge", "aria-hidden": "true" }, scenic(art(league.icon)));
 
 function leagueCard(rows) {
   const tier = myTier(), league = TIERS[tier];
@@ -3190,7 +3190,7 @@ function medal(rank) {
     <path class="spark late" d="M3.5 36 l.9 2 l2 .9 l-2 .9 l-.9 2 l-.9 -2 l-2 -.9 l2 -.9 z" fill="#fff" stroke="${c.rim}" stroke-width=".7" stroke-linejoin="round"/>` : "";
   const size = { 1: 16.5, 2: 15, 3: 13.5 }[rank];
   el.innerHTML = `<svg viewBox="0 0 44 50" aria-hidden="true">
-    ${ribbon}${disc}
+    ${gloss(ribbon + disc)}
     <path d="M${rank === 3 ? 14.6 : 13.6} 28 a9 9 0 0 1 ${rank === 3 ? 8 : 9.4} -${rank === 3 ? 4.6 : 5.4}" fill="none" stroke="${c.glow}" stroke-width="2.4" stroke-linecap="round"/>
     <text x="22" y="${(32 + size * 0.36).toFixed(1)}" text-anchor="middle" font-size="${size}" font-weight="900" fill="#fff" stroke="${c.deep}" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke">${rank}</text>
     ${extras}

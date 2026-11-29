@@ -5,7 +5,8 @@
 // things that float up, and sometimes a line of speech (often it just shows the feeling).
 // Left alone, it lives a little life of its own: it glances about, hums and yawns, wanders from
 // side to side, rolls, sits down for a song, or lies down for a nap until someone taps it awake.
-import { characterById } from "./characters.js?v=0.1.29-tp96u0";
+import { characterById } from "./characters.js?v=0.1.29-tp97bs";
+import { gloss } from "./art.js?v=0.1.29-tp97bs";
 
 // The face is the same for every character; moods swap its eyes and mouth.
 const FACE = `
@@ -201,7 +202,7 @@ const GIFT = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="16" wid
 export function giftArt() {
   const el = document.createElement("span");
   el.className = "gift-art";
-  el.innerHTML = GIFT;
+  el.innerHTML = gloss(GIFT);
   return el;
 }
 
