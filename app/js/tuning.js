@@ -17,12 +17,24 @@ const DEFAULTS = {
   league: { promotion: 100, medals: [300, 200, 100] },
   // The most questions in one word quiz; a wider range is cut down at random.
   quiz: { max: 15 },
+  // Points for the everyday things (app.js): a search, the most search points in a day, a word
+  // nobody had looked up before, the word of the day, the first time a word is learned, sharing,
+  // the bonus of the sunrise background and of the lion, and what the first change of name costs.
+  points: { search: 5, searchMax: 100, discovery: 10, dailyWord: 20, learn: 10, share: 30, sunrise: 5, lion: 10, nameCost: 50 },
+  // Playing: points a quiz question costs and how many quizzes are free, the time to answer (ms),
+  // the goals a week can have and the one chosen at first, how often a tap on the character pays
+  // and the most it pays in a day, and the most points a catch in the yard pays and its daily total.
+  play: { quizFee: 3, freeQuizzes: 3, questionMs: 10000, typedMs: 20000, weekGoals: [10, 20, 35, 50, 70], weekDefault: 10, tapChance: 0.1, tapMax: 20, catchMost: 5, catchDaily: 10 },
+  // The shop: what a common and a rare prop cost, the hearts a basic capsule takes, the points it
+  // pays when nothing is left to give, and the points a golden capsule costs.
+  shop: { wearCommon: 200, wearRare: 400, basicHearts: 10, basicAgain: 40, goldPoints: 600 },
 };
 const KEY = "wb_tuning";
 let remote = {};
 try { remote = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* nothing saved */ }
 
 const positive = (n) => typeof n === "number" && Number.isFinite(n) && n > 0;
+const whole = (n) => typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= 100000;
 const numbers = (list) => Array.isArray(list) && list.length > 0 && list.every((n) => typeof n === "number" && Number.isFinite(n) && n >= 0);
 // What a group may contain. Anything else that arrives is ignored, so a typo on the server
 // cannot break the app: the built-in number stays.
@@ -31,6 +43,11 @@ const CHECKS = {
   weekly: { perWord: positive, min: (n) => typeof n === "number" && n >= 0 },
   gift: { prizes: (list) => Array.isArray(list) && list.length > 0 && list.every((p) => Array.isArray(p) && positive(p[0]) && positive(p[1])), picks: positive, plusPicks: positive },
   quiz: { max: positive },
+  points: { search: whole, searchMax: whole, discovery: whole, dailyWord: whole, learn: whole, share: whole, sunrise: whole, lion: whole, nameCost: whole },
+  play: { quizFee: whole, freeQuizzes: whole, questionMs: (n) => whole(n) && n >= 3000 && n <= 120000, typedMs: (n) => whole(n) && n >= 3000 && n <= 120000,
+    weekGoals: (list) => numbers(list) && list.length <= 6 && list.every((n) => positive(n) && Number.isInteger(n)), weekDefault: positive,
+    tapChance: (n) => typeof n === "number" && n >= 0 && n <= 1, tapMax: whole, catchMost: positive, catchDaily: whole },
+  shop: { wearCommon: positive, wearRare: positive, basicHearts: (n) => positive(n) && Number.isInteger(n) && n <= 50, basicAgain: whole, goldPoints: positive },
   league: { promotion: (n) => typeof n === "number" && n >= 0, medals: numbers },
 };
 

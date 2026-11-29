@@ -1,35 +1,36 @@
-import { api, DEMO } from "./api.js?v=0.1.28-tp8ont";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp8ont";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp8ont";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp8ont";
-import { cleanEntry } from "./clean.js?v=0.1.28-tp8ont";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp8ont";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp8ont";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp8ont";
-import { initGrow } from "./grow.js?v=0.1.28-tp8ont";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp8ont";
-import { art, artToCss } from "./art.js?v=0.1.28-tp8ont";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.28-tp8ont";
+import { api, DEMO } from "./api.js?v=0.1.28-tp8p1s";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp8p1s";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp8p1s";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp8p1s";
+import { cleanEntry } from "./clean.js?v=0.1.28-tp8p1s";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp8p1s";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp8p1s";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.28-tp8p1s";
+import { initGrow } from "./grow.js?v=0.1.28-tp8p1s";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp8p1s";
+import { art, artToCss } from "./art.js?v=0.1.28-tp8p1s";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.28-tp8p1s";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.28-tp8ont";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp8ont";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp8ont";
-import { initDesktop } from "./desktop.js?v=0.1.28-tp8ont";
-import { clockNow } from "./clock.js?v=0.1.28-tp8ont";
-import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp8ont";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp8ont";
-import { initDuel } from "./duel.js?v=0.1.28-tp8ont";
-import { initFriends } from "./friends.js?v=0.1.28-tp8ont";
-import { MOTTOS } from "./mottos.js?v=0.1.28-tp8ont";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp8ont";
-import { SIGNATURES } from "./signatures.js?v=0.1.28-tp8ont";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp8ont";
-import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp8ont";
-import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp8ont";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp8ont";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp8ont";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp8ont";
+import { film } from "./film.js?v=0.1.28-tp8p1s";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp8p1s";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp8p1s";
+import { initDesktop } from "./desktop.js?v=0.1.28-tp8p1s";
+import { clockNow } from "./clock.js?v=0.1.28-tp8p1s";
+import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp8p1s";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp8p1s";
+import { initDuel } from "./duel.js?v=0.1.28-tp8p1s";
+import { initFriends } from "./friends.js?v=0.1.28-tp8p1s";
+import { MOTTOS } from "./mottos.js?v=0.1.28-tp8p1s";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp8p1s";
+import { SIGNATURES } from "./signatures.js?v=0.1.28-tp8p1s";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp8p1s";
+import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp8p1s";
+import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp8p1s";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp8p1s";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp8p1s";
+import { refreshWords } from "./words-remote.js?v=0.1.28-tp8p1s";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp8p1s";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -495,7 +496,7 @@ async function chooseGrade(grade) {
 
 // Choosing a name is free the first time. After that each change costs points, and the price
 // doubles every time (50, 100, 200, ...), so a name is something to settle on, not to keep flipping.
-const NAME_BASE_COST = 50;
+let NAME_BASE_COST = 50;
 // A short line others see under the student's name on the rankings. It is picked from a list
 // (mottos.js) and saved as its id; anything else that may be stored is simply not shown.
 const mottoOf = (id) => MOTTOS[id]?.[Math.max(0, ["ko", "en", "zh"].indexOf(getLang()))] || "";
@@ -651,13 +652,13 @@ async function removeWord(word) {
 // A quiz is a small bet: it costs QUIZ_FEE points per question to enter. Right answers pay 5 to 10
 // each (plus bonuses), so a good run wins back more than it cost, and a run with every answer wrong
 // wins nothing. A student who cannot afford the full fee pays what they have, so nobody is locked out.
-const QUIZ_FEE = 3;
+let QUIZ_FEE = 3;
 // The first few quizzes of an account are free, so that a first day never starts by losing points.
-const FREE_QUIZZES = 3;
+let FREE_QUIZZES = 3;
 const quizStarts = () => state.user.quizStarts ?? ((state.user.plays || []).some((play) => play.k === "q") ? FREE_QUIZZES : 0);
 const quizFree = () => quizStarts() < FREE_QUIZZES;
 const quizFee = (questions) => (quizFree() ? 0 : Math.min(questions * QUIZ_FEE, state.user.points || 0));
-const LEARN_POINTS = 10; // on top of the answer's points, the first time a word is learned
+let LEARN_POINTS = 10; // on top of the answer's points, the first time a word is learned
 
 // The most a quiz of this size can pay: every answer right (typed 10, picked 5) plus the all-correct bonus.
 // Lucky bonuses come on top. Mirrors makeQuestions: kinds alternate starting with a choice.
@@ -668,8 +669,8 @@ function quizMax(questions) {
 }
 
 // Each quiz question has a time limit. When it runs out the question counts as not known.
-const QUESTION_MS = 10000; // to pick an answer
-const TYPED_MS = 20000; // to type one
+let QUESTION_MS = 10000; // to pick an answer
+let TYPED_MS = 20000; // to type one
 // Grades 3 to 5 read and type more slowly: they get half as long again.
 const limitFor = (typed) => (typed ? TYPED_MS : QUESTION_MS) * ((state.user?.grade || 12) <= 5 ? 1.5 : 1);
 let questionTimer = 0;
@@ -877,9 +878,9 @@ function spendFx(points) {
 
 // Searching earns points too: SEARCH_POINTS for each word looked up for the first time that day,
 // until the day's total reaches SEARCH_DAILY_MAX.
-const DISCOVERY_POINTS = 10;
-const SEARCH_POINTS = 5;
-const SEARCH_DAILY_MAX = 100;
+let DISCOVERY_POINTS = 10;
+let SEARCH_POINTS = 5;
+let SEARCH_DAILY_MAX = 100;
 const dayOf = (when) => new Date(when).toLocaleDateString("sv"); // local date as YYYY-MM-DD
 // "Today" is the server's day, not the computer's (clock.js): the day's limits do not start again
 // when the clock of the computer is moved.
@@ -903,7 +904,7 @@ const searchLogToday = () => (isToday(state.user.search?.day) && Array.isArray(s
 // The word of the day: one word from the list of the student's grade, the same all day (chosen by
 // the date). Looking it up pays a bonus of its own, once a day, on top of the search points and
 // whether or not the day's search points are used up. Kept in `search` ({ dw: true } for the day).
-const DAILY_WORD_POINTS = 20;
+let DAILY_WORD_POINTS = 20;
 // The day's field (science, maths, social studies, language, arts and technology in turn) and its
 // word: a term of that field a step above the student's grade (academic.js).
 const dayNumber = () => { const [y, m, d] = todayKey().split("-").map(Number); return Math.floor(Date.UTC(y, m - 1, d) / 86400000); };
@@ -1079,8 +1080,8 @@ function weeklyGoalSheet() {
 // ----- a goal for the week -----
 // "Look up N different words this week" (the week starts on Monday). Reaching it pays a bonus
 // in proportion to the goal, once a week. Kept with the account: { goal, claimed: <week> }.
-const WEEK_GOALS = [10, 20, 35, 50, 70];
-const WEEK_DEFAULT = 10; // one a day and a few more: a goal a first week can reach
+let WEEK_GOALS = [10, 20, 35, 50, 70];
+let WEEK_DEFAULT = 10; // one a day and a few more: a goal a first week can reach
 function weekStart(when = nowDate()) {
   const d = new Date(when.getFullYear(), when.getMonth(), when.getDate());
   d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); // back to Monday
@@ -1102,7 +1103,7 @@ function saveWeekly(change) {
 // The goal reached several weeks running earns a background that cannot be bought ("sunrise").
 // weekly.run counts the weeks in a row; a week without the goal starts it again.
 const GOAL_RUN = 3;
-const SUNRISE_BONUS = 5; // more points for every word looked up while the background is in use
+let SUNRISE_BONUS = 5; // more points for every word looked up while the background is in use
 const lastWeekKey = () => weekKey(new Date(weekStart().getTime() - 3 * 86400000));
 const goalRun = () => {
   const w = state.user.weekly || {};
@@ -1258,7 +1259,7 @@ function reveal(word, name) {
 const storeUrl = STORE_URL || (DEMO ? "https://chromewebstore.google.com/" : "");
 const PROMPTS_KEY = "wb_prompts";
 const DAY_MS = 24 * 60 * 60 * 1000;
-const SHARE_REWARD = 30;
+let SHARE_REWARD = 30;
 
 function promptLog() {
   const log = JSON.parse(localStorage.getItem(PROMPTS_KEY) || "null") || { firstUse: Date.now(), share: {}, rate: {} };
@@ -2038,8 +2039,8 @@ function animateLoading() {
 
 // Now and then a tap is rewarded with a point or three, up to a small daily total so that
 // tapping stays a treat and does not replace learning. Returns what the mascot says about it.
-const GIFT_CHANCE = 0.1;
-const GIFT_DAILY_MAX = 20;
+let GIFT_CHANCE = 0.1;
+let GIFT_DAILY_MAX = 20;
 // What the character on the first screen offers when it is tapped, when something waits (the rule
 // of design.md, section 13: what to do next is the character's to say). The first that applies:
 // what it says, and the faint link that then shows under it. A new feature adds a line here.
@@ -2192,7 +2193,7 @@ function yardSheet() {
 const OWN_ART = ".feedback .art .mascot, .score-art .mascot, .versus .side.me .face .mascot, .lane.me .runner .mascot, .league-join-art .mascot, .celebrate .mascot";
 const syncStage = () => stageYard(WIDE() ? document.querySelector(OWN_ART) : null);
 // Catching a visitor: a few points, CATCH_DAILY times a day on this computer.
-const CATCH_MOST = 5, CATCH_DAILY = 10, CATCH_KEY = "wb_catch"; // a catch is worth 1 to CATCH_MOST points, by chance
+let CATCH_MOST = 5, CATCH_DAILY = 10; const CATCH_KEY = "wb_catch"; // a catch is worth 1 to CATCH_MOST points, by chance
 const catchKept = () => { try { return JSON.parse(localStorage.getItem(CATCH_KEY) || "{}") || {}; } catch { return {}; } };
 function catchesToday() {
   const kept = catchKept();
@@ -3860,7 +3861,7 @@ const PERKS = {
   rose: "쓰는 동안: 연속 도전에서 한 번 틀려도 이어 가요",
 };
 const using = (id) => myShop().character === id;
-const LION_BONUS = 10;
+let LION_BONUS = 10;
 
 // ----- what is new in the shop -----
 // An item added in a later version (`added`, a catalogue revision) is marked NEW, on its card, on
@@ -4671,7 +4672,17 @@ setInterval(loadNotices, 15 * 60 * 1000);
 checkVersion();
 setInterval(checkVersion, 3 * 3600 * 1000); // a panel left open for days still finds out
 // Points and limits the server may have changed (tuning.js). The built-in numbers hold until it answers.
-const loadTuning = () => api.appConfig().then((config) => { if (setTuning(config)) render(); }).catch(() => { /* not installed yet, or offline */ });
+// The everyday numbers are plain names in this file; they take the server's values here.
+function applyNumbers() {
+  const p = tuning("points"), q = tuning("play");
+  SEARCH_POINTS = p.search; SEARCH_DAILY_MAX = p.searchMax; DISCOVERY_POINTS = p.discovery; DAILY_WORD_POINTS = p.dailyWord;
+  LEARN_POINTS = p.learn; SHARE_REWARD = p.share; SUNRISE_BONUS = p.sunrise; LION_BONUS = p.lion; NAME_BASE_COST = p.nameCost;
+  QUIZ_FEE = q.quizFee; FREE_QUIZZES = q.freeQuizzes; QUESTION_MS = q.questionMs; TYPED_MS = q.typedMs;
+  WEEK_GOALS = q.weekGoals; WEEK_DEFAULT = q.weekGoals.includes(q.weekDefault) ? q.weekDefault : q.weekGoals[0];
+  GIFT_CHANCE = q.tapChance; GIFT_DAILY_MAX = q.tapMax; CATCH_MOST = q.catchMost; CATCH_DAILY = q.catchDaily;
+  setShopNumbers(tuning("shop"));
+}
+const loadTuning = () => api.appConfig().then((config) => { if (setTuning(config)) { applyNumbers(); render(); } }).catch(() => { /* not installed yet, or offline */ });
 loadTuning();
 setInterval(loadTuning, 3 * 3600 * 1000);
 globalThis.matchMedia?.("(prefers-color-scheme: dark)").addEventListener("change", () => render());
@@ -4692,6 +4703,7 @@ wideQuery?.addEventListener("change", () => {
     tab.classList.add("gulp");
   });
 });
+applyNumbers(); // what the server said the last time the app was open
 // A member seen on this computer before is let straight in; anyone else is checked first.
 if (state.user) state.member = localStorage.getItem(memberKey()) ? true : undefined;
 render();
@@ -4705,3 +4717,5 @@ api.refreshUser?.().then((user) => { if (user && state.user) { state.user = user
 if (state.user?.grade && state.member) loadWords().then(() => globalThis.chrome?.storage?.session && takePendingTerm());
 // Newer lists of academic words, when the homepage has them (academic.js). The first screen shows the word of the day.
 refreshAcademic().then((changed) => { if (changed && !state.entry) render(); });
+// Newer recommended words for the streak challenge, the same way (words-remote.js). They are read when a game starts.
+refreshWords();

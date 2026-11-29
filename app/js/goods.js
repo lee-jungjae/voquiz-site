@@ -224,7 +224,13 @@ export const WEAR_COST = { 1: 200, 2: 400 };
 export const wearSpecial = (wear) => wear.rare >= 3; // not for sale (and those with `level` are not in the machines either: a level gives them)
 // A few of the common ones are cheap (`cost`), so that the first days already buy something.
 export const wearCost = (wear) => (wearSpecial(wear) ? null : wear.cost || WEAR_COST[wear.rare] || WEAR_COST[1]);
-export const HEARTS_FOR_DRAW = MACHINES.basic.hearts;
+export let HEARTS_FOR_DRAW = MACHINES.basic.hearts;
+// The shop's numbers as the server has them (tuning.js, group "shop").
+export function setShopNumbers(n) {
+  WEAR_COST[1] = n.wearCommon; WEAR_COST[2] = n.wearRare;
+  MACHINES.basic.hearts = HEARTS_FOR_DRAW = n.basicHearts; MACHINES.basic.again = n.basicAgain;
+  MACHINES.gold.points = n.goldPoints;
+}
 
 // ----- levels -----
 // A level is reached by words learned (the most the student has ever had learned at once).
