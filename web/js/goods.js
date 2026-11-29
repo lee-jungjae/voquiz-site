@@ -68,11 +68,11 @@ export const CONCEPTS = [
 ];
 export const conceptById = (id) => CONCEPTS.find((x) => x.id === id) || CONCEPTS[0];
 
-import { stroke, star, twinkle, heart } from "./wear-art.js?v=0.1.28-tp8kwu";
-import { HEAD_WEARS } from "./wears-head.js?v=0.1.28-tp8kwu";
-import { FACE_WEARS } from "./wears-face.js?v=0.1.28-tp8kwu";
-import { HOLD_WEARS } from "./wears-hold.js?v=0.1.28-tp8kwu";
-import { AROUND_WEARS } from "./wears-around.js?v=0.1.28-tp8kwu";
+import { stroke, star, twinkle, heart } from "./wear-art.js?v=0.1.28-tp8ont";
+import { HEAD_WEARS } from "./wears-head.js?v=0.1.28-tp8ont";
+import { FACE_WEARS } from "./wears-face.js?v=0.1.28-tp8ont";
+import { HOLD_WEARS } from "./wears-hold.js?v=0.1.28-tp8ont";
+import { AROUND_WEARS } from "./wears-around.js?v=0.1.28-tp8ont";
 
 // ----- things to wear -----
 // slot: only one thing of a slot is worn at a time (head, eyes, cheek, hand, neck, back, aura). layer "back" is drawn behind the body.

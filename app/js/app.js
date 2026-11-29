@@ -9,7 +9,7 @@ import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearC
 import { initGrow } from "./grow.js";
 import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js";
 import { art, artToCss } from "./art.js";
-import { academicWords, academicField, fieldNote } from "./academic.js";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
 import { film } from "./film.js";
@@ -1895,7 +1895,7 @@ function fieldSense(senses) {
   const today = String(dailyWord() || "").toLowerCase();
   const want = fieldStems(fieldNote(dailyField()[0], today, "en"));
   want.delete(today.slice(0, 5));
-  let best = -1, most = 1;
+  let best = -1, most = 2; // at least three shared words: a looser match marked meanings that were not the subject's
   senses.forEach((sense, i) => {
     const has = fieldStems(sense.definition_en);
     const n = [...want].filter((x) => has.has(x)).length;
@@ -4703,3 +4703,5 @@ if (state.user && state.member === undefined) checkMember().then(() => { if (sta
 }
 api.refreshUser?.().then((user) => { if (user && state.user) { state.user = user; render(); } }).catch(() => {}).finally(publishRank);
 if (state.user?.grade && state.member) loadWords().then(() => globalThis.chrome?.storage?.session && takePendingTerm());
+// Newer lists of academic words, when the homepage has them (academic.js). The first screen shows the word of the day.
+refreshAcademic().then((changed) => { if (changed && !state.entry) render(); });

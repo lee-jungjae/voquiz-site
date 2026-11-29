@@ -1,35 +1,35 @@
-import { api, DEMO } from "./api.js?v=0.1.28-tp8kwu";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp8kwu";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp8kwu";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp8kwu";
-import { cleanEntry } from "./clean.js?v=0.1.28-tp8kwu";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp8kwu";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp8kwu";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp8kwu";
-import { initGrow } from "./grow.js?v=0.1.28-tp8kwu";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp8kwu";
-import { art, artToCss } from "./art.js?v=0.1.28-tp8kwu";
-import { academicWords, academicField, fieldNote } from "./academic.js?v=0.1.28-tp8kwu";
+import { api, DEMO } from "./api.js?v=0.1.28-tp8ont";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.28-tp8ont";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.28-tp8ont";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.28-tp8ont";
+import { cleanEntry } from "./clean.js?v=0.1.28-tp8ont";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.28-tp8ont";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.28-tp8ont";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial } from "./goods.js?v=0.1.28-tp8ont";
+import { initGrow } from "./grow.js?v=0.1.28-tp8ont";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.28-tp8ont";
+import { art, artToCss } from "./art.js?v=0.1.28-tp8ont";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.28-tp8ont";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.28-tp8kwu";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp8kwu";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp8kwu";
-import { initDesktop } from "./desktop.js?v=0.1.28-tp8kwu";
-import { clockNow } from "./clock.js?v=0.1.28-tp8kwu";
-import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp8kwu";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp8kwu";
-import { initDuel } from "./duel.js?v=0.1.28-tp8kwu";
-import { initFriends } from "./friends.js?v=0.1.28-tp8kwu";
-import { MOTTOS } from "./mottos.js?v=0.1.28-tp8kwu";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp8kwu";
-import { SIGNATURES } from "./signatures.js?v=0.1.28-tp8kwu";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp8kwu";
-import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp8kwu";
-import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp8kwu";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp8kwu";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp8kwu";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp8kwu";
+import { film } from "./film.js?v=0.1.28-tp8ont";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.28-tp8ont";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx } from "./fx.js?v=0.1.28-tp8ont";
+import { initDesktop } from "./desktop.js?v=0.1.28-tp8ont";
+import { clockNow } from "./clock.js?v=0.1.28-tp8ont";
+import { BANDS, bandOf } from "./levels.js?v=0.1.28-tp8ont";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.28-tp8ont";
+import { initDuel } from "./duel.js?v=0.1.28-tp8ont";
+import { initFriends } from "./friends.js?v=0.1.28-tp8ont";
+import { MOTTOS } from "./mottos.js?v=0.1.28-tp8ont";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.28-tp8ont";
+import { SIGNATURES } from "./signatures.js?v=0.1.28-tp8ont";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.28-tp8ont";
+import { focusOn, setFocus, untimedOn, setUntimed, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.28-tp8ont";
+import { tuning, setTuning } from "./tuning.js?v=0.1.28-tp8ont";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.28-tp8ont";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.28-tp8ont";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf } from "./quiz.js?v=0.1.28-tp8ont";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -1895,7 +1895,7 @@ function fieldSense(senses) {
   const today = String(dailyWord() || "").toLowerCase();
   const want = fieldStems(fieldNote(dailyField()[0], today, "en"));
   want.delete(today.slice(0, 5));
-  let best = -1, most = 1;
+  let best = -1, most = 2; // at least three shared words: a looser match marked meanings that were not the subject's
   senses.forEach((sense, i) => {
     const has = fieldStems(sense.definition_en);
     const n = [...want].filter((x) => has.has(x)).length;
@@ -4703,3 +4703,5 @@ if (state.user && state.member === undefined) checkMember().then(() => { if (sta
 }
 api.refreshUser?.().then((user) => { if (user && state.user) { state.user = user; render(); } }).catch(() => {}).finally(publishRank);
 if (state.user?.grade && state.member) loadWords().then(() => globalThis.chrome?.storage?.session && takePendingTerm());
+// Newer lists of academic words, when the homepage has them (academic.js). The first screen shows the word of the day.
+refreshAcademic().then((changed) => { if (changed && !state.entry) render(); });
