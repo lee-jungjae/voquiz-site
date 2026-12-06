@@ -1,36 +1,36 @@
-import { api, DEMO } from "./api.js?v=0.1.29-tp9l34";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.29-tp9l34";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.29-tp9l34";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.29-tp9l34";
-import { cleanEntry } from "./clean.js?v=0.1.29-tp9l34";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.29-tp9l34";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.29-tp9l34";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.29-tp9l34";
-import { initGrow } from "./grow.js?v=0.1.29-tp9l34";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.29-tp9l34";
-import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.29-tp9l34";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.29-tp9l34";
+import { api, DEMO } from "./api.js?v=0.1.30-tpmm50";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.30-tpmm50";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.30-tpmm50";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.30-tpmm50";
+import { cleanEntry } from "./clean.js?v=0.1.30-tpmm50";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.30-tpmm50";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.30-tpmm50";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.30-tpmm50";
+import { initGrow } from "./grow.js?v=0.1.30-tpmm50";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.30-tpmm50";
+import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.30-tpmm50";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.30-tpmm50";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.29-tp9l34";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.29-tp9l34";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.29-tp9l34";
-import { initDesktop } from "./desktop.js?v=0.1.29-tp9l34";
-import { clockNow } from "./clock.js?v=0.1.29-tp9l34";
-import { BANDS, bandOf } from "./levels.js?v=0.1.29-tp9l34";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.29-tp9l34";
-import { initDuel } from "./duel.js?v=0.1.29-tp9l34";
-import { initFriends } from "./friends.js?v=0.1.29-tp9l34";
-import { MOTTOS } from "./mottos.js?v=0.1.29-tp9l34";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.29-tp9l34";
-import { SIGNATURES } from "./signatures.js?v=0.1.29-tp9l34";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.29-tp9l34";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.29-tp9l34";
-import { tuning, setTuning } from "./tuning.js?v=0.1.29-tp9l34";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.29-tp9l34";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.29-tp9l34";
-import { refreshWords } from "./words-remote.js?v=0.1.29-tp9l34";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.29-tp9l34";
+import { film } from "./film.js?v=0.1.30-tpmm50";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.30-tpmm50";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.30-tpmm50";
+import { initDesktop } from "./desktop.js?v=0.1.30-tpmm50";
+import { clockNow } from "./clock.js?v=0.1.30-tpmm50";
+import { BANDS, bandOf } from "./levels.js?v=0.1.30-tpmm50";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.30-tpmm50";
+import { initDuel } from "./duel.js?v=0.1.30-tpmm50";
+import { initFriends } from "./friends.js?v=0.1.30-tpmm50";
+import { MOTTOS } from "./mottos.js?v=0.1.30-tpmm50";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.30-tpmm50";
+import { SIGNATURES } from "./signatures.js?v=0.1.30-tpmm50";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.30-tpmm50";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.30-tpmm50";
+import { tuning, setTuning } from "./tuning.js?v=0.1.30-tpmm50";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.30-tpmm50";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.30-tpmm50";
+import { refreshWords } from "./words-remote.js?v=0.1.30-tpmm50";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.30-tpmm50";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -71,6 +71,7 @@ function icon(name) {
   return el;
 }
 
+let freshUser = Promise.resolve(); // the account read again from the server when the app opens (set at the end of this file)
 const state = {
   user: api.getUser(),
   words: [],
@@ -563,8 +564,8 @@ function levelMini(who) {
   return lv ? h("em", { class: `lv-mini z${Math.min(4, Math.floor((lv - 1) / 10))}`, title: `Lv.${lv}`, "aria-label": `Lv.${lv}` }, String(lv)) : null;
 }
 function publishRank() {
-  if (!state.user) return;
-  api.publishRank({
+  if (!state.user) return Promise.resolve();
+  return api.publishRank({
     nickname: state.user.nickname || "", tag: myTag(), points: state.user.points || 0,
     grade: state.user.grade || null, best_streak: state.user.challenge?.best || 0,
     week_start: weekKey(), week_points: weekEarned(), tier: myTier(), character: myShop().character, motto: state.user.motto || "",
@@ -1151,12 +1152,16 @@ function weeklyGoalSheet() {
 // in proportion to the goal, once a week. Kept with the account: { goal, claimed: <week> }.
 let WEEK_GOALS = [10, 20, 35, 50, 70];
 let WEEK_DEFAULT = 10; // one a day and a few more: a goal a first week can reach
+// The week is Korea's, like the server's (Monday 00:00 in Seoul), wherever the computer is: the
+// league's week, its points and the tier are checked by the server against that week. (Until
+// 0.1.29 it was the computer's own Monday, so abroad the two disagreed for some hours every week.)
+const KST = 9 * 3600000;
 function weekStart(when = nowDate()) {
-  const d = new Date(when.getFullYear(), when.getMonth(), when.getDate());
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); // back to Monday
-  return d;
+  const k = new Date(new Date(when).getTime() + KST); // Seoul's clock, read with the UTC getters
+  const monday = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) - ((k.getUTCDay() + 6) % 7) * 86400000;
+  return new Date(monday - KST);
 }
-const weekKey = (when) => dayOf(weekStart(when));
+const weekKey = (when) => new Date(weekStart(when).getTime() + KST).toISOString().slice(0, 10);
 const weekGoal = () => (WEEK_GOALS.includes(state.user.weekly?.goal) ? state.user.weekly.goal : WEEK_DEFAULT);
 // The week's goal counts the words LEARNED since Monday (three right answers in a row, one typed).
 const weekCount = () => state.words.filter((w) => w.mastered_at && new Date(w.mastered_at) >= weekStart()).length;
@@ -3032,6 +3037,32 @@ const tierName = (tier) => {
 };
 // The highest tier ever reached: the worlds beyond it are still a mystery.
 const topTier = () => Math.max(myTier(), Number(state.user?.weekly?.top) || 0);
+// The highest tier the server has kept for me (what the others saw): the league's character is earned by this one.
+const keptTop = () => DEMO ? topTier() : Math.min(TIERS.length - 1, Math.max(0, Number(state.user?.weekly?.top) || 0));
+// The tier is worked out here and checked by the server, which moves it one step a week at most.
+// The two could drift apart for good (a second computer settling an old week over a newer one):
+// the student then saw a league the others did not, and got its character. After a save, the
+// server is asked what it kept:
+//   * two or more steps apart can never mend itself (the server refuses the jump): its tier is taken;
+//   * one step apart mends itself with a later save, at the latest next week: nothing is done;
+//   * the same: this tier counts as reached.
+async function agreeOnTier() {
+  if (DEMO || !state.user?.weekly || !api.myProfile) return;
+  let row;
+  try { row = await api.myProfile(); } catch { return; }
+  if (!state.user?.weekly || !row || !Number.isInteger(row.tier)) return;
+  const mine = myTier(), top = Number(state.user.weekly.top) || 0;
+  let weekly = null;
+  if (Math.abs(row.tier - mine) >= 2) {
+    // A top that came from the tier the server never had goes back with it.
+    const reached = Math.max(row.tier, Number(row.prev_tier) || 0);
+    weekly = { ...state.user.weekly, tier: row.tier, top: top <= mine ? Math.min(top, reached) : top };
+  } else if (row.tier === mine && mine > top) weekly = { ...state.user.weekly, top: mine };
+  if (!weekly) return;
+  state.user.weekly = weekly;
+  await api.saveProfile({ weekly }).catch(console.error);
+  render();
+}
 // All the worlds in a row at the top of the league's info page: where I am, where I have been, and the
 // ones not reached yet as silhouettes.
 function tierStrip() {
@@ -3051,11 +3082,16 @@ function rollWeek() {
 // characters) and moves them up or down a tier. A week without a single point is a step down.
 async function settleLeague() {
   if (!state.user || state.settling) return;
-  rollWeek();
-  const done = state.user.weekly?.settle;
-  if (!done) return;
   state.settling = true;
   try {
+    await freshUser; // the account as it is now, not as this computer last saw it
+    rollWeek();
+    if (!state.user?.weekly?.settle) return;
+    // Another computer may have settled this week already: the week is read again before it is settled here.
+    const now = await api.refreshUser?.().catch(() => null);
+    if (now?.weekly && state.user) { state.user.weekly = now.weekly; rollWeek(); }
+    const done = state.user?.weekly?.settle;
+    if (!done) return;
     const tier = myTier();
     let result = tier > 0 ? "rest" : "none", rank = 0, board = [];
     if (done.earned > 0) {
@@ -3068,7 +3104,7 @@ async function settleLeague() {
           if (err?.status !== 404 && err?.code !== "PGRST202") return; // try again later
         }
       }
-      const monday = new Date(`${done.week}T00:00:00`);
+      const monday = new Date(`${done.week}T00:00:00+09:00`);
       const characters = leagueCharacters(done.week, monday, tier, monday.getTime() + 8 * 86400000).map((c) => ({ bot: true, score: c.final, name: t(c.character.name) }));
       const rows = place([...others, { me: true, score: done.earned }, ...characters]);
       rank = rows.find((row) => row.me).rank;
@@ -3079,12 +3115,12 @@ async function settleLeague() {
     // Kept on this computer, to look at again (the home screen and the ranking tab lead to it).
     if (result !== "none") localStorage.setItem(lastLeagueKey(), JSON.stringify({ week: done.week, result, rank, from: tier, to: next, rows: board.filter((row) => row.rank <= 5 || row.me) }));
     const { settle, ...weekly } = state.user.weekly;
-    state.user.weekly = { ...weekly, tier: next, top: Math.max(topTier(), next) };
+    state.user.weekly = { ...weekly, tier: next, top: Number(weekly.top) || 0 }; // `top` moves when the server has kept the tier (agreeOnTier)
     await api.saveProfile({ weekly: state.user.weekly }).catch(console.error);
-    publishRank();
+    publishRank().then(agreeOnTier);
     // Presents for last week: for moving up, and for finishing first, second or third.
     // A medal's present is for a week of study: at least MEDAL_WORDS words learned in it.
-    const from = new Date(`${done.week}T00:00:00`).getTime(), learnedThen = state.words.filter((w) => w.mastered_at && new Date(w.mastered_at).getTime() >= from && new Date(w.mastered_at).getTime() < from + 7 * 86400000).length;
+    const from = new Date(`${done.week}T00:00:00+09:00`).getTime(), learnedThen = state.words.filter((w) => w.mastered_at && new Date(w.mastered_at).getTime() >= from && new Date(w.mastered_at).getTime() < from + 7 * 86400000).length;
     const medalGift = done.earned > 0 && learnedThen >= MEDAL_WORDS ? medalPrize(rank) : 0;
     const upGift = result === "up" ? promotionPrize() : 0;
     const gifts = [
@@ -4157,7 +4193,7 @@ const QUESTS = {
   learned: { now: () => state.words.filter(isLearned).length, text: (g) => t("단어 {g}개 다 익히기", { g }) },
   found: { now: () => state.words.filter((w) => w.discovered).length, text: (g) => t("첫 발견 {g}개", { g }) },
   words: { now: () => state.words.length, text: (g) => t("단어 {g}개 찾기", { g }) },
-  league: { now: () => topTier() + 1, text: (g) => t("{name} 도달", { name: tierName(g - 1) }) },
+  league: { now: () => keptTop() + 1, text: (g) => t("{name} 도달", { name: tierName(g - 1) }) },
   friends: { now: () => (state.friends || []).filter((f) => f.status === "accepted").length, text: (g) => t("친구 {g}명 사귀기", { g }) },
   giftDays: { now: () => state.user.gift?.best || 0, text: (g) => t("매일 선물 {g}일 연속 받기", { g }) },
 };
@@ -4983,7 +5019,8 @@ if (state.user && state.member === undefined) checkMember().then(() => { if (sta
   if (forced === "share") sharePrompt();
   if (forced === "rate") ratePrompt();
 }
-api.refreshUser?.().then((user) => { if (user && state.user) { state.user = user; render(); } }).catch(() => {}).finally(publishRank);
+freshUser = Promise.resolve(api.refreshUser?.()).then((user) => { if (user && state.user) { state.user = user; render(); } }).catch(() => {});
+freshUser.then(() => publishRank()).then(agreeOnTier);
 if (state.user?.grade && state.member) loadWords().then(() => globalThis.chrome?.storage?.session && takePendingTerm());
 // Newer lists of academic words, when the homepage has them (academic.js). The first screen shows the word of the day.
 refreshAcademic().then((changed) => { if (changed && !state.entry) render(); });

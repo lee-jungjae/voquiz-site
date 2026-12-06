@@ -1,7 +1,7 @@
 // Minimal Supabase client over fetch (no build step, no bundled library).
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0.1.29-tp9l34";
-import { parsePartial } from "./partial.js?v=0.1.29-tp9l34";
-import { syncClock, clockNow } from "./clock.js?v=0.1.29-tp9l34";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0.1.30-tpmm50";
+import { parsePartial } from "./partial.js?v=0.1.30-tpmm50";
+import { syncClock, clockNow } from "./clock.js?v=0.1.30-tpmm50";
 
 const SESSION_KEY = "wb_session";
 let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
@@ -155,6 +155,17 @@ export async function levelsOf(who) {
     throw err;
   }
 }
+// My own row as the server holds it (what the others see): { tier, tier_week, prev_tier } or null.
+// The league's tier is checked by the server (one step a week), so the app asks what was kept.
+export async function myProfile() {
+  try {
+    const rows = await authed(`/rest/v1/profiles?user_id=eq.${session.user.id}&select=tier,tier_week,prev_tier`);
+    return rows?.[0] || null;
+  } catch (err) {
+    if (err.status === 400) return null; // before 0010_league_tiers.sql
+    throw err;
+  }
+}
 async function publishRow(row) {
   const send = (body) => authed("/rest/v1/profiles?on_conflict=user_id", {
     method: "POST",
@@ -258,8 +269,21 @@ export async function lookupLevel(term, band, onPartial) {
 const COLUMNS = "term_norm,headword,favorite,search_count,first_searched_at,last_searched_at,needs_review,streak,last_reviewed_at";
 
 export async function listWords() {
-  const query = (columns) =>
-    authed(`/rest/v1/user_words?select=${columns},entry:word_entries(content)&order=last_searched_at.desc&limit=2000`);
+  // The server gives at most PAGE rows to one question (its own ceiling, whatever limit is asked
+  // for), so a long list is read page by page. Until 0.1.29 only the first page was read: a student
+  // with more words lost the older ones from the list, the quizzes and the count of learned words.
+  const PAGE = 1000, MOST = 20000;
+  const query = async (columns) => {
+    const all = [];
+    for (let from = 0; from < MOST; from += PAGE) {
+      const page = await authed(`/rest/v1/user_words?select=${columns},entry:word_entries(content)&order=last_searched_at.desc,term_norm.asc&limit=${PAGE}&offset=${from}`);
+      all.push(...page);
+      if (page.length < PAGE) break;
+    }
+    // A word looked up while the pages were read can come twice: the first one stays.
+    const seen = new Set();
+    return all.filter((row) => !seen.has(row.term_norm) && seen.add(row.term_norm));
+  };
   let rows;
   // Newer columns first; a database that has not been migrated that far answers 400.
   const tries = [`${COLUMNS},discovered,folder,typed_ok,mastered_at,sense_state`, `${COLUMNS},discovered,folder,typed_ok,mastered_at`, `${COLUMNS},discovered,folder`, `${COLUMNS},discovered`, COLUMNS];

@@ -68,14 +68,14 @@ export const CONCEPTS = [
 ];
 export const conceptById = (id) => CONCEPTS.find((x) => x.id === id) || CONCEPTS[0];
 
-import { THEMED } from "./skins-themed.js?v=0.1.29-tp9l34";
-import { PATTERNS, AURAS } from "./skin-art.js?v=0.1.29-tp9l34";
-import { getLang } from "./i18n.js?v=0.1.29-tp9l34";
-import { stroke, star, twinkle, heart } from "./wear-art.js?v=0.1.29-tp9l34";
-import { HEAD_WEARS } from "./wears-head.js?v=0.1.29-tp9l34";
-import { FACE_WEARS } from "./wears-face.js?v=0.1.29-tp9l34";
-import { HOLD_WEARS } from "./wears-hold.js?v=0.1.29-tp9l34";
-import { AROUND_WEARS } from "./wears-around.js?v=0.1.29-tp9l34";
+import { THEMED } from "./skins-themed.js?v=0.1.30-tpmm50";
+import { PATTERNS, AURAS } from "./skin-art.js?v=0.1.30-tpmm50";
+import { getLang } from "./i18n.js?v=0.1.30-tpmm50";
+import { stroke, star, twinkle, heart } from "./wear-art.js?v=0.1.30-tpmm50";
+import { HEAD_WEARS } from "./wears-head.js?v=0.1.30-tpmm50";
+import { FACE_WEARS } from "./wears-face.js?v=0.1.30-tpmm50";
+import { HOLD_WEARS } from "./wears-hold.js?v=0.1.30-tpmm50";
+import { AROUND_WEARS } from "./wears-around.js?v=0.1.30-tpmm50";
 
 // ----- things to wear -----
 // slot: only one thing of a slot is worn at a time (head, eyes, cheek, hand, neck, back, aura). layer "back" is drawn behind the body.
