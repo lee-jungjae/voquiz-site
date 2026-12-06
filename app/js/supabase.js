@@ -335,7 +335,7 @@ export async function listWords() {
   };
   let rows;
   // Newer columns first; a database that has not been migrated that far answers 400.
-  const tries = [`${COLUMNS},discovered,folder,typed_ok,mastered_at,sense_state`, `${COLUMNS},discovered,folder,typed_ok,mastered_at`, `${COLUMNS},discovered,folder`, `${COLUMNS},discovered`, COLUMNS];
+  const tries = [`${COLUMNS},discovered,folder,typed_ok,mastered_at,sense_state,first_mastered_at`, `${COLUMNS},discovered,folder,typed_ok,mastered_at,sense_state`, `${COLUMNS},discovered,folder,typed_ok,mastered_at`, `${COLUMNS},discovered,folder`, `${COLUMNS},discovered`, COLUMNS];
   for (const [i, columns] of tries.entries()) {
     try {
       rows = await query(columns);

@@ -364,7 +364,8 @@ export async function listWords() {
 }
 
 export async function updateWord(termNorm, patch) {
-  write(WORDS_KEY, read(WORDS_KEY, []).map((w) => (w.term_norm === termNorm ? { ...w, ...patch } : w)));
+  // As the server does (0033): the day a word was first learned is kept.
+  write(WORDS_KEY, read(WORDS_KEY, []).map((w) => (w.term_norm === termNorm ? { ...w, ...patch, first_mastered_at: w.first_mastered_at || patch.mastered_at || w.mastered_at || null } : w)));
 }
 
 export async function deleteWord(termNorm) {

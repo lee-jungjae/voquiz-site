@@ -4,9 +4,9 @@
 // file is what is done with them and how it is shown. Everything is kept with the account:
 // `level` { xp, got }, `bag` { tickets: { basic, gold } }, `hearts` { n, all }, and in `shop`: what
 // is owned ("wear:glasses", "skin:rabbit-moon", "concept:space"), `wear` { slot: id }, `skin` { character: id }.
-import { CONCEPTS, WEARS, SLOTS, wearById, SKINS, skinKey, skinName, MACHINES, MACHINE_KINDS, HEARTS_FOR_DRAW, wearCost, wearSpecial, LEVEL_MAX, needFor, levelFor, levelGift } from "./goods.js?v=0.1.31-tpmx5z";
-import { lookOf } from "./characters.js?v=0.1.31-tpmx5z";
-import { art, gloss, scenic, deeper, twinkleArt } from "./art.js?v=0.1.31-tpmx5z"; // eslint-disable-line no-unused-vars
+import { CONCEPTS, WEARS, SLOTS, wearById, SKINS, skinKey, skinName, MACHINES, MACHINE_KINDS, HEARTS_FOR_DRAW, wearCost, wearSpecial, LEVEL_MAX, needFor, levelFor, levelGift } from "./goods.js?v=0.1.32-tpmyu8";
+import { lookOf } from "./characters.js?v=0.1.32-tpmyu8";
+import { art, gloss, scenic, deeper, twinkleArt } from "./art.js?v=0.1.32-tpmyu8"; // eslint-disable-line no-unused-vars
 
 const TWICE_POINTS = 100; // a present the student already has turns into points
 
@@ -104,7 +104,7 @@ export function initGrow(c) {
   }
 
   // ----- the level -----
-  const learned = () => state.words.filter(c.isLearned).length;
+  const learned = () => state.words.filter(c.everLearned || c.isLearned).length; // learned at least once (0033)
   const kept = () => state.user?.level || {};
   // Every word learned counts once more, and never fewer than the words learned now: a level never
   // goes down. (Until 0.1.29 it was "the most words learned at one time", so after learned words

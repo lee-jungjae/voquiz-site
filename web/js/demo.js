@@ -1,8 +1,8 @@
 // Demo backend: no server, no Claude. Everything stays in this browser's localStorage.
 // Used automatically while js/config.js is empty, so the UI can be tried right away.
-import { parsePartial } from "./partial.js?v=0.1.31-tpmx5z";
-import { bandOf } from "./levels.js?v=0.1.31-tpmx5z";
-import { FULL } from "./demo_levels.js?v=0.1.31-tpmx5z";
+import { parsePartial } from "./partial.js?v=0.1.32-tpmyu8";
+import { bandOf } from "./levels.js?v=0.1.32-tpmyu8";
+import { FULL } from "./demo_levels.js?v=0.1.32-tpmyu8";
 
 const USER_KEY = "wb_demo_user";
 const WORDS_KEY = "wb_demo_words";
@@ -364,7 +364,8 @@ export async function listWords() {
 }
 
 export async function updateWord(termNorm, patch) {
-  write(WORDS_KEY, read(WORDS_KEY, []).map((w) => (w.term_norm === termNorm ? { ...w, ...patch } : w)));
+  // As the server does (0033): the day a word was first learned is kept.
+  write(WORDS_KEY, read(WORDS_KEY, []).map((w) => (w.term_norm === termNorm ? { ...w, ...patch, first_mastered_at: w.first_mastered_at || patch.mastered_at || w.mastered_at || null } : w)));
 }
 
 export async function deleteWord(termNorm) {

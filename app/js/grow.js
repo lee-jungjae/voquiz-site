@@ -104,7 +104,7 @@ export function initGrow(c) {
   }
 
   // ----- the level -----
-  const learned = () => state.words.filter(c.isLearned).length;
+  const learned = () => state.words.filter(c.everLearned || c.isLearned).length; // learned at least once (0033)
   const kept = () => state.user?.level || {};
   // Every word learned counts once more, and never fewer than the words learned now: a level never
   // goes down. (Until 0.1.29 it was "the most words learned at one time", so after learned words

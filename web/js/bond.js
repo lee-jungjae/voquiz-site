@@ -7,9 +7,9 @@
 // Kept with the account: `ach` { got: { id: stages taken }, n: { dw, quiz, caps, sent, goals },
 // lg: [leagues whose first-arrival present was given] } and `love` { by: { character: n }, day, taps }.
 // Nothing here needs the server to know anything new.
-import { art } from "./art.js?v=0.1.31-tpmx5z";
-import { TIERS } from "./league.js?v=0.1.31-tpmx5z";
-import { tuning } from "./tuning.js?v=0.1.31-tpmx5z";
+import { art } from "./art.js?v=0.1.32-tpmyu8";
+import { TIERS } from "./league.js?v=0.1.32-tpmyu8";
+import { tuning } from "./tuning.js?v=0.1.32-tpmyu8";
 
 // The hearts: at these numbers the hearts round a character become a richer kind.
 export const HEART_AT = [10, 30, 60, 100, 150];

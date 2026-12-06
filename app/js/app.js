@@ -31,7 +31,7 @@ import { tuning, setTuning } from "./tuning.js";
 import { WORD_LISTS } from "./wordlists.js";
 import { WORD_DEFS } from "./worddefs.js";
 import { refreshWords } from "./words-remote.js";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, learnedAt, everLearned, backInQuiz, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -797,7 +797,7 @@ function submitAnswer(typed, picked) {
   quiz.pickedWord = picked && picked !== word ? picked : null;
   // A second go at the words just missed: practice only. No points, and the words stay as they are.
   if (quiz.retry) {
-    Object.assign(quiz, { phase: "result", typed: String(typed || "").trim(), correct, perfect: false, earned: 0, recheck: false });
+    Object.assign(quiz, { phase: "result", typed: String(typed || "").trim(), correct, perfect: false, earned: 0, recheck: false, again: false });
     quiz.results.push({ word, correct });
     state.focus = "next";
     if (!sounded) answerSound(correct, quizRun(quiz));
@@ -823,7 +823,11 @@ function submitAnswer(typed, picked) {
   if (correct && earned > 0) setTimeout(() => { if (state.quiz === quiz && quiz.phase === "result") flyCoins(document.querySelector(".feedback .art"), document.getElementById("points"), earned >= 15 ? 5 : 3); }, 380);
   // A word that has just been learned gets the celebration to itself (the points still arrive).
   const patch = correct && hinted ? touchPatch(word) : applyAnswer(word, correct, !picked, undefined, quiz.questions[quiz.index].sense);
-  const learned = Boolean(patch.mastered_at) && !word.mastered_at;
+  // Learned again after a review is not a new word: no celebration, no bonus, nothing for the level.
+  const done = Boolean(patch.mastered_at) && !word.mastered_at;
+  const learned = done && !everLearned(word);
+  quiz.again = done && !learned;
+  if (learned) word.first_mastered_at = patch.mastered_at; // the server keeps it by itself (0033)
   // One meaning of a word with several has just been learned (the word itself not yet).
   const before = senseProgress(word)?.done ?? 0;
   quiz.senseDone = !learned && correct && (senseProgress({ ...word, ...patch })?.done ?? 0) > before;
@@ -1185,7 +1189,7 @@ function weeklyGoalSheet() {
     const goal = weekGoal(), count = weekCount(), left = goal - count, p = weekBonus(goal), done = left <= 0;
     const WEEK_CHIPS = 12;
     const reviewNow = state.words.filter((w) => w.needs_review);
-    const learnedNow = state.words.filter((w) => w.mastered_at && new Date(w.mastered_at) >= weekStart()).sort((a, b) => new Date(b.mastered_at) - new Date(a.mastered_at));
+    const learnedNow = state.words.filter((w) => everLearned(w) && new Date(learnedAt(w)) >= weekStart()).sort((a, b) => new Date(learnedAt(b)) - new Date(learnedAt(a)));
     return talkSheet({
       label: t("이번 주 목표"),
       say: done ? t("목표 달성! 정말 멋져!")
@@ -1259,7 +1263,8 @@ function weekStart(when = nowDate()) {
 const weekKey = (when) => new Date(weekStart(when).getTime() + KST).toISOString().slice(0, 10);
 const weekGoal = () => (WEEK_GOALS.includes(state.user.weekly?.goal) ? state.user.weekly.goal : WEEK_DEFAULT);
 // The week's goal counts the words LEARNED since Monday (three right answers in a row, one typed).
-const weekCount = () => state.words.filter((w) => w.mastered_at && new Date(w.mastered_at) >= weekStart()).length;
+// Words learned for the first time this week (learned again after a review does not count twice).
+const weekCount = () => state.words.filter((w) => everLearned(w) && new Date(learnedAt(w)) >= weekStart()).length;
 // Points earned since Monday: what the weekly league ranks.
 const weekEarned = () => (state.user?.weekly?.week === weekKey() ? state.user.weekly.earned || 0 : 0);
 // What reaching the goal pays: so many points for every word of it, and never less than the minimum (tuning.js).
@@ -2737,8 +2742,8 @@ function wordRow(w) {
   return h("div", { class: `item${shownNow ? " on" : ""}` },
     h("div", { class: "avatar", "aria-hidden": "true" }, [...w.headword][0].toUpperCase()),
     h("button", { class: "open", onclick: open },
-      h("div", { class: "word" }, w.headword, w.discovered && tag("found", "✦", t("첫 발견")), w.needs_review && tag("review", "↻", t("복습")), isLearned(w) && tag("learned", "✓", t("다 익힘")), !isLearned(w) && senseProgress(w)?.done > 0 && tag("learned part", `${senseProgress(w).done}/${senseProgress(w).all}`, t("익힌 뜻 {a} / {b}", { a: senseProgress(w).done, b: senseProgress(w).all })), grouping && w.folder && h("span", { class: "badge folder" }, w.folder)),
-      h("div", { class: `sub${many ? " many" : ""}` }, many ? many.map((meaning, i) => h("span", { class: "mean" }, h("i", { "aria-hidden": "true" }, String(i + 1)), meaning)) : w.content.counterpart, state.filter === "learned" && isLearned(w) && h("small", { class: "learned-on" }, t("{d}에 익힘", { d: new Date(w.mastered_at).toLocaleDateString(locale(), { month: "short", day: "numeric" }) })))),
+      h("div", { class: "word" }, w.headword, w.discovered && tag("found", "✦", t("첫 발견")), everLearned(w) && tag("learned", "✓", t("다 익힘")), (w.needs_review || backInQuiz(w)) && tag("review", "↻", t("복습")), !everLearned(w) && senseProgress(w)?.done > 0 && tag("learned part", `${senseProgress(w).done}/${senseProgress(w).all}`, t("익힌 뜻 {a} / {b}", { a: senseProgress(w).done, b: senseProgress(w).all })), grouping && w.folder && h("span", { class: "badge folder" }, w.folder)),
+      h("div", { class: `sub${many ? " many" : ""}` }, many ? many.map((meaning, i) => h("span", { class: "mean" }, h("i", { "aria-hidden": "true" }, String(i + 1)), meaning)) : w.content.counterpart, state.filter === "learned" && everLearned(w) && h("small", { class: "learned-on" }, t("{d}에 익힘", { d: new Date(learnedAt(w)).toLocaleDateString(locale(), { month: "short", day: "numeric" }) })))),
     grouping && state.confirmDelete !== w.term_norm && h("button", { class: `folder-btn${w.folder ? " on" : ""}`, "aria-label": t("그룹 정하기"), title: t("그룹 정하기"), onclick: () => folderSheet(w) }, icon("folder")),
     // A learned word that has rested long enough can go back into the quizzes, one at a time.
     state.filter === "learned" && canRetest(w) && state.confirmDelete !== w.term_norm &&
@@ -2784,7 +2789,7 @@ function wordsList() {
   const group = grouped && folders().includes(state.folder) ? state.folder : null;
   const find = WIDE() ? (state.wordsFind || "").trim().toLowerCase() : ""; // the desktop panel's box: a word of the list, or its other-language word
   const shown = inLang(state.wordLang).filter((w) =>
-    state.filter === "favorites" ? w.favorite && (!group || w.folder === group) : state.filter === "review" ? w.needs_review : state.filter === "learned" ? isLearned(w) : state.filter === "found" ? w.discovered : true)
+    state.filter === "favorites" ? w.favorite && (!group || w.folder === group) : state.filter === "review" ? w.needs_review || backInQuiz(w) : state.filter === "learned" ? everLearned(w) : state.filter === "found" ? w.discovered : true)
     .filter((w) => !find || w.headword.toLowerCase().includes(find) || String(w.content?.counterpart || "").toLowerCase().includes(find));
   // Learned words: those learned a month or more ago can go back into the quizzes.
   const old = state.filter === "learned" ? shown.filter((w) => canRetest(w)) : [];
@@ -2832,7 +2837,7 @@ function wordsList() {
     h("div", { class: "filter-row" }, filterChips(filters)),
     // the same words, gathered by day or by week: on a line of its own, so the filters have the whole width
     h("div", { class: "group-by" },
-      h("span", { class: "tag-key" }, "✦ ", t("첫 발견"), " · ↻ ", t("복습"), " · ✓ ", t("다 익힘")),
+      h("span", { class: "tag-key" }, "✦ ", t("첫 발견"), " · ✓ ", t("다 익힘"), " · ↻ ", t("복습")),
       h("div", { class: "by-toggle", role: "group", "aria-label": t("묶어 보기") }, [["day", t("날짜")], ["week", t("주")]].map(([id, label]) =>
         h("button", { "aria-pressed": String((state.groupBy || "day") === id), onclick: () => { state.groupBy = id; render(); } }, label)))),
     groupRow,
@@ -3278,7 +3283,7 @@ function rollWeek() {
 function showLeagueWeek({ done, tier, next, result, rank }) {
   // Presents for last week: for moving up, and for finishing first, second or third.
   // A medal's present is for a week of study: at least MEDAL_WORDS words learned in it.
-  const from = new Date(`${done.week}T00:00:00+09:00`).getTime(), learnedThen = state.words.filter((w) => w.mastered_at && new Date(w.mastered_at).getTime() >= from && new Date(w.mastered_at).getTime() < from + 7 * 86400000).length;
+  const from = new Date(`${done.week}T00:00:00+09:00`).getTime(), learnedThen = state.words.filter((w) => everLearned(w) && new Date(learnedAt(w)).getTime() >= from && new Date(learnedAt(w)).getTime() < from + 7 * 86400000).length;
   const medalGift = done.earned > 0 && learnedThen >= MEDAL_WORDS ? medalPrize(rank) : 0;
   const upGift = result === "up" ? bond().upPoints(next) : 0;
   // Besides the points: what the first arrival in a league gives, and the last league's golden capsule for its first three.
@@ -3983,7 +3988,7 @@ function quizResult() {
   const c = askedContent(word, quiz.questions[quiz.index]);
   const spelling = !quiz.correct && quiz.questions[quiz.index].kind === "type" ? spellingDiff(quiz.typed, c) : null;
   const last = quiz.index + 1 >= quiz.cards.length;
-  const mastered = quiz.correct && isLearned(word) && !quiz.recheck;
+  const mastered = quiz.correct && isLearned(word) && !quiz.recheck && !quiz.again;
   const wrongPick = !quiz.correct && quiz.pickedWord;
   const asked = quiz.questions[quiz.index] || {};
   const run = asked.sense && !asked.extra ? senseState(word, asked.sense).s : word.streak; // right answers in a row, of the meaning asked
@@ -3999,6 +4004,7 @@ function quizResult() {
       quiz.correct && !asked.extra && run > 1 && h("div", { class: "fb-sub" }, art("fire"), " ", t("{n}번 연속 정답", { n: run })),
       quiz.senseDone && h("div", { class: "fb-sub" }, t("이 뜻을 익혔어요! (익힌 뜻 {a} / {b})", { a: senseProgress(word).done, b: senseProgress(word).all })),
       mastered && h("div", { class: "fb-sub" }, t("다 익혔어요! 잊지 않게 가끔 다시 물어볼게요.")),
+      quiz.correct && quiz.again && h("div", { class: "fb-sub" }, t("다시 기억했어요! 복습 끝.")),
       quiz.correct && quiz.recheck && isLearned(word) && h("div", { class: "fb-sub" }, t("기억하고 있네요! {d}일 뒤에 다시 확인해요.", { d: reviewGap(word) })),
       // The word picked by mistake, with what it means: the two are told apart at a glance.
       wrongPick && h("div", { class: "fb-sub" }, t("내가 고른 답: "), h("s", null, wordIn(wrongPick.content, "en")), ` = ${wordIn(wrongPick.content, "ko")}`),
@@ -4112,7 +4118,7 @@ function bond() {
 let growModule = null;
 function grow() {
   return (growModule ||= initGrow({
-    h, t, state, api, render, award, celebrate, levelUp, toastText, sfx, isLearned, myShop, saveShop, portrait, themeColor,
+    h, t, state, api, render, award, celebrate, levelUp, toastText, sfx, isLearned, everLearned, myShop, saveShop, portrait, themeColor,
     CHARACTERS, THEMES, BACKGROUNDS,
     spend: (n) => { state.user.points -= n; pointEvent("capsule", -n); countUp(-n); }, pointEvent, countUp, freeGift, markGuide, shopRows, ownMark, publish: () => publishRank(), learnedTotal: () => counted("learned_total"),
     openGacha: () => { document.getElementById("sheet")?.remove(); loadQuestStats(); Object.assign(state, { tab: "shop", shopTab: "gacha", confirmBuy: null, notice: null }); render(); },
@@ -4464,7 +4470,7 @@ const counted = (what) => Number(state.quest?.server?.[what]) || 0; // the serve
 const QUESTS = {
   duelWins: { now: () => state.quest?.wins || 0, text: (g) => t("대결에서 {g}번 이기기", { g }) },
   streak: { now: () => bestStreak(), text: (g) => t("연속 도전 {g}연속 달성", { g }) },
-  learned: { now: () => Math.max(state.words.filter(isLearned).length, counted("learned")), text: (g) => t("단어 {g}개 다 익히기", { g }) },
+  learned: { now: () => Math.max(state.words.filter(everLearned).length, counted("learned")), text: (g) => t("단어 {g}개 다 익히기", { g }) },
   found: { now: () => Math.max(state.words.filter((w) => w.discovered).length, counted("found")), text: (g) => t("첫 발견 {g}개", { g }) },
   words: { now: () => Math.max(state.words.length, counted("words")), text: (g) => t("단어 {g}개 찾기", { g }) },
   league: { now: () => keptTop() + 1, text: (g) => t("{name} 도달", { name: tierName(g - 1) }) },

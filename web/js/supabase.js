@@ -1,7 +1,7 @@
 // Minimal Supabase client over fetch (no build step, no bundled library).
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0.1.31-tpmx5z";
-import { parsePartial } from "./partial.js?v=0.1.31-tpmx5z";
-import { syncClock, clockNow } from "./clock.js?v=0.1.31-tpmx5z";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0.1.32-tpmyu8";
+import { parsePartial } from "./partial.js?v=0.1.32-tpmyu8";
+import { syncClock, clockNow } from "./clock.js?v=0.1.32-tpmyu8";
 
 const SESSION_KEY = "wb_session";
 let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
@@ -335,7 +335,7 @@ export async function listWords() {
   };
   let rows;
   // Newer columns first; a database that has not been migrated that far answers 400.
-  const tries = [`${COLUMNS},discovered,folder,typed_ok,mastered_at,sense_state`, `${COLUMNS},discovered,folder,typed_ok,mastered_at`, `${COLUMNS},discovered,folder`, `${COLUMNS},discovered`, COLUMNS];
+  const tries = [`${COLUMNS},discovered,folder,typed_ok,mastered_at,sense_state,first_mastered_at`, `${COLUMNS},discovered,folder,typed_ok,mastered_at,sense_state`, `${COLUMNS},discovered,folder,typed_ok,mastered_at`, `${COLUMNS},discovered,folder`, `${COLUMNS},discovered`, COLUMNS];
   for (const [i, columns] of tries.entries()) {
     try {
       rows = await query(columns);

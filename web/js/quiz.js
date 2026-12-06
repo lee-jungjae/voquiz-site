@@ -1,4 +1,4 @@
-import { clockNow } from "./clock.js?v=0.1.31-tpmx5z";
+import { clockNow } from "./clock.js?v=0.1.32-tpmyu8";
 // Quiz rules (no UI, no network).
 // - A quiz covers the words in the chosen range PLUS every word still marked "needs review".
 // - A wrong answer marks the word "needs review" and resets its streak.
@@ -9,6 +9,12 @@ export const MASTER_STREAK = 3;
 export const RETEST_DAYS = 3;
 const DAY = 24 * 60 * 60 * 1000;
 export const isLearned = (word) => Boolean(word.mastered_at);
+// A word learned once keeps its mark (0033_first_learned.sql): first_mastered_at is the day it was
+// first learned, kept by the server. mastered_at is empty again while the word is back in the
+// quizzes (answered wrong at a check, or put back). Before 0033 only mastered_at is known.
+export const learnedAt = (word) => word.first_mastered_at || word.mastered_at || null;
+export const everLearned = (word) => Boolean(learnedAt(word));
+export const backInQuiz = (word) => everLearned(word) && !isLearned(word); // learned once, being reviewed now
 export const canRetest = (word, now = clockNow()) => isLearned(word) && now - new Date(word.mastered_at).getTime() >= RETEST_DAYS * DAY;
 // Learned, and neither learned nor asked again in the last RETEST_DAYS: ready for a check-up quiz.
 // A learned word comes back for a check at growing intervals: a day after it was learned, then

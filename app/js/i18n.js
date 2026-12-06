@@ -1290,6 +1290,7 @@ const T = {
   "오늘의 첫 퀴즈! 하트 +1": ["First quiz of the day! +1 heart", "今天的第一次测验！爱心+1"],
   "힌트": ["Hint", "提示"],
   "빈칸에 들어갈 단어는?": ["Which word fills the blank?", "空格里应该填哪个单词？"],
+  "다시 기억했어요! 복습 끝.": ["You remembered it again! Review done.", "又记住了！复习完成。"],
   "다 익혔어요! 잊지 않게 가끔 다시 물어볼게요.": ["Learned! We'll ask again now and then so it stays.", "学会了！为了不忘记，偶尔会再问一次。"],
   "기억하고 있네요! {d}일 뒤에 다시 확인해요.": ["You remembered! Next check in {d} days.", "你还记得！{d}天后再确认。"],
   "연습이라 포인트와 기록은 그대로예요.": ["This was practice: points and records stay as they were.", "这是练习，积分和记录不变。"],
