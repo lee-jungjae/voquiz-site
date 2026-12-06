@@ -1,37 +1,37 @@
-import { api, DEMO } from "./api.js?v=0.1.32-tpmyu8";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.32-tpmyu8";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.32-tpmyu8";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.32-tpmyu8";
-import { cleanEntry } from "./clean.js?v=0.1.32-tpmyu8";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.32-tpmyu8";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.32-tpmyu8";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.32-tpmyu8";
-import { initGrow } from "./grow.js?v=0.1.32-tpmyu8";
-import { initBond } from "./bond.js?v=0.1.32-tpmyu8";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.32-tpmyu8";
-import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.32-tpmyu8";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.32-tpmyu8";
+import { api, DEMO } from "./api.js?v=0.1.32-tpmz1v";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.32-tpmz1v";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.32-tpmz1v";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.32-tpmz1v";
+import { cleanEntry } from "./clean.js?v=0.1.32-tpmz1v";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.32-tpmz1v";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.32-tpmz1v";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.32-tpmz1v";
+import { initGrow } from "./grow.js?v=0.1.32-tpmz1v";
+import { initBond } from "./bond.js?v=0.1.32-tpmz1v";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.32-tpmz1v";
+import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.32-tpmz1v";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.32-tpmz1v";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.32-tpmyu8";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.32-tpmyu8";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.32-tpmyu8";
-import { initDesktop } from "./desktop.js?v=0.1.32-tpmyu8";
-import { clockNow } from "./clock.js?v=0.1.32-tpmyu8";
-import { BANDS, bandOf } from "./levels.js?v=0.1.32-tpmyu8";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.32-tpmyu8";
-import { initDuel } from "./duel.js?v=0.1.32-tpmyu8";
-import { initFriends } from "./friends.js?v=0.1.32-tpmyu8";
-import { MOTTOS } from "./mottos.js?v=0.1.32-tpmyu8";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.32-tpmyu8";
-import { SIGNATURES } from "./signatures.js?v=0.1.32-tpmyu8";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.32-tpmyu8";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.32-tpmyu8";
-import { tuning, setTuning } from "./tuning.js?v=0.1.32-tpmyu8";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.32-tpmyu8";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.32-tpmyu8";
-import { refreshWords } from "./words-remote.js?v=0.1.32-tpmyu8";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, learnedAt, everLearned, backInQuiz, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.32-tpmyu8";
+import { film } from "./film.js?v=0.1.32-tpmz1v";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.32-tpmz1v";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.32-tpmz1v";
+import { initDesktop } from "./desktop.js?v=0.1.32-tpmz1v";
+import { clockNow } from "./clock.js?v=0.1.32-tpmz1v";
+import { BANDS, bandOf } from "./levels.js?v=0.1.32-tpmz1v";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.32-tpmz1v";
+import { initDuel } from "./duel.js?v=0.1.32-tpmz1v";
+import { initFriends } from "./friends.js?v=0.1.32-tpmz1v";
+import { MOTTOS } from "./mottos.js?v=0.1.32-tpmz1v";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.32-tpmz1v";
+import { SIGNATURES } from "./signatures.js?v=0.1.32-tpmz1v";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.32-tpmz1v";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.32-tpmz1v";
+import { tuning, setTuning } from "./tuning.js?v=0.1.32-tpmz1v";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.32-tpmz1v";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.32-tpmz1v";
+import { refreshWords } from "./words-remote.js?v=0.1.32-tpmz1v";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, learnedAt, everLearned, inReview, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.32-tpmz1v";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -1188,7 +1188,7 @@ function weeklyGoalSheet() {
   if (weekLocked()) {
     const goal = weekGoal(), count = weekCount(), left = goal - count, p = weekBonus(goal), done = left <= 0;
     const WEEK_CHIPS = 12;
-    const reviewNow = state.words.filter((w) => w.needs_review);
+    const reviewNow = state.words.filter(inReview);
     const learnedNow = state.words.filter((w) => everLearned(w) && new Date(learnedAt(w)) >= weekStart()).sort((a, b) => new Date(learnedAt(b)) - new Date(learnedAt(a)));
     return talkSheet({
       label: t("이번 주 목표"),
@@ -2742,7 +2742,7 @@ function wordRow(w) {
   return h("div", { class: `item${shownNow ? " on" : ""}` },
     h("div", { class: "avatar", "aria-hidden": "true" }, [...w.headword][0].toUpperCase()),
     h("button", { class: "open", onclick: open },
-      h("div", { class: "word" }, w.headword, w.discovered && tag("found", "✦", t("첫 발견")), everLearned(w) && tag("learned", "✓", t("다 익힘")), (w.needs_review || backInQuiz(w)) && tag("review", "↻", t("복습")), !everLearned(w) && senseProgress(w)?.done > 0 && tag("learned part", `${senseProgress(w).done}/${senseProgress(w).all}`, t("익힌 뜻 {a} / {b}", { a: senseProgress(w).done, b: senseProgress(w).all })), grouping && w.folder && h("span", { class: "badge folder" }, w.folder)),
+      h("div", { class: "word" }, w.headword, w.discovered && tag("found", "✦", t("첫 발견")), everLearned(w) && tag("learned", "✓", t("다 익힘")), inReview(w) && tag("review", "↻", t("복습")), !everLearned(w) && senseProgress(w)?.done > 0 && tag("learned part", `${senseProgress(w).done}/${senseProgress(w).all}`, t("익힌 뜻 {a} / {b}", { a: senseProgress(w).done, b: senseProgress(w).all })), grouping && w.folder && h("span", { class: "badge folder" }, w.folder)),
       h("div", { class: `sub${many ? " many" : ""}` }, many ? many.map((meaning, i) => h("span", { class: "mean" }, h("i", { "aria-hidden": "true" }, String(i + 1)), meaning)) : w.content.counterpart, state.filter === "learned" && everLearned(w) && h("small", { class: "learned-on" }, t("{d}에 익힘", { d: new Date(learnedAt(w)).toLocaleDateString(locale(), { month: "short", day: "numeric" }) })))),
     grouping && state.confirmDelete !== w.term_norm && h("button", { class: `folder-btn${w.folder ? " on" : ""}`, "aria-label": t("그룹 정하기"), title: t("그룹 정하기"), onclick: () => folderSheet(w) }, icon("folder")),
     // A learned word that has rested long enough can go back into the quizzes, one at a time.
@@ -2789,7 +2789,7 @@ function wordsList() {
   const group = grouped && folders().includes(state.folder) ? state.folder : null;
   const find = WIDE() ? (state.wordsFind || "").trim().toLowerCase() : ""; // the desktop panel's box: a word of the list, or its other-language word
   const shown = inLang(state.wordLang).filter((w) =>
-    state.filter === "favorites" ? w.favorite && (!group || w.folder === group) : state.filter === "review" ? w.needs_review || backInQuiz(w) : state.filter === "learned" ? everLearned(w) : state.filter === "found" ? w.discovered : true)
+    state.filter === "favorites" ? w.favorite && (!group || w.folder === group) : state.filter === "review" ? inReview(w) : state.filter === "learned" ? everLearned(w) : state.filter === "found" ? w.discovered : true)
     .filter((w) => !find || w.headword.toLowerCase().includes(find) || String(w.content?.counterpart || "").toLowerCase().includes(find));
   // Learned words: those learned a month or more ago can go back into the quizzes.
   const old = state.filter === "learned" ? shown.filter((w) => canRetest(w)) : [];
@@ -3785,12 +3785,12 @@ function quizScope() {
   // The words marked for review ride along with every range. When the range alone already fills a
   // quiz, the student may leave them out of this one (asked in the sheet that lists them).
   const special = scope.type === "review" || scope.type === "learned";
-  const pile = special ? [] : state.words.filter((w) => !isLearned(w) && w.needs_review);
+  const pile = special ? [] : state.words.filter((w) => !isLearned(w) && inReview(w));
   const canSkip = pile.length > 0 && quizPool(state.words, { ...scope, noReview: true }).length >= tuning("quiz").max;
   if (scope.noReview && !canSkip) delete scope.noReview;
   const inRange = quizPool(state.words, scope).length; // a quiz asks at most tuning("quiz").max of them
   const cards = buildQuizSet(state.words, scope, clockNow(), tuning("quiz").max);
-  const review = cards.filter((w) => w.needs_review).length;
+  const review = cards.filter((w) => !isLearned(w) && inReview(w)).length;
   const today = nowDate().toISOString().slice(0, 10);
   const select = h("select", {
     id: "scope", "aria-label": t("시험 범위"),

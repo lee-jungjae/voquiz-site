@@ -1,4 +1,4 @@
-import { clockNow } from "./clock.js?v=0.1.32-tpmyu8";
+import { clockNow } from "./clock.js?v=0.1.32-tpmz1v";
 // Quiz rules (no UI, no network).
 // - A quiz covers the words in the chosen range PLUS every word still marked "needs review".
 // - A wrong answer marks the word "needs review" and resets its streak.
@@ -15,6 +15,9 @@ export const isLearned = (word) => Boolean(word.mastered_at);
 export const learnedAt = (word) => word.first_mastered_at || word.mastered_at || null;
 export const everLearned = (word) => Boolean(learnedAt(word));
 export const backInQuiz = (word) => everLearned(word) && !isLearned(word); // learned once, being reviewed now
+// Being reviewed: answered wrong and not cleared yet, or learned once and back in the quizzes
+// (also when the student put it back by hand). These ride along with every range.
+export const inReview = (word) => Boolean(word.needs_review) || backInQuiz(word);
 export const canRetest = (word, now = clockNow()) => isLearned(word) && now - new Date(word.mastered_at).getTime() >= RETEST_DAYS * DAY;
 // Learned, and neither learned nor asked again in the last RETEST_DAYS: ready for a check-up quiz.
 // A learned word comes back for a check at growing intervals: a day after it was learned, then
@@ -103,7 +106,7 @@ export function inScope(word, scope, now = clockNow()) {
     case "favorites":
       return word.favorite;
     case "review":
-      return word.needs_review;
+      return inReview(word);
     default:
       return true;
   }
@@ -113,7 +116,7 @@ export function inScope(word, scope, now = clockNow()) {
 export function quizPool(words, scope, now = clockNow()) {
   if (scope.type === "learned") return words.filter((w) => isRested(w, now));
   // (scope.noReview: only the range itself, without the words marked for review from outside it.)
-  return words.filter((w) => !isLearned(w) && ((w.needs_review && !scope.noReview) || inScope(w, scope, now)));
+  return words.filter((w) => !isLearned(w) && ((inReview(w) && !scope.noReview) || inScope(w, scope, now)));
 }
 
 // The words of one quiz: the range in random order, cut down to `max` when it holds more.
