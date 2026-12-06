@@ -1,7 +1,7 @@
 // Minimal Supabase client over fetch (no build step, no bundled library).
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0.1.31-tpmwvo";
-import { parsePartial } from "./partial.js?v=0.1.31-tpmwvo";
-import { syncClock, clockNow } from "./clock.js?v=0.1.31-tpmwvo";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0.1.31-tpmx5z";
+import { parsePartial } from "./partial.js?v=0.1.31-tpmx5z";
+import { syncClock, clockNow } from "./clock.js?v=0.1.31-tpmx5z";
 
 const SESSION_KEY = "wb_session";
 let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");

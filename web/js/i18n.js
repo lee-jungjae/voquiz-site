@@ -38,7 +38,8 @@ export function tIn(which, key, vars) {
   let text = which === "ko" ? key : T[key]?.[which === "en" ? 0 : 1] ?? key;
   for (const [name, value] of Object.entries(vars || {})) text = text.replaceAll(`{${name}}`, value);
   // English: one of something is singular ("1 word", not "1 words").
-  if (which === "en" && vars) text = text.replace(/(^|[^\d.,])1 (words|wins|points|hearts|days|tickets|friends|questions|times|characters|gifts|hours|minutes|capsules|levels|duels)\b/g, (m, pre, noun) => `${pre}1 ${noun.slice(0, -1)}`);
+  if (which === "en" && vars) text = text.replace(/(^|[^\d.,])1 (words|wins|points|hearts|days|tickets|friends|questions|times|characters|gifts|hours|minutes|capsules|levels|duels|weeks)\b/g, (m, pre, noun) => `${pre}1 ${noun.slice(0, -1)}`)
+    .replace(/(^|[^\d.,])1 quizzes\b/g, "$11 quiz").replace(/(^|[^\d.,])1 props and skins\b/g, "$11 prop or skin").replace(/(^|[^\d.,])1 themes, colors, backgrounds\b/g, "$11 theme, color or background");
   return text;
 }
 
@@ -1514,7 +1515,7 @@ const T = {
   "캡슐 {g}번 열기": ["Open {g} capsules", "开 {g} 次扭蛋"],
   "하트 {g}번 보내기": ["Send {g} hearts", "送出 {g} 颗爱心"],
   "하트 {g}번 받기": ["Receive {g} hearts", "收到 {g} 颗爱心"],
-  "주간 목표 {g}주 달성": ["Reach the weekly goal {g} weeks", "达成 {g} 周的每周目标"],
+  "주간 목표 {g}주 달성": ["Reach the weekly goal for {g} weeks", "达成 {g} 周的每周目标"],
   "지금 {name}": ["Now: {name}", "现在：{name}"],
   "레벨 {g} 도달": ["Reach level {g}", "达到 {g} 级"],
   "단어": ["Words", "单词"],

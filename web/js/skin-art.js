@@ -1,7 +1,7 @@
 // What makes a golden-capsule skin look special (0.1.29): a pattern on the body and something
 // behind the character. Every drawing takes one colour and fits the shared 200 x 150 frame, so
 // any character can wear any of them; skins-themed.js says which skin gets which.
-import { twinkle, heart } from "./wear-art.js?v=0.1.31-tpmwvo";
+import { twinkle, heart } from "./wear-art.js?v=0.1.31-tpmx5z";
 
 const at = (points, draw) => points.map((p) => draw(...p)).join("");
 const line = (d, c, w = 2, more = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${more}/>`;

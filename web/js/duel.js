@@ -4,10 +4,10 @@
 //
 // This file holds the rules and the screens. It gets what it needs from app.js through `c`
 // (the element builder, translations, the shared state, points, the character drawings).
-import { WORD_LISTS } from "./wordlists.js?v=0.1.31-tpmwvo";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.31-tpmwvo";
-import { clockNow } from "./clock.js?v=0.1.31-tpmwvo";
-import { defKind } from "./prefs.js?v=0.1.31-tpmwvo";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.31-tpmx5z";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.31-tpmx5z";
+import { clockNow } from "./clock.js?v=0.1.31-tpmx5z";
+import { defKind } from "./prefs.js?v=0.1.31-tpmx5z";
 
 export const DUEL_LENGTHS = [60, 100, 180]; // seconds; the challenger chooses
 export const DUEL_CHARGES = 3; // challenges a student can hold
