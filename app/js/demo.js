@@ -202,6 +202,24 @@ export async function saveProfile(data) {
 }
 
 export async function publishRank() {}
+// The server's count of the points, pretended on this computer: the same answers as point_events()
+// (0030_points_ledger.sql), without its limits.
+export async function pointEvents(events = []) {
+  const user = getUser();
+  if (!user) return { row: false };
+  const now = new Date(Date.now() + 9 * 3600000), monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - ((now.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
+  const kept = read("wb_demo_points", null) || { points: user.points || 0, week_start: user.weekly?.week || monday, week_points: user.weekly?.earned || 0, ids: [] };
+  if (kept.week_start !== monday) Object.assign(kept, { week_start: monday, week_points: 0 });
+  for (const e of events) {
+    if (!e?.id || !Number.isInteger(e.amount) || kept.ids.includes(e.id)) continue;
+    const counted = e.amount > 0 ? e.amount : -Math.min(-e.amount, kept.points);
+    kept.points += counted;
+    if (counted > 0 && e.league !== false) kept.week_points += counted;
+    kept.ids = [...kept.ids, e.id].slice(-500);
+  }
+  write("wb_demo_points", kept);
+  return { row: true, points: kept.points, week_start: kept.week_start, week_points: kept.week_points, points_today: 0 };
+}
 // Pretend levels for the pretend classmates (the same one for the same name every time).
 export async function levelsOf(who) {
   return (who || []).map((w) => ({ nickname: w.nickname, tag: w.tag, level: 1 + ([...String(w.nickname)].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) + (w.tag || 0)) % 24 }));

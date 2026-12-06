@@ -89,7 +89,7 @@ export function initGrow(c) {
   function grant(gifts, quiet) {
     const got = [];
     const fresh = [];
-    const pay = (n) => { if (quiet) state.user.points = (state.user.points || 0) + n; else c.award(n, t("선물"), false, { league: false }); };
+    const pay = (n) => { if (quiet) { state.user.points = (state.user.points || 0) + n; c.pointEvent?.("gift", n, false); } else c.award(n, t("선물"), false, { league: false, kind: "gift" }); };
     for (const g of gifts) {
       if (g.points) { pay(g.points); got.push(g); }
       else if (g.ticket) { setTickets({ ...tickets(), [g.ticket]: tickets()[g.ticket] + (g.n || 1) }); got.push(g); }

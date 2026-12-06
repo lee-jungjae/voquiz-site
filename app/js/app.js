@@ -263,11 +263,11 @@ function openDailyGift() {
       later.hidden = true;
       sfx.chirp(myShop().character);
       setTimeout(() => {
-        award(prize, t("오늘의 선물"));
+        award(prize, t("오늘의 선물"), false, { kind: "daily" });
         if (!extra) {
           if (run % 7 === 0) grow().give([{ ticket: "gold", n: 1 }]); // the seventh day in a row: a golden ticket
           else if (run % 7 === 3) { grow().give([{ ticket: "basic", n: 1 }]); setTimeout(() => toastText(t("연속 3일! 캡슐을 받았어요.")), 1500); } // the third day: a capsule ticket
-          else if (runBonus(run) > 0) setTimeout(() => award(runBonus(run), t("연속 {n}일 보너스", { n: run })), 1500);
+          else if (runBonus(run) > 0) setTimeout(() => award(runBonus(run), t("연속 {n}일 보너스", { n: run }), false, { kind: "daily" }), 1500);
         }
         boxes.forEach((box, n) => { box.classList.remove("rock"); box.classList.add(n === i ? "mine" : "other"); });
         el.classList.add("opened");
@@ -304,7 +304,7 @@ function takeSantaGift() {
   const big = santaDay() === 25;
   state.user.santa = { day: keepDay(state.user.santa?.day) };
   api.saveProfile({ santa: state.user.santa }).catch(console.error);
-  award(big ? SANTA_BIG : SANTA_DAILY, big ? t("메리 크리스마스!") : t("산타의 선물"), true);
+  award(big ? SANTA_BIG : SANTA_DAILY, big ? t("메리 크리스마스!") : t("산타의 선물"), true, { kind: "santa" });
   return big ? t("메리 크리스마스! 내년 12월에 또 만나") : t("산타의 선물이야! 내일 또 올게");
 }
 
@@ -527,7 +527,7 @@ async function saveName(name) {
   try {
     await api.saveProfile({ nickname: name, nameChanges });
     Object.assign(state.user, { nickname: name, nameChanges });
-    if (cost > 0) award(-cost, t("이름 변경")); // also saves the new balance and updates the rankings
+    if (cost > 0) award(-cost, t("이름 변경"), false, { kind: "rename" }); // also saves the new balance and updates the rankings
     else publishRank();
     return true;
   } catch (err) {
@@ -563,14 +563,19 @@ function levelMini(who) {
   // tinted by the land of the level road it stands in (1-10, 11-20 …)
   return lv ? h("em", { class: `lv-mini z${Math.min(4, Math.floor((lv - 1) / 10))}`, title: `Lv.${lv}`, "aria-label": `Lv.${lv}` }, String(lv)) : null;
 }
+// My row on the rankings. totals: with the points, as the app's own count (only while the server
+// does not keep them itself: a total sent besides the events would count them twice).
+function rankRow(totals) {
+  return {
+    nickname: state.user.nickname || "", tag: myTag(), ...(totals ? { points: state.user.points || 0, week_points: weekEarned() } : {}),
+    grade: state.user.grade || null, best_streak: state.user.challenge?.best || 0,
+    week_start: weekKey(), tier: myTier(), character: myShop().character, motto: state.user.motto || "",
+    level: grow().level(),
+  };
+}
 function publishRank() {
   if (!state.user) return Promise.resolve();
-  return api.publishRank({
-    nickname: state.user.nickname || "", tag: myTag(), points: state.user.points || 0,
-    grade: state.user.grade || null, best_streak: state.user.challenge?.best || 0,
-    week_start: weekKey(), week_points: weekEarned(), tier: myTier(), character: myShop().character, motto: state.user.motto || "",
-    level: grow().level(),
-  }).catch(() => {});
+  return syncPoints().then(() => state.user && api.publishRank(rankRow(!api.pointEvents || ledger.on === false))).catch(() => {});
 }
 
 // A different hello each time the home screen opens.
@@ -618,7 +623,7 @@ async function search(term) {
       dailyWordBonus(result.word);
       checkWeekly();
       // Nobody had looked this word up before: it goes down as this student's discovery.
-      if (result.discovered) setTimeout(() => award(DISCOVERY_POINTS, t("처음 발견한 단어!"), true), firstToday ? 1300 : 0);
+      if (result.discovered) setTimeout(() => award(DISCOVERY_POINTS, t("처음 발견한 단어!"), true, { kind: "discovery" }), firstToday ? 1300 : 0);
     } else {
       state.notice = { text: t('"{term}"은(는) 사전에서 찾지 못했어요.', { term }), suggestion: result.content?.suggestion };
     }
@@ -736,7 +741,7 @@ function startQuiz() {
   const cards = buildQuizSet(state.words, state.scope, clockNow(), tuning("quiz").max);
   if (!cards.length) return;
   const fee = quizFee(cards.length);
-  award(-fee, t("퀴즈에 사용"));
+  award(-fee, t("퀴즈에 사용"), false, { kind: "quiz_fee" });
   state.user.quizStarts = quizStarts() + 1;
   api.saveProfile({ quizStarts: state.user.quizStarts }).catch(console.error);
   // Each card becomes a typed question or a multiple-choice one, mixed at random.
@@ -800,7 +805,7 @@ function submitAnswer(typed, picked) {
     setTimeout(() => quizGifts(firstEver), 2600);
     setTimeout(() => loadHomeLeague(true), 4000); // the points just won may have moved my place
   }
-  award(earned, perfect ? t("전부 정답!") : lucky ? t("럭키 보너스!") : null, (perfect || lucky) && !learned);
+  award(earned, perfect ? t("전부 정답!") : lucky ? t("럭키 보너스!") : null, (perfect || lucky) && !learned, { kind: "quiz" });
   if (learned) celebrate(0, word.headword, t("다 익힘"));
   // A right answer moves on by itself; a wrong one waits, so there is time to read the correction.
   // (Set before the redraw below, so the button shows its countdown.)
@@ -898,12 +903,14 @@ function nextCard() {
 
 let saveTimer = null;
 // league: false keeps the points out of this week's league (a prize for last week's league).
-function award(points, label, big, { league = true } = {}) {
+// kind: what the points are for, as the server's list of point events names it (0030_points_ledger.sql).
+function award(points, label, big, { league = true, kind = "other" } = {}) {
   if (!points || !state.user) return;
-  state.user.points = (state.user.points || 0) + points;
+  state.user.points = Math.max(0, (state.user.points || 0) + points);
+  pointEvent(kind, points, league);
   rollWeek();
   // What is earned (never what is spent) also counts for this week's league.
-  if (league) state.user.weekly = { ...(state.user.weekly || {}), week: weekKey(), earned: weekEarned() + points };
+  if (league && points > 0) state.user.weekly = { ...(state.user.weekly || {}), week: weekKey(), earned: weekEarned() + points };
   (big ? celebrate : toast)(points, label || t("단어포인트"));
   if (!big) sfx[points > 0 ? "coin" : "spend"]();
   countUp(points);
@@ -915,6 +922,61 @@ function award(points, label, big, { league = true } = {}) {
 function recordPlay(play) {
   state.user.plays = [{ ...play, at: nowDate().toISOString() }, ...(Array.isArray(state.user.plays) ? state.user.plays : [])].slice(0, 20);
   saveSoon();
+}
+// ---- the points are kept by the server (0030_points_ledger.sql) ----
+// The app shows a gain at once and tells the server what happened: every gain and every use of
+// points is an event with an id of its own, kept on this computer until the server has taken it
+// (sent twice, it counts once). The server answers with the total, and that is the total: two
+// computers can no longer overwrite each other's points. Before 0030 is installed the server does
+// not know the call: the app then sends its own total as it always did (ledger.on === false).
+const ledger = { on: null, busy: null }; // on: null until the server has been asked once
+const pointsKey = () => `wb_points_queue_${state.user?.id || ""}`;
+function pointsWaiting() {
+  try { const list = JSON.parse(localStorage.getItem(pointsKey()) || "[]"); return Array.isArray(list) ? list : []; } catch { return []; }
+}
+function pointEvent(kind, amount, league = true) {
+  if (!api.pointEvents || ledger.on === false || !amount || !state.user) return;
+  const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+  localStorage.setItem(pointsKey(), JSON.stringify([...pointsWaiting(), { id, kind, amount, league: Boolean(league) && amount > 0 }].slice(-300)));
+}
+// Sends what is waiting and takes the server's totals. -> true when the server keeps the points.
+function syncPoints() {
+  if (!api.pointEvents || ledger.on === false || !state.user) return Promise.resolve(false);
+  return (ledger.busy ||= (async () => {
+    try {
+      const sending = pointsWaiting();
+      let now = await api.pointEvents(sending);
+      if (now === null) { // an older database: the totals are this app's own, as before
+        ledger.on = false;
+        localStorage.removeItem(pointsKey());
+        return false;
+      }
+      if (now.row === false) { // no row on the rankings yet: one is made (without a total), then the events count
+        await api.publishRank(rankRow(false));
+        now = await api.pointEvents(sending);
+      }
+      if (!now?.row || !state.user) return ledger.on === true;
+      ledger.on = true;
+      const sent = new Set(sending.map((e) => e.id)), left = pointsWaiting().filter((e) => !sent.has(e.id)); // what happened meanwhile
+      if (left.length) localStorage.setItem(pointsKey(), JSON.stringify(left)); else localStorage.removeItem(pointsKey());
+      const sum = (list) => list.reduce((all, e) => all + e.amount, 0);
+      const points = Math.max(0, now.points + sum(left));
+      rollWeek();
+      const earned = now.week_start === weekKey() ? now.week_points + sum(left.filter((e) => e.league)) : weekEarned();
+      if (points !== (state.user.points || 0) || earned !== weekEarned()) {
+        state.user.points = points;
+        state.user.weekly = { ...(state.user.weekly || {}), week: weekKey(), earned };
+        api.saveProfile({ points, weekly: state.user.weekly }).catch(console.error); // older apps on another computer read the total from here
+        render();
+      }
+      return true;
+    } catch (err) {
+      console.error(err); // not reached: the events wait for the next time
+      return ledger.on === true;
+    } finally {
+      ledger.busy = null;
+    }
+  })());
 }
 function saveSoon() {
   clearTimeout(saveTimer); // several changes in a row become one save
@@ -993,7 +1055,7 @@ function dailyWordBonus(word) {
   if (!today || dailyWordDone()) return;
   if (![word?.term_norm, word?.headword, word?.counterpart].some((x) => String(x || "").toLowerCase() === today)) return;
   state.user.search = { day: keepDay(state.user.search?.day), points: searchPointsToday(), bonus: searchBonusToday(), log: searchLogToday(), dws: searchToday().dws || 0, dw: true, dwWord: today };
-  setTimeout(() => award(DAILY_WORD_POINTS, t("오늘의 단어 보너스"), true), 2300);
+  setTimeout(() => award(DAILY_WORD_POINTS, t("오늘의 단어 보너스"), true, { kind: "daily_word" }), 2300);
 }
 // Not to the student's liking (or known already): the next word of the field.
 function passDailyWord() {
@@ -1042,8 +1104,8 @@ function awardSearch(word) {
   const total = sofar + add;
   const reached = total >= SEARCH_DAILY_MAX;
   const halfway = sofar < SEARCH_DAILY_MAX / 2 && total >= SEARCH_DAILY_MAX / 2;
-  award(add, reached ? t("오늘 검색 포인트 달성!") : halfway ? t("벌써 절반!") : t("검색 포인트"), reached || halfway);
-  if (bonus) setTimeout(() => award(bonus, t("황금 햇살 보너스")), reached || halfway ? 2200 : 350);
+  award(add, reached ? t("오늘 검색 포인트 달성!") : halfway ? t("벌써 절반!") : t("검색 포인트"), reached || halfway, { kind: "search" });
+  if (bonus) setTimeout(() => award(bonus, t("황금 햇살 보너스"), false, { kind: "search_bonus" }), reached || halfway ? 2200 : 350);
   if (reached) setTimeout(happyMoment, 2600);
 }
 // Today's search points, word by word (opened from the pill on the home screen).
@@ -1192,13 +1254,13 @@ function checkWeekly() {
   if (weekCount() < weekGoal()) {
     if (weekCount() * 2 >= weekGoal() && !halfPaid) {
       saveWeekly({ half: weekKey() });
-      setTimeout(() => award(early, t("주간 목표 절반 달성!"), true), 1500);
+      setTimeout(() => award(early, t("주간 목표 절반 달성!"), true, { kind: "week_goal" }), 1500);
     }
     return;
   }
   const run = state.user.weekly?.claimed === lastWeekKey() ? (state.user.weekly.run || 1) + 1 : 1;
   saveWeekly({ claimed: weekKey(), run });
-  setTimeout(() => award(bonus - (halfPaid ? early : 0), t("주간 목표 달성!"), true), 1500);
+  setTimeout(() => award(bonus - (halfPaid ? early : 0), t("주간 목표 달성!"), true, { kind: "week_goal" }), 1500);
   if (run >= GOAL_RUN && !myShop().owned.includes("bg:sunrise")) setTimeout(earnSunrise, 4400);
 }
 function earnSunrise() {
@@ -1322,7 +1384,7 @@ const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1)
 function reveal(word, name) {
   (state.revealed[word.term_norm] ??= new Set()).add(name);
   state.justRevealed = name;
-  if (Math.random() < 0.35) award(randomInt(1, 10), t("럭키 보너스!"), true);
+  if (Math.random() < 0.35) award(randomInt(1, 10), t("럭키 보너스!"), true, { kind: "lucky" });
   render();
 }
 
@@ -1373,7 +1435,7 @@ async function copyInvite(message, withCode) {
   // A one-time thank-you for inviting a friend.
   if (!promptLog().share.rewarded) {
     notePrompt("share", { rewarded: true });
-    award(SHARE_REWARD, withCode ? t("초대 메시지 복사 완료!") : t("초대 링크 복사 완료!"), true);
+    award(SHARE_REWARD, withCode ? t("초대 메시지 복사 완료!") : t("초대 링크 복사 완료!"), true, { kind: "share" });
   } else {
     toastText(withCode ? t("초대 메시지를 복사했어요. 친구에게 붙여 넣어 보내세요!") : t("초대 링크를 복사했어요. 친구에게 붙여 넣어 보내세요!"));
   }
@@ -2162,7 +2224,7 @@ function mascotGift() {
   if (given >= GIFT_DAILY_MAX || Math.random() >= GIFT_CHANCE) return null;
   const gift = Math.min(randomInt(1, 3), GIFT_DAILY_MAX - given);
   localStorage.setItem(key, JSON.stringify({ day: keepDay(saved?.day), points: given + gift }));
-  award(gift, t("캐릭터가 준 선물!"));
+  award(gift, t("캐릭터가 준 선물!"), false, { kind: "character_gift" });
   return t("선물이야!");
 }
 
@@ -2280,7 +2342,7 @@ function catchVisitor(id) {
   if (n >= CATCH_DAILY) return "♥";
   localStorage.setItem(CATCH_KEY, JSON.stringify({ day: keepDay(catchKept().day), n: n + 1 }));
   const worth = randomInt(1, CATCH_MOST);
-  award(worth, t("{name} 발견!", { name: t(ALL_CHARACTERS.find((c) => c.id === id)?.name || "") }));
+  award(worth, t("{name} 발견!", { name: t(ALL_CHARACTERS.find((c) => c.id === id)?.name || "") }), false, { kind: "character" });
   return `+${worth}`;
 }
 // In the side panel and on a phone there is no yard: there a character looks out from the right
@@ -2849,7 +2911,7 @@ function pickChallenge(option) {
     // The moment the best run is passed: said once, loud.
     if (bestStreak() > 0 && c.streak === bestStreak() + 1) { stamp(t("새 기록!"), "combo hot"); setTimeout(() => sfx.cheer(myShop().character), 250); }
     if (WIDE()) { confetti(20 + Math.min(stage, 5) * 10, 0.8); comboFx(Math.min(5, 1 + Math.floor(c.streak / 3))); }
-    award(points, t("{n}연속", { n: c.streak }));
+    award(points, t("{n}연속", { n: c.streak }), false, { kind: "streak" });
     const reached = stageOf(c.streak);
     setTimeout(() => {
       if (state.challenge !== c || c.phase !== "right") return;
@@ -2860,7 +2922,7 @@ function pickChallenge(option) {
       c.earned += c.bonus;
       sfx.cheer(myShop().character);
       if (WIDE()) { fireworks(3); confetti(70, 1); }
-      if (c.bonus) award(c.bonus, t("{n}단계 돌파!", { n: reached + 1 }));
+      if (c.bonus) award(c.bonus, t("{n}단계 돌파!", { n: reached + 1 }), false, { kind: "streak" });
       render();
       setTimeout(() => {
         if (state.challenge !== c || c.phase !== "stage") return;
@@ -3094,7 +3156,7 @@ function showLeagueWeek({ done, tier, next, result, rank }) {
     // The new week opens with a celebration: paper, a fanfare, and the presents arriving.
     confettiRain();
     sfx.grand(myShop().character);
-    if (upGift + medalGift > 0) award(upGift + medalGift, t("주간 리그 선물"), false, { league: false });
+    if (upGift + medalGift > 0) award(upGift + medalGift, t("주간 리그 선물"), false, { league: false, kind: "league_gift" });
   };
   if (result === "up") {
     sheet({ art: tierArt, title: t("{name}로 승급!", { name: tierName(next) }),
@@ -3894,7 +3956,7 @@ function grow() {
   return (growModule ||= initGrow({
     h, t, state, api, render, award, celebrate, levelUp, toastText, sfx, isLearned, myShop, saveShop, portrait, themeColor,
     CHARACTERS, THEMES, BACKGROUNDS,
-    spend: (n) => { state.user.points -= n; countUp(-n); }, countUp, publish: () => publishRank(), learnedTotal: () => counted("learned_total"),
+    spend: (n) => { state.user.points -= n; pointEvent("capsule", -n); countUp(-n); }, pointEvent, countUp, publish: () => publishRank(), learnedTotal: () => counted("learned_total"),
     openGacha: () => { document.getElementById("sheet")?.remove(); loadQuestStats(); Object.assign(state, { tab: "shop", shopTab: "gacha", confirmBuy: null, notice: null }); render(); },
     tryOn,
     openShopTab: (tab) => { document.getElementById("sheet")?.remove(); Object.assign(state, { tab: "shop", shopTab: tab, confirmBuy: null, notice: null }); render(); },
@@ -4187,6 +4249,7 @@ function buy(kind, item) {
   const shop = myShop();
   if ((state.user.points || 0) < item.cost) return;
   state.user.points -= item.cost;
+  pointEvent("shop", -item.cost);
   celebrate(0, t(item.name), "✓");
   countUp(-item.cost);
   saveShop({ ...shop, owned: [...shop.owned, `${kind}:${item.id}`], [kind]: item.id, ...(kind === "theme" || kind === "bg" ? { concept: "basic" } : {}) });

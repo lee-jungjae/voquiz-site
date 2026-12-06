@@ -169,6 +169,18 @@ export async function leagueSettle() {
   if (!res.ok || !data || !Number.isInteger(data.tier)) throw new ApiError(data?.error || "request_failed", res.status);
   return data;
 }
+// The points, kept by the server (0030_points_ledger.sql): sends what happened
+// ([{ id, kind, amount, league }]; an empty list only asks) and answers where I stand:
+// { row: true, points, week_start, week_points, points_today }, { row: false } without a row on the
+// rankings, or null when the database does not have the function yet.
+export async function pointEvents(events = []) {
+  try {
+    return (await authed("/rest/v1/rpc/point_events", { method: "POST", body: { p_events: events } })) || null;
+  } catch (err) {
+    if (err?.status === 404 || err?.code === "PGRST202") return null;
+    throw err;
+  }
+}
 // What the server has counted for me (0028_server_counts.sql): { learned_total, learned, found,
 // words, tier, top_tier, friends, duel_wins } or null before that file is run.
 export async function myState() {

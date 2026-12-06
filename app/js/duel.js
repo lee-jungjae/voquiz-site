@@ -178,14 +178,14 @@ export function initDuel(c) {
         continue;
       }
       if (d.status === "expired") {
-        c.award(FEE, t("받지 않은 대결 환불"));
+        c.award(FEE, t("받지 않은 대결 환불"), false, { kind: "duel_refund", league: false });
         continue;
       }
       const won = reward(d.my_score, d.their_score);
       const label = d.my_score > d.their_score ? t("대결 승리") : d.my_score === d.their_score ? t("대결 무승부") : t("대결 참가");
-      if (won) c.award(won, `${label} · ${who(d.other)}`, !quiet && d.my_score > d.their_score);
+      if (won) c.award(won, `${label} · ${who(d.other)}`, !quiet && d.my_score > d.their_score, { kind: "duel" });
       // The lion's special power: a little more for every win while it is the character in use.
-      if (d.my_score > d.their_score && c.winBonus()) c.award(c.winBonus(), t("사자왕 보너스"));
+      if (d.my_score > d.their_score && c.winBonus()) c.award(c.winBonus(), t("사자왕 보너스"), false, { kind: "duel_bonus" });
       if (!quiet) (state.duelNews ||= []).unshift(d.id);
     }
   }
@@ -457,7 +457,7 @@ export function initDuel(c) {
   function begin() {
     const d = state.duel;
     d.fee = Math.min(FEE, state.user.points || 0);
-    c.award(-d.fee, t("대결에 사용"));
+    c.award(-d.fee, t("대결에 사용"), false, { kind: "duel_fee" });
     c.sfx.go();
     Object.assign(d, { mode: "play", startedAt: Date.now(), endsAt: Date.now() + d.ms });
     clearInterval(ticker);
@@ -587,7 +587,7 @@ export function initDuel(c) {
       console.error(err);
       if (err?.status === 401) { state.duel = null; await c.fail(err); return c.render(); }
       d.error = ERRORS()[err?.code] || t("문제가 생겼어요. 잠시 후 다시 시도해 주세요.");
-      if (d.fee) c.award(d.fee, t("대결 취소 환불"));
+      if (d.fee) c.award(d.fee, t("대결 취소 환불"), false, { kind: "duel_refund", league: false });
       d.mode = "result";
     }
     c.render();
@@ -599,7 +599,7 @@ export function initDuel(c) {
     if (!d || d.mode !== "play" || d.answering) return;
     clearInterval(ticker);
     state.duel = null;
-    if (d.fee) c.award(d.fee, t("대결 취소 환불"));
+    if (d.fee) c.award(d.fee, t("대결 취소 환불"), false, { kind: "duel_refund", league: false });
     c.toastText(t("도전을 그만뒀어요. 도전장은 보내지 않았어요."));
     c.render();
   }

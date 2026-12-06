@@ -4,9 +4,9 @@
 // file is what is done with them and how it is shown. Everything is kept with the account:
 // `level` { xp, got }, `bag` { tickets: { basic, gold } }, `hearts` { n, all }, and in `shop`: what
 // is owned ("wear:glasses", "skin:rabbit-moon", "concept:space"), `wear` { slot: id }, `skin` { character: id }.
-import { CONCEPTS, WEARS, SLOTS, wearById, SKINS, skinKey, skinName, MACHINES, MACHINE_KINDS, HEARTS_FOR_DRAW, wearCost, wearSpecial, LEVEL_MAX, needFor, levelFor, levelGift } from "./goods.js?v=0.1.31-tpmnfa";
-import { lookOf } from "./characters.js?v=0.1.31-tpmnfa";
-import { art, gloss, scenic, deeper, twinkleArt } from "./art.js?v=0.1.31-tpmnfa"; // eslint-disable-line no-unused-vars
+import { CONCEPTS, WEARS, SLOTS, wearById, SKINS, skinKey, skinName, MACHINES, MACHINE_KINDS, HEARTS_FOR_DRAW, wearCost, wearSpecial, LEVEL_MAX, needFor, levelFor, levelGift } from "./goods.js?v=0.1.31-tpmo61";
+import { lookOf } from "./characters.js?v=0.1.31-tpmo61";
+import { art, gloss, scenic, deeper, twinkleArt } from "./art.js?v=0.1.31-tpmo61"; // eslint-disable-line no-unused-vars
 
 const TWICE_POINTS = 100; // a present the student already has turns into points
 
@@ -89,7 +89,7 @@ export function initGrow(c) {
   function grant(gifts, quiet) {
     const got = [];
     const fresh = [];
-    const pay = (n) => { if (quiet) state.user.points = (state.user.points || 0) + n; else c.award(n, t("선물"), false, { league: false }); };
+    const pay = (n) => { if (quiet) { state.user.points = (state.user.points || 0) + n; c.pointEvent?.("gift", n, false); } else c.award(n, t("선물"), false, { league: false, kind: "gift" }); };
     for (const g of gifts) {
       if (g.points) { pay(g.points); got.push(g); }
       else if (g.ticket) { setTickets({ ...tickets(), [g.ticket]: tickets()[g.ticket] + (g.n || 1) }); got.push(g); }
