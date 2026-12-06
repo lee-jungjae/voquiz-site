@@ -1,36 +1,37 @@
-import { api, DEMO } from "./api.js?v=0.1.31-tpmo61";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.31-tpmo61";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.31-tpmo61";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.31-tpmo61";
-import { cleanEntry } from "./clean.js?v=0.1.31-tpmo61";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.31-tpmo61";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.31-tpmo61";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.31-tpmo61";
-import { initGrow } from "./grow.js?v=0.1.31-tpmo61";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.31-tpmo61";
-import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.31-tpmo61";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.31-tpmo61";
+import { api, DEMO } from "./api.js?v=0.1.31-tpmwvo";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.31-tpmwvo";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.31-tpmwvo";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.31-tpmwvo";
+import { cleanEntry } from "./clean.js?v=0.1.31-tpmwvo";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.31-tpmwvo";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.31-tpmwvo";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.31-tpmwvo";
+import { initGrow } from "./grow.js?v=0.1.31-tpmwvo";
+import { initBond } from "./bond.js?v=0.1.31-tpmwvo";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.31-tpmwvo";
+import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.31-tpmwvo";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.31-tpmwvo";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.31-tpmo61";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.31-tpmo61";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.31-tpmo61";
-import { initDesktop } from "./desktop.js?v=0.1.31-tpmo61";
-import { clockNow } from "./clock.js?v=0.1.31-tpmo61";
-import { BANDS, bandOf } from "./levels.js?v=0.1.31-tpmo61";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.31-tpmo61";
-import { initDuel } from "./duel.js?v=0.1.31-tpmo61";
-import { initFriends } from "./friends.js?v=0.1.31-tpmo61";
-import { MOTTOS } from "./mottos.js?v=0.1.31-tpmo61";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.31-tpmo61";
-import { SIGNATURES } from "./signatures.js?v=0.1.31-tpmo61";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.31-tpmo61";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.31-tpmo61";
-import { tuning, setTuning } from "./tuning.js?v=0.1.31-tpmo61";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.31-tpmo61";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.31-tpmo61";
-import { refreshWords } from "./words-remote.js?v=0.1.31-tpmo61";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.31-tpmo61";
+import { film } from "./film.js?v=0.1.31-tpmwvo";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.31-tpmwvo";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.31-tpmwvo";
+import { initDesktop } from "./desktop.js?v=0.1.31-tpmwvo";
+import { clockNow } from "./clock.js?v=0.1.31-tpmwvo";
+import { BANDS, bandOf } from "./levels.js?v=0.1.31-tpmwvo";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.31-tpmwvo";
+import { initDuel } from "./duel.js?v=0.1.31-tpmwvo";
+import { initFriends } from "./friends.js?v=0.1.31-tpmwvo";
+import { MOTTOS } from "./mottos.js?v=0.1.31-tpmwvo";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.31-tpmwvo";
+import { SIGNATURES } from "./signatures.js?v=0.1.31-tpmwvo";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.31-tpmwvo";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.31-tpmwvo";
+import { tuning, setTuning } from "./tuning.js?v=0.1.31-tpmwvo";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.31-tpmwvo";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.31-tpmwvo";
+import { refreshWords } from "./words-remote.js?v=0.1.31-tpmwvo";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.31-tpmwvo";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -152,6 +153,7 @@ async function loadWords() {
   if (state.user?.grade) introOnce();
   try {
     state.words = (await api.listWords()).map((word) => ({ ...word, content: cleanEntry(word.content) }));
+    state.wordsIn = true; // the first steps wait for this: "look a word up" is not said to someone whose words are on their way
   } catch (err) {
     await fail(err);
   }
@@ -264,6 +266,7 @@ function openDailyGift() {
       sfx.chirp(myShop().character);
       setTimeout(() => {
         award(prize, t("오늘의 선물"), false, { kind: "daily" });
+        bond().gain("gift");
         if (!extra) {
           if (run % 7 === 0) grow().give([{ ticket: "gold", n: 1 }]); // the seventh day in a row: a golden ticket
           else if (run % 7 === 3) { grow().give([{ ticket: "basic", n: 1 }]); setTimeout(() => toastText(t("연속 3일! 캡슐을 받았어요.")), 1500); } // the third day: a capsule ticket
@@ -553,9 +556,33 @@ async function loadLevels(rows) {
   const who = (rows || []).filter((r) => r && r.nickname && !r.bot && !r.me && !(state.levels ||= new Map()).has(levelKey(r))).map((r) => ({ nickname: r.nickname, tag: r.tag }));
   if (!who.length) return;
   try {
-    for (const row of await api.levelsOf(who.slice(0, 300))) state.levels.set(levelKey(row), row.level);
+    for (const row of await api.levelsOf(who.slice(0, 300))) {
+      state.levels.set(levelKey(row), row.level);
+      if (row.look) (state.looks ||= new Map()).set(levelKey(row), row.look); // how they dressed their character (0032_looks_shown.sql)
+    }
     render();
   } catch (err) { console.error(err); }
+}
+// Another student's character as they dressed it. Only while it is still the character their row
+// names (an older version of the app changes the character without the look); else the plain one.
+function lookFor(row) {
+  if (row.me) return myLook();
+  const look = !row.bot && state.looks?.get(levelKey(row));
+  return look && baseOf(look) === row.character ? look.split("~").slice(0, 3).join("~").replace(/~+$/, "") : row.character || "bubble";
+}
+// A small picture of a student's character: the character in its round, with room about it for the hearts it has earned.
+// The tile itself shows the stage too (a rim, sparkles), so a higher one is seen at a glance in a list.
+const avatar = (row) => { const k = heartKindFor(row); return h("span", { class: `ava-wrap${k >= 0 ? ` love-k${k}` : ""}`, "aria-hidden": "true" }, h("span", { class: "ava" }, portrait(lookFor(row))), bond().miniHearts(k)); };
+// A friend's (the list of friends has no character of its own: it is known from the look they published, 0032).
+function friendFace(other) {
+  const look = state.looks?.get(levelKey(other));
+  return look ? avatar({ ...other, character: baseOf(look) }) : null;
+}
+// The hearts another student's character has earned (the fourth part of their look), or my own.
+function heartKindFor(row) {
+  if (row.me) return bond().myKind();
+  const look = !row.bot && state.looks?.get(levelKey(row));
+  return look && baseOf(look) === row.character ? bond().kindIn(look) : -1;
 }
 function levelMini(who) {
   if (!who || who.bot) return null;
@@ -571,6 +598,7 @@ function rankRow(totals) {
     grade: state.user.grade || null, best_streak: state.user.challenge?.best || 0,
     week_start: weekKey(), tier: myTier(), character: myShop().character, motto: state.user.motto || "",
     level: grow().level(),
+    ...(myLook().length <= 200 ? { look: bond().lookWithLove(myLook()) } : {}), // the character as it is dressed, and the hearts it has earned: others see them on the rankings
   };
 }
 function publishRank() {
@@ -740,6 +768,7 @@ function pickAnswer(button, option) {
 function startQuiz() {
   const cards = buildQuizSet(state.words, state.scope, clockNow(), tuning("quiz").max);
   if (!cards.length) return;
+  keepGuide();
   const fee = quizFee(cards.length);
   award(-fee, t("퀴즈에 사용"), false, { kind: "quiz_fee" });
   state.user.quizStarts = quizStarts() + 1;
@@ -768,7 +797,7 @@ function submitAnswer(typed, picked) {
   quiz.pickedWord = picked && picked !== word ? picked : null;
   // A second go at the words just missed: practice only. No points, and the words stay as they are.
   if (quiz.retry) {
-    Object.assign(quiz, { phase: "result", typed: typed.trim(), correct, perfect: false, earned: 0, recheck: false });
+    Object.assign(quiz, { phase: "result", typed: String(typed || "").trim(), correct, perfect: false, earned: 0, recheck: false });
     quiz.results.push({ word, correct });
     state.focus = "next";
     if (!sounded) answerSound(correct, quizRun(quiz));
@@ -801,7 +830,9 @@ function submitAnswer(typed, picked) {
   if (learned) { earned += LEARN_POINTS; quiz.earned += LEARN_POINTS; }
   if (last) {
     const firstEver = !(state.user.plays || []).some((play) => play.k === "q");
+    markGuide("q"); // the other games open, and the shop has a present
     recordPlay({ k: "q", r: quiz.results.filter((r) => r.correct).length, n: quiz.results.length, p: quiz.earned - quiz.fee });
+    bond().count("quiz"); bond().gain("quiz");
     setTimeout(() => quizGifts(firstEver), 2600);
     setTimeout(() => loadHomeLeague(true), 4000); // the points just won may have moved my place
   }
@@ -812,7 +843,7 @@ function submitAnswer(typed, picked) {
   if (correct) startAutoNext();
   else state.quiz.auto = false;
   patchWord(word, patch);
-  if (learned) { checkWeekly(); grow().learnedOne(); }
+  if (learned) { checkWeekly(); grow().learnedOne(); bond().gain("learn"); }
 }
 
 // What finishing a quiz brings besides points: the very first one a capsule ticket, and the first
@@ -1056,6 +1087,7 @@ function dailyWordBonus(word) {
   if (![word?.term_norm, word?.headword, word?.counterpart].some((x) => String(x || "").toLowerCase() === today)) return;
   state.user.search = { day: keepDay(state.user.search?.day), points: searchPointsToday(), bonus: searchBonusToday(), log: searchLogToday(), dws: searchToday().dws || 0, dw: true, dwWord: today };
   setTimeout(() => award(DAILY_WORD_POINTS, t("오늘의 단어 보너스"), true, { kind: "daily_word" }), 2300);
+  bond().count("dw");
 }
 // Not to the student's liking (or known already): the next word of the field.
 function passDailyWord() {
@@ -1105,6 +1137,7 @@ function awardSearch(word) {
   const reached = total >= SEARCH_DAILY_MAX;
   const halfway = sofar < SEARCH_DAILY_MAX / 2 && total >= SEARCH_DAILY_MAX / 2;
   award(add, reached ? t("오늘 검색 포인트 달성!") : halfway ? t("벌써 절반!") : t("검색 포인트"), reached || halfway, { kind: "search" });
+  bond().gain("search");
   if (bonus) setTimeout(() => award(bonus, t("황금 햇살 보너스"), false, { kind: "search_bonus" }), reached || halfway ? 2200 : 350);
   if (reached) setTimeout(happyMoment, 2600);
 }
@@ -1260,6 +1293,7 @@ function checkWeekly() {
   }
   const run = state.user.weekly?.claimed === lastWeekKey() ? (state.user.weekly.run || 1) + 1 : 1;
   saveWeekly({ claimed: weekKey(), run });
+  bond().count("goals"); bond().gain("goal");
   setTimeout(() => award(bonus - (halfPaid ? early : 0), t("주간 목표 달성!"), true, { kind: "week_goal" }), 1500);
   if (run >= GOAL_RUN && !myShop().owned.includes("bg:sunrise")) setTimeout(earnSunrise, 4400);
 }
@@ -2285,6 +2319,8 @@ function webQuiet() {
   return h("div", { class: "web-quiet" },
     duel().banner(),
     friends().banner(),
+    !WIDE() && homeGuide(), // on the wide screen the yard's character says it (syncYard: guide)
+    bond().newCard(),
     limitReached() && h("p", { class: "small muted" }, t("오늘 검색 {n}개를 모두 썼어요. 이미 찾은 단어는 단어장에서 볼 수 있어요.", { n: FREE_SEARCHES })),
     recent.length > 0 && h("div", { class: "chips center recent" }, recent.map((w) => h("button", { class: "chip", onclick: () => open(w) }, w.headword))));
 }
@@ -2327,7 +2363,7 @@ function yardSheet() {
 }
 // Where the app draws the student's own character (a result, the start of a duel, a celebration):
 // the one in the yard goes there instead of standing below as a second one (yard.js, the stage).
-const OWN_ART = ".feedback .art .mascot, .score-art .mascot, .versus .side.me .face .mascot, .lane.me .runner .mascot, .league-join-art .mascot, .celebrate .mascot";
+const OWN_ART = ".feedback .art .mascot, .score-art .mascot, .versus .side.me .face .mascot, .lane.me .runner .mascot, .league-join-art .mascot, .celebrate .mascot, .talk-who .mascot, .qz-art.own .mascot:first-child";
 const syncStage = () => stageYard(WIDE() ? document.querySelector(OWN_ART) : null);
 // Catching a visitor: a few points, CATCH_DAILY times a day on this computer.
 let CATCH_MOST = 5, CATCH_DAILY = 10; const CATCH_KEY = "wb_catch"; // a catch is worth 1 to CATCH_MOST points, by chance
@@ -2428,14 +2464,19 @@ function syncYard() {
     visitors: () => (playing() || document.getElementById("sheet") || catchesToday() >= CATCH_DAILY ? [] : yardCast.rest),
     onCatch: catchVisitor,
     stay: state.tab === "shop" ? "right" : null, // the shop is looked at tile by tile: nobody stands on it
+    // The first steps (homeGuide): on the wide screen the bubble stands over the yard's character, which keeps to one side.
+    guide: webHome() && !state.busy ? homeGuide() : null, guideKey: `${guideStep()}|${getLang()}|${displayName()}`,
     eager: webHome(), // on the first screen the character is the one who says what to do next: it speaks up sooner and more often
     // The column of the screen (what is read and pressed): the characters stand beside it.
     clear: () => {
       const boxes = [...document.querySelectorAll(".dk > main > *")].filter((el) => !el.matches(".dk-back, .fx-hurry") && el.offsetWidth > 0).map((el) => el.getBoundingClientRect());
       return boxes.length ? { left: Math.min(...boxes.map((b) => b.left)), right: Math.max(...boxes.map((b) => b.right)) } : null;
     },
+    love: bond().yardLove(), // the hearts round the lead and its number
+    line: (id, kind) => bond().dropLine(baseOf(id), kind), // picked up and put down
     onTap: (id, isLead) => {
       sfx.chirp(id);
+      if (isLead) bond().gain("tap");
       if (isLead && gift()) { (giftWaiting() ? openDailyGift : takeSantaGift)(); return ""; } // the present it holds
       return nextNudge(true);
     },
@@ -2443,30 +2484,122 @@ function syncYard() {
   syncStage();
 }
 
+// ---------- the first steps: the student's character says what to do next ----------
+// A newcomer is led once round the app: look a word up, play the first quiz (the word-list quiz;
+// the other games open after it), visit the shop, where one thing is a present. Every line is the
+// character's speech bubble. Its × switches it off for now only: until the step is done it is said
+// again at the next visit. Kept with the account, `guide`: { q: the first quiz played, v: the shop
+// visited after it, f: the present taken, s: the streak game tried, d: a duel tried, old: 1 for an
+// account that had played before any of this existed (it is not led, and gets no present) }.
+function guideKept() {
+  if (state.user?.guide) return state.user.guide;
+  const u = state.user || {};
+  const old = Boolean((u.plays || []).length || u.level?.xp || u.challenge?.best || u.firstQuizGift);
+  return old ? { old: 1, q: 1, v: 1, f: 1, s: 1, d: 1 } : {};
+}
+const guideDone = (key) => Boolean(guideKept()[key]);
+function markGuide(key) {
+  if (!state.user || guideDone(key)) return;
+  state.user.guide = { ...guideKept(), [key]: 1 };
+  api.saveProfile({ guide: state.user.guide }).catch(console.error);
+}
+// Written down once for every account, so that what is played from now on does not make a newcomer look like an old hand.
+function keepGuide() {
+  if (!state.user || state.user.guide) return;
+  state.user.guide = { ...guideKept(), n: 1 };
+  api.saveProfile({ guide: state.user.guide }).catch(console.error);
+}
+function guideStep() {
+  if (!state.user?.grade) return null;
+  const g = guideKept();
+  if (!g.q) return state.words.length > 0 ? "quiz" : state.wordsIn ? "search" : null;
+  return g.v ? null : "shop";
+}
+const guideOff = (key) => Boolean(state.guideOff?.[key]);
+const guideHush = (key) => { (state.guideOff ||= {})[key] = true; render(); };
+// One thing in the shop is a present, once: after the first quiz, until it is taken.
+const freeGift = () => guideDone("q") && !guideDone("f");
+// The speech bubble. gold: only for the present. who: the character stands beside it (where no character is on the screen already).
+const talk = (o) => say(o);
+function say({ hi, text, go, act, off, gold, who }) {
+  const bubble = h("div", { class: `talk${gold ? " gold" : ""}${go ? "" : " plain"}` },
+    h("span", { class: "talk-text" }, hi && h("b", null, hi), text),
+    go && h("button", { class: "talk-go", onclick: act }, go),
+    h("button", { class: "talk-off", "aria-label": t("말 끄기"), title: t("말 끄기"), onclick: off }, "×"));
+  return who ? h("div", { class: "talk-row" }, h("span", { class: "talk-who", "aria-hidden": "true" }, portrait(myLook())), bubble) : bubble;
+}
+// On the home screen the bubble takes the greeting's place (it greets by name itself); switched off, the greeting is back.
+function homeGuide() {
+  const step = guideStep();
+  if (!step || guideOff(step) || limitReached()) return null;
+  const name = displayName(), off = () => guideHush(step);
+  if (step === "search") return talk({
+    hi: t("안녕, {name}!", { name }), text: t("만나서 반가워. 궁금한 단어를\n검색창에서 찾아봐."), go: t("단어 찾으러 가기"), off,
+    act: () => {
+      off();
+      document.querySelector("main")?.scrollTo?.({ top: 0, behavior: "smooth" });
+      const box = document.getElementById("q");
+      if (!box) return;
+      box.focus();
+      box.closest("form")?.classList.add("called");
+      setTimeout(() => document.getElementById("q")?.closest("form")?.classList.remove("called"), 2400);
+    },
+  });
+  if (step === "quiz") return talk({
+    hi: t("{name}, 첫 단어를 찾았네!", { name }), text: t("퀴즈로 진짜 내 단어로 만들자."), go: t("퀴즈 풀기"), off,
+    act: () => { Object.assign(state, { tab: "quiz", quizMode: "review", entry: null, notice: null }); render(); },
+  });
+  return talk({
+    hi: t("{name}, 첫 퀴즈 성공!", { name }), text: t("상점에 선물을 준비했어.\n하나를 무료로 골라 봐."), go: t("상점 가기"), off,
+    act: () => { if (state.tab !== "shop") openShop(); },
+  });
+}
+// The quiz page: until the first quiz is played, only the word-list quiz opens.
+const gameLocked = (id) => id !== "review" && !guideDone("q");
+// What my character says on a game's card, the first time it is seen: [title, text] or null.
+function gameTip(id) {
+  const g = guideKept();
+  if (g.old || guideOff(`tip-${id}`)) return null;
+  if (id === "review") return g.q ? null : [t("여기가 퀴즈야!"), quizFree() ? t("방금 찾은 단어로 첫 퀴즈를 풀어 보자. 지금은 포인트를 쓰지 않아.") : t("방금 찾은 단어로 첫 퀴즈를 풀어 보자.")];
+  if (!g.q) return null;
+  if (id === "streak") return g.s ? null : [t("연속 도전!"), t("틀릴 때까지 계속 나와. 몇 개까지 이어서 맞히는지 내 기록에 도전해 봐.")];
+  return g.d ? null : [t("대결!"), t("친구와 같은 문제로 겨뤄. 더 많이 맞힌 쪽이 포인트를 가져가.")];
+}
+
+// The hearts of the bond rise round the character itself (they go where it walks).
+function withHearts(stage) {
+  const hearts = bond().hearts(), tag = bond().numberTag(); // the number: at its feet, as in the yard of the wide screen
+  const face = stage.querySelector(".mascot");
+  if (hearts) face?.append(hearts);
+  if (tag) face?.append(tag);
+  return stage;
+}
 function searchHome() {
   if (WIDE()) return webQuiet();
   const RECENT = 6;
   const recent = state.words.slice(0, RECENT);
   const open = (w) => { Object.assign(state, { entry: w, notice: null }); render(); };
+  const guide = homeGuide();
   return h("div", { class: "empty" },
     duel().banner(),
     friends().banner(),
-    h("p", { class: "hello" }, greeting()),
+    guide || h("p", { class: "hello" }, greeting()),
     limitReached()
       ? [h("p", { class: "small" }, t("오늘 검색 {n}개를 모두 썼어요. 이미 찾은 단어는 단어장에서 볼 수 있어요.", { n: FREE_SEARCHES })),
          h("p", { class: "small" }, h("button", { class: "link", onclick: () => { state.plusOpen = true; openSettings(); } }, t("플러스로 전환하면 무제한으로 찾을 수 있어요")))]
-      : [h("p", { class: "small" }, t("한국어나 영어 단어를 찾아보세요.")),
+      : guide ? null : [h("p", { class: "small" }, t("한국어나 영어 단어를 찾아보세요.")),
          !WEB && h("p", { class: "small" }, t("웹페이지에서 단어를 선택해 우클릭해도 돼요."))],
-    mascot({
-      character: myLook(), t, onTap: () => { sfx.chirp(myShop().character); state.petted = true; document.querySelectorAll(".dress-go").forEach((el) => el.classList.add("show")); return petTap(); },
+    withHearts(mascot({
+      character: myLook(), t, onTap: () => { sfx.chirp(myShop().character); bond().gain("tap"); bond().peek(); state.petted = true; document.querySelectorAll(".dress-go").forEach((el) => el.classList.add("show")); return petTap(); },
       signature: isPlus() ? { pops: SIGNATURES[myShop().character] || ["✦", "♥", "★"], line: CHARACTER_LINES[myShop().character]?.[["ko", "en", "zh"].indexOf(getLang())] || "" } : null,
       gift: giftWaiting() || santaWaiting(), onGift: () => (giftWaiting() ? openDailyGift() : takeSantaGift()),
       resting: limitReached() ? t("오늘은 여기까지! 내일 또 만나요") : null,
-      greet: quotaLine(), onGreet: () => { state.quotaSaid = quotaKey(); }, // marked as said only once it has spoken
-    }),
+      greet: guide ? null : quotaLine(), onGreet: () => { state.quotaSaid = quotaKey(); }, // marked as said only once it has spoken
+    })),
     // Shown faintly once the character has been tapped (the tap itself does what it always did).
     petOffer() && h("button", { class: `link small dress-go gift-go${state.petted ? " show" : ""}`, onclick: petOffer().act }, petOffer().label),
     h("button", { class: `link small dress-go${state.petted ? " show" : ""}`, onclick: () => grow().openWardrobe() }, t("내 캐릭터 꾸미기")),
+    bond().newCard(),
     recent.length > 0
       ? [h("div", { class: "hint" }, t("최근 찾은 단어")),
          h("div", { class: "chips center recent" }, recent.map((w) => h("button", { class: "chip", onclick: () => open(w) }, w.headword))),
@@ -2516,7 +2649,7 @@ const topSearch = () => WIDE() && !webHome(); // the word box is in the top bar
 function searchView() {
   const home = webHome();
   return [
-    home && h("p", { class: "dk-hello" }, greeting()),
+    home && !homeGuide() && h("p", { class: "dk-hello" }, greeting()), // the first steps: the character's bubble greets by name instead
     !topSearch() && searchForm(),
     !WIDE() && !state.busy && !state.entry && !state.notice && dailyWordCard(), // right under the word box: it is a word to look up
     home ? webActions() : !WIDE() && !state.entry && !state.busy && dailyGoal(), // not over a result: the meaning comes first
@@ -2795,6 +2928,7 @@ function challengeCard() {
 
 function startChallenge() {
   if (triesLeft() === 0) return;
+  markGuide("s");
   const grade = Math.min(12, Math.max(3, state.user.grade));
   state.user.challenge = { best: bestStreak(), day: keepDay(state.user.challenge?.day), tries: triesUsed() + 1 };
   api.saveProfile({ challenge: state.user.challenge }).catch(console.error); // at once, so that closing the panel does not give the run back
@@ -2969,6 +3103,7 @@ function finishChallenge(clearedAll) {
   c.clearedAll = clearedAll;
   c.record = c.streak > bestStreak();
   recordPlay({ k: "s", n: c.streak, p: c.earned, rec: c.record ? 1 : 0 });
+  if (c.streak > 0) bond().gain("streak");
   if (c.record) {
     state.user.challenge = { ...state.user.challenge, best: c.streak };
     celebrate(0, t("새 최고 기록!"), String(c.streak));
@@ -3082,7 +3217,6 @@ async function openRankings() {
 // which cannot be compared with a week: then the student is shown among the characters only.
 // ----- tiers: up, down or the same, once a week -----
 // Presents when a week of the league is settled (tuning.js, "league").
-const promotionPrize = () => tuning("league").promotion;
 const MEDAL_WORDS = 5;
 const medalPrize = (rank) => (rank >= 1 && rank <= 3 ? tuning("league").medals[rank - 1] || 0 : 0);
 // Paper falling over a result worth celebrating.
@@ -3146,10 +3280,15 @@ function showLeagueWeek({ done, tier, next, result, rank }) {
   // A medal's present is for a week of study: at least MEDAL_WORDS words learned in it.
   const from = new Date(`${done.week}T00:00:00+09:00`).getTime(), learnedThen = state.words.filter((w) => w.mastered_at && new Date(w.mastered_at).getTime() >= from && new Date(w.mastered_at).getTime() < from + 7 * 86400000).length;
   const medalGift = done.earned > 0 && learnedThen >= MEDAL_WORDS ? medalPrize(rank) : 0;
-  const upGift = result === "up" ? promotionPrize() : 0;
+  const upGift = result === "up" ? bond().upPoints(next) : 0;
+  // Besides the points: what the first arrival in a league gives, and the last league's golden capsule for its first three.
+  const firstGift = result === "up" ? bond().leagueArrive(next) : "";
+  const starGift = medalGift > 0 && tier === TIERS.length - 1 ? bond().starMedal() : "";
   const gifts = [
     upGift > 0 && t("승급 선물 +{p}포인트", { p: upGift }),
+    firstGift,
     medalGift > 0 && t("{r}등 메달 선물 +{p}포인트", { r: rank, p: medalGift }),
+    starGift,
   ].filter(Boolean).join(" · ");
   const tierArt = medalGift > 0 || (rank >= 1 && rank <= 3 && done.earned > 0) ? h("span", { class: "sheet-medal" }, medal(rank), art(TIERS[next].icon)) : art(TIERS[next].icon);
   const celebrateWeek = () => {
@@ -3450,11 +3589,12 @@ function leagueInfoView() {
         h("b", null, tierName(tier)),
         h("span", null, `${date(from)} ~ ${date(to)}`),
         h("span", null, left <= 1 ? t("오늘 밤에 끝나고, 내일 새 리그가 시작돼요.") : t("{n}일 남았어요. 다음 월요일에 새 리그가 시작돼요.", { n: left })))),
+    bond().leagueTable(tier),
     h("section", { class: "block" },
       h("h3", null, t("리그는 이렇게 돼요")),
       h("ul", { class: "info-list" },
         rule(art("finish"), t("같은 등급끼리, 매주 새로"), t("같은 등급의 친구들과 겨뤄요. 월요일마다 0점에서 다시 시작해요.")),
-        rule(art("up"), t("{n}등 안에 들면 승급", { n: MOVE }), t("일요일 밤에 {n}등 안에 있으면 다음 주에 한 등급 올라가고, 승급 선물 +{p}포인트를 받아요.", { n: MOVE, p: promotionPrize() })),
+        rule(art("up"), t("{n}등 안에 들면 승급", { n: MOVE }), t("일요일 밤에 {n}등 안에 있으면 다음 주에 한 등급 올라가고, 승급 선물을 받아요.", { n: MOVE })),
         rule(art("gift"), t("1·2·3등 메달 선물"), t("단어를 {n}개 이상 익히고 한 주를 1·2·3등으로 마치면 +{a} · +{b} · +{c}포인트를 선물로 받아요.", { n: MEDAL_WORDS, a: medalPrize(1), b: medalPrize(2), c: medalPrize(3) })),
         rule("⬇️", t("아래 {n}명은 강등", { n: MOVE }), t("순위표의 마지막 {n}명은 한 등급 내려가요. {name}에서는 내려가지 않아요.", { n: MOVE, name: tierName(0) })),
         rule(art("star"), t("이번 주에 모은 포인트로"), t("이번 주에 받은 포인트만 세요. 포인트샵에서 써도 리그 점수는 줄지 않아요.")),
@@ -3536,7 +3676,7 @@ function rankView() {
   // Each row: place, the student's own character, name (with their line under it), score.
   const line = (row) => h("li", { class: `rank-row${row.me ? " me" : ""}${row.rank <= 3 && row.score > 0 ? ` top${row.rank}` : ""}${row.zone ? ` zone-${row.zone}` : ""}` },
     row.rank <= 3 && row.score > 0 ? medal(row.rank) : h("span", { class: "place" }, String(row.rank)),
-    h("span", { class: "ava", "aria-hidden": "true" }, portrait(row.me ? myLook() : row.character || "bubble")),
+    avatar(row),
     h("span", { class: "who" },
       h("span", { class: "who-name" }, levelMini(row), row.bot ? row.nickname : nameOf(row.nickname, row.tag),
         row.me && h("small", null, t("나")), row.bot && h("small", { class: "bot" }, getLang() === "en" ? "character" : t("캐릭터"))),
@@ -3930,7 +4070,7 @@ function duel() {
   return (duelModule ||= initDuel({
     h, t, state, api, render, award, fail, reaction, portrait, myShop, myLook, displayName, nameOf,
     guideHero, guideSteps, guideStat, coin, toastText, locale, sfx,
-    cheer: () => { cheerYard(); if (WIDE()) confetti(16, 0.7); },
+    cheer: () => { cheerYard(); if (WIDE()) confetti(16, 0.7); }, onWin: () => bond().gain("duel"),
     burst: burstChoice, stamp, banner,
     thaw: () => { thaw(); sfx.crack(); },
     miss: () => { if (WIDE()) missFx(); },
@@ -3948,6 +4088,24 @@ function friends() {
     today: todayKey, banner,
     startDuel: (other) => duel().start({ other }),
     addHearts: (n) => grow().addHearts(n), heartBox: () => grow().heartBox(), loadLevels, levelMini,
+    counted: (what) => bond().count(what), face: friendFace,
+  }));
+}
+// Achievements, the league's presents, the bond with a character (bond.js).
+let bondModule = null;
+function bond() {
+  return (bondModule ||= initBond({
+    h, t, state, api, render, sfx, toastText, portrait, myShop, myLook, grow, tierName, kindOf, CHARACTERS: ALL_CHARACTERS, today: todayKey,
+    wearName: (id) => wearById(id)?.name || id,
+    lineOf: (id) => CHARACTER_LINES[id]?.[["ko", "en", "zh"].indexOf(getLang())] || "",
+    // The character as it stands on the screen now: in the yard of the wide screen, on the first screen of a phone.
+    loveHost: () => { const el = WIDE() ? document.querySelector("#yard .walker.lead:not(.held)") : document.querySelector("main .mascot-stage .mascot"); return el && el.style.visibility !== "hidden" ? el : null; },
+    numbers: {
+      words: () => QUESTS.words.now(), learned: () => QUESTS.learned.now(), found: () => QUESTS.found.now(), streak: () => bestStreak(), wins: () => QUESTS.duelWins.now(),
+      friends: () => QUESTS.friends.now(), giftDays: () => QUESTS.giftDays.now(), top: () => keptTop(), goalRun: () => goalRun(),
+      quizzes: () => (state.user.plays || []).filter((play) => play.k === "q").length,
+      characters: () => ALL_CHARACTERS.filter((c) => ownsCharacter(c) || (c.cost === 0 && !c.earn)).length,
+    },
   }));
 }
 // Levels, the capsule machines, what the character wears, hearts (grow.js).
@@ -3956,9 +4114,9 @@ function grow() {
   return (growModule ||= initGrow({
     h, t, state, api, render, award, celebrate, levelUp, toastText, sfx, isLearned, myShop, saveShop, portrait, themeColor,
     CHARACTERS, THEMES, BACKGROUNDS,
-    spend: (n) => { state.user.points -= n; pointEvent("capsule", -n); countUp(-n); }, pointEvent, countUp, publish: () => publishRank(), learnedTotal: () => counted("learned_total"),
+    spend: (n) => { state.user.points -= n; pointEvent("capsule", -n); countUp(-n); }, pointEvent, countUp, freeGift, markGuide, shopRows, ownMark, publish: () => publishRank(), learnedTotal: () => counted("learned_total"),
     openGacha: () => { document.getElementById("sheet")?.remove(); loadQuestStats(); Object.assign(state, { tab: "shop", shopTab: "gacha", confirmBuy: null, notice: null }); render(); },
-    tryOn,
+    tryOn, achView: () => bond().achView(), achSummary: () => bond().achSummary(), achReady: () => bond().readyCount(), counted: (what) => bond().count(what),
     openShopTab: (tab) => { document.getElementById("sheet")?.remove(); Object.assign(state, { tab: "shop", shopTab: tab, confirmBuy: null, notice: null }); render(); },
   }));
 }
@@ -4034,8 +4192,10 @@ function quizGames() {
   const [host1, host2, host3, host4] = quizHosts();
   // Every card is built the same way, so the same kind of thing sits at the same height in all three:
   // who hosts it, its name, two lines about it, one slot (a choice, or what is left today), three numbers, the start.
-  const game = (id, art, name, text, slot, numbers, more, start, steps, extra) => h("section", { class: `qz-game ${id}` },
-    h("div", { class: "qz-art", "aria-hidden": "true" }, art),
+  const game = (id, art, name, text, slot, numbers, more, start, steps, extra) => h("section", { class: `qz-game ${id}${gameLocked(id) ? " locked" : ""}` },
+    gameTip(id) && talk({ hi: gameTip(id)[0], text: gameTip(id)[1], off: () => guideHush(`tip-${id}`) }),
+    // While it explains the game, my own character stands where the game's host does.
+    h("div", { class: `qz-art${gameTip(id) ? " own" : ""}`, "aria-hidden": "true" }, gameTip(id) ? [portrait(myLook()), ...art.slice(1)] : art),
     h("h2", null, name),
     h("p", { class: "qz-text" }, text),
     slot,
@@ -4055,7 +4215,7 @@ function quizGames() {
         // How many are asked, and (when the range holds more than a quiz asks) out of how many.
         [guideStat(t("문제 수"), t("{n}개", { n: quiz.inRange > quiz.cards.length ? `${quiz.cards.length} / ${quiz.inRange}` : quiz.cards.length })), guideStat(t("쓰는 포인트"), [coin(), `-${quizFee(quiz.cards.length)}`], "use"), guideStat(t("다 맞히면 최대"), [coin(), `+${quizMax(quiz.cards.length)}`], "gain")],
         [WIDE() && quiz.custom, quiz.empty ? h("p", { class: "qz-note" }, quiz.empty) : quiz.pile.length > 0 && h("p", { class: "qz-tags" }, h("button", { class: "qz-tag", title: t("복습 단어 보기"), onclick: () => reviewSheet() }, "↻ ", t("복습"), " ", quiz.scope.noReview ? t("제외") : h("b", null, String(quiz.review)), h("i", { "aria-hidden": "true" }, "›")))],
-        h("button", { class: "btn with-cost", disabled: quiz.cards.length === 0, onclick: startQuiz }, t("퀴즈 시작"), quiz.cards.length > 0 && h("span", { class: "cost" }, h("i", { "aria-hidden": "true" }, "P"), quizFree() ? freeLeft() : `-${quizFee(quiz.cards.length)}`)),
+        h("button", { class: `btn with-cost${guideDone("q") ? "" : " called"}`, disabled: quiz.cards.length === 0, onclick: startQuiz }, t("퀴즈 시작"), quiz.cards.length > 0 && h("span", { class: "cost" }, h("i", { "aria-hidden": "true" }, "P"), quizFree() ? freeLeft() : `-${quizFee(quiz.cards.length)}`)),
         QUIZ_STEPS()),
     streak: game("streak", [portrait(host2), h("i", { class: "qz-step s1" }), h("i", { class: "qz-step s2" }), h("i", { class: "qz-step s3" })],
         t("연속 도전"), t("틀릴 때까지 이어져요."),
@@ -4069,7 +4229,7 @@ function quizGames() {
         versus.setup ? h("p", { class: "qz-note" }, versus.setup) : slot(t("보낼 수 있는 도전"), pips(versus.sendsLeft, versus.sendsAll)),
         versus.setup ? null : [guideStat(t("쓰는 포인트"), [coin(), `-${versus.fee}`], "use"), guideStat(t("이기면"), [coin(), `+${versus.win}`], "gain"), guideStat(t("비기면"), [coin(), `+${versus.draw}`], "gain")],
         versus.wait && h("p", { class: "qz-note" }, versus.wait),
-        h("button", { class: "btn", disabled: Boolean(versus.setup) || versus.sendsLeft === 0, onclick: versus.pick }, t("상대 고르기")),
+        h("button", { class: "btn", disabled: Boolean(versus.setup) || versus.sendsLeft === 0, onclick: () => { markGuide("d"); versus.pick(); } }, t("상대 고르기")),
         versus.steps),
     lists: versus.lists,
     records: versus.records || [],
@@ -4100,16 +4260,19 @@ function quizView() {
     // Two ways to play, one at a time so the start screen fits without scrolling.
     const modes = [["review", t("단어장 퀴즈")], ["streak", t("연속 도전")], ["duel", t("대결")]];
     const waiting = duel().badge();
-    const mode = state.quizMode || "review";
-    const choose = (id) => () => { state.quizMode = id; if (id === "duel") state.duelNews = []; render(); };
+    const mode = gameLocked(state.quizMode || "review") ? "review" : state.quizMode || "review";
+    const choose = (id) => () => {
+      if (gameLocked(id)) return toastText(t("단어장 퀴즈부터 해 보자!")); // the first quiz is the word-list quiz
+      state.quizMode = id; if (id === "duel") state.duelNews = []; render();
+    };
     if (WIDE()) return quizHub();
     // A phone (and the extension's panel): one game at a time under the tabs, as the same card. The
     // start button is at the same height in every tab; what was played lately follows below it.
     const games = quizGames();
     return [
       h("div", { class: "segment three", role: "tablist" }, modes.map(([id, label]) =>
-        h("button", { role: "tab", "aria-selected": String(mode === id), onclick: choose(id) },
-          label, id === "duel" && waiting > 0 && h("em", { class: "dot" }, String(waiting))))),
+        h("button", { role: "tab", class: gameLocked(id) ? "locked" : null, "aria-selected": String(mode === id), onclick: choose(id) },
+          label, id === "duel" && waiting > 0 && h("em", { class: "dot" }, String(waiting)), gameLocked(id) && h("i", { class: "lock-i", "aria-hidden": "true" })))),
       h("div", { class: "qz-games one" }, mode === "duel" ? games.duel : mode === "streak" ? games.streak : games.review),
       mode === "duel" && games.lists,
       playsList(games.records, mode === "duel" ? "d" : mode === "streak" ? "s" : "q"),
@@ -4213,7 +4376,7 @@ function tryBar() {
       : h("span", { class: "tagline" }, t("가지고 있어요"))
     : on.kind === "wear" && !wearSpecial(item) ? h("button", { class: "mini buy", disabled: points < wearCost(item), title: points < wearCost(item) ? t("포인트 부족") : null, onclick: () => grow().buyWear(item) },
         h("i", { class: "coin-i", "aria-hidden": "true" }, "P"), `${wearCost(item)} · `, points < wearCost(item) ? t("{n}포인트 더 필요", { n: wearCost(item) - points }) : t("사기"))
-      : !list ? h("span", { class: "tagline earn" }, lock(), t("캡슐 전용"))
+      : !list ? h("span", { class: "tagline earn" }, lock(), item.league ? t("별나라 리그 선물") : t("캡슐 전용"))
       : item.level ? h("span", { class: "tagline earn" }, lock(), t("Lv.{n} 선물", { n: item.level }))
       : item.earn ? h("span", { class: "tagline earn" }, lock(), t("도전 과제"))
         : h("button", { class: "mini buy", disabled: points < item.cost, title: points < item.cost ? t("포인트 부족") : null, onclick: () => buy(on.kind, item) },
@@ -4245,13 +4408,17 @@ function saveShop(shop) {
   render();
 }
 
-function buy(kind, item) {
+function buy(kind, item, gift) {
   const shop = myShop();
-  if ((state.user.points || 0) < item.cost) return;
-  state.user.points -= item.cost;
-  pointEvent("shop", -item.cost);
-  celebrate(0, t(item.name), "✓");
-  countUp(-item.cost);
+  gift = Boolean(gift) && freeGift();
+  if (!gift && (state.user.points || 0) < item.cost) return;
+  if (gift) markGuide("f");
+  else {
+    state.user.points -= item.cost;
+    pointEvent("shop", -item.cost);
+    countUp(-item.cost);
+  }
+  celebrate(0, t(item.name), gift ? t("선물") : "✓");
   saveShop({ ...shop, owned: [...shop.owned, `${kind}:${item.id}`], [kind]: item.id, ...(kind === "theme" || kind === "bg" ? { concept: "basic" } : {}) });
 }
 
@@ -4355,19 +4522,42 @@ function refreshAlerts() {
 }
 
 // One shelf of the shop: theme colours or backgrounds.
-function shelf(kind, heading, items) {
+// What is mine is marked the same way everywhere in the shop: green for what is in use, a light mark for the rest.
+function ownMark(node, using) {
+  node.classList.add("own");
+  if (using) node.classList.add("using");
+  node.prepend(h("span", { class: `own-mark${using ? " using" : ""}` }, using ? t("사용 중") : t("내 것")));
+  return node;
+}
+// The shelves of one tab, by the same rule everywhere: mine in one row that scrolls sideways (what is
+// in use first), then what can be bought from the cheapest up, then what is earned or won.
+// tiles: [{ node, mine, using, cost }]. onlyMine: mine alone, as a full shelf. onAll: what "see all" does.
+function shopRows(tiles, onlyMine, onAll) {
+  const own = tiles.filter((x) => x.mine).sort((a, b) => Number(b.using) - Number(a.using));
+  const sale = tiles.filter((x) => !x.mine && x.cost > 0).sort((a, b) => a.cost - b.cost);
+  const rest = tiles.filter((x) => !x.mine && !(x.cost > 0));
+  const head = (text, n, more) => h("h4", { class: "rows-head" }, text, h("small", null, String(n)), more);
+  const nodes = (list) => list.map((x) => x.node);
+  if (onlyMine) return [head(t("내 것"), own.length), own.length ? h("div", { class: "shelf" }, nodes(own)) : h("p", { class: "small muted" }, t("아직 없어요."))];
+  return [
+    own.length > 0 && [head(t("내 것"), own.length, own.length > 3 && h("button", { class: "link small rows-all", onclick: onAll }, t("모두 보기"), " ›")),
+      h("div", { class: "own-strip" }, nodes(own))],
+    sale.length > 0 && [head(t("살 수 있어요"), sale.length), h("div", { class: "shelf" }, nodes(sale))],
+    rest.length > 0 && [head(t("도전·레벨로 받아요"), rest.length), h("div", { class: "shelf" }, nodes(rest))],
+  ];
+}
+function shelfTiles(kind, items, label) {
   const shop = myShop();
   const points = state.user.points || 0;
-  return [
-    heading && h("h4", null, heading),
-    h("div", { class: "shelf" }, items.map((item) => {
+  return items.map((item) => {
       const key = `${kind}:${item.id}`;
       const owned = (item.cost === 0 && !item.earn) || shop.owned.includes(key);
+      const gift = freeGift() && item.cost > 0; // the newcomer's present: anything that is for sale, once
       // A whole theme takes the place of the colour and the background; choosing one of those again puts the plain theme back.
       const whole = (shop.concept || "basic") !== "basic";
       const active = kind === "concept" ? (shop.concept || "basic") === item.id : shop[kind] === item.id && !(whole && (kind === "theme" || kind === "bg"));
       const action = active
-        ? h("span", { class: "tagline" }, t("사용 중"))
+        ? kind === "character" ? h("button", { class: "mini", onclick: () => grow().openWardrobe() }, t("꾸미기")) : null // the mark on the tile says it is in use
         : owned
           ? h("button", { class: "mini", onclick: () => { if (kind === "character") sfx.chirp(item.id); saveShop({ ...shop, [kind]: item.id, ...(kind === "theme" || kind === "bg" ? { concept: "basic" } : {}) }); } }, t("적용하기"))
           : item.level ? h("span", { class: "tagline earn" }, h("i", { class: "lock-i", "aria-hidden": "true" }), t("Lv.{n} 선물", { n: item.level }))
@@ -4379,14 +4569,14 @@ function shelf(kind, heading, items) {
                 : h("span", { class: "tagline earn" }, h("i", { class: "lock-i", "aria-hidden": "true" }), `${questNow(item)} / ${item.earn.goal}`)
               : h("span", { class: "tagline earn" }, h("i", { class: "lock-i", "aria-hidden": "true" }), `${Math.min(goalRun(), GOAL_RUN)} / ${GOAL_RUN}`)
           : state.confirmBuy === key
-            ? h("button", { class: "mini buy", onclick: () => buy(kind, item) }, t("살까요?"))
+            ? h("button", { class: "mini buy", onclick: () => buy(kind, item, gift) }, gift ? t("무료로 받을까요?") : t("살까요?"))
             : h("button", {
-                class: "mini price", disabled: points < item.cost, title: points < item.cost ? t("포인트 부족") : null,
+                class: `mini price${gift ? " gift" : ""}`, disabled: !gift && points < item.cost, title: !gift && points < item.cost ? t("포인트 부족") : null,
                 onclick: () => { state.confirmBuy = key; render(); },
-              }, h("i", { "aria-hidden": "true" }, "P"), String(item.cost));
+              }, gift ? [h("s", null, String(item.cost)), t("무료")] : [h("i", { "aria-hidden": "true" }, "P"), String(item.cost)]);
       const quest = kind === "character" && item.earn; // an earned character is shown as it is, with what it asks for
       const fresh = isNewItem(kind, item);
-      return h("div", { class: `swatch${active ? " active" : ""}${item.special ? " special" : ""}${kind === "character" ? " sounds" : ""}${quest ? " quest" : ""}${quest && !owned && questDone(item) ? " ready" : ""}${item.earn ? " earned-item" : ""}${trying(kind, item.id) ? " trying" : ""}`,
+      const node = h("div", { class: `swatch${active ? " active" : ""}${item.special ? " special" : ""}${kind === "character" ? " sounds" : ""}${quest ? " quest" : ""}${quest && !owned && questDone(item) ? " ready" : ""}${item.earn ? " earned-item" : ""}${trying(kind, item.id) ? " trying" : ""}`,
         title: active ? null : t("눌러서 미리 보기"),
         onclick: (e) => { if (e.target.closest("button")) return; if (kind === "character") sfx.chirp(item.id); if (!active) tryOn(kind, item.id); } },
         fresh && h("span", { class: "new-mark" }, "NEW"),
@@ -4400,7 +4590,8 @@ function shelf(kind, heading, items) {
           style: kind === "theme" ? `background:${themeColor(item.id)}` : null,
         }),
         kind === "font" && h("div", { class: "preview font-sample", "aria-hidden": "true", style: loadFont(item.id)?.family ? `font-family:${loadFont(item.id).family}, sans-serif` : null }, h("b", null, { en: "Aa Bb", zh: "Aa 你好" }[getLang()] || "Aa 가나"), h("small", null, { en: "word quiz", zh: "word 单词" }[getLang()] || "word 단어")),
-        h("div", { class: "swatch-name" }, t(item.name), kind === "character" && h("small", null, t(item.vibe))),
+        h("div", { class: "swatch-name" }, t(item.name), // A character of mine: a heart and the number after its kind (brief; nothing to press, nothing laid over the picture).
+          kind === "character" ? h("small", null, t(item.vibe), owned && bond().tag(item.id)) : label && h("small", null, label)),
         // An earned character not yet owned shows what to do and how far along it is, instead of its line.
         quest && !owned && h("p", { class: "swatch-line quest-text" }, QUESTS[item.earn.by].text(item.earn.goal)),
         quest && !owned && h("div", { class: "quest-bar", role: "img", "aria-label": `${questNow(item)} / ${item.earn.goal}` }, h("i", { style: `width:${(questNow(item) / item.earn.goal) * 100}%` })),
@@ -4410,8 +4601,10 @@ function shelf(kind, heading, items) {
         kind === "bg" && item.earn && !owned && h("p", { class: "swatch-line quest-text" }, t("주간 목표 {n}주 연속 달성", { n: GOAL_RUN })),
         kind === "bg" && item.earn && !owned && h("div", { class: "quest-bar", role: "img", "aria-label": `${Math.min(goalRun(), GOAL_RUN)} / ${GOAL_RUN}` }, h("i", { style: `width:${(Math.min(goalRun(), GOAL_RUN) / GOAL_RUN) * 100}%` })),
         action);
-    })),
-  ];
+      const mine = owned || active;
+      if (mine) ownMark(node, active);
+      return { node, mine, using: active, cost: item.level || item.earn ? 0 : item.cost || 0 };
+  });
 }
 
 // Every character on one shelf: the ones that are earned come first (they are what the shop
@@ -4435,8 +4628,9 @@ function shopSection() {
   // What a student can do something with comes first: a quest character ready to take, then the ones
   // already owned, then the ones to buy from the cheapest up, and last the quests still to finish.
   const rank = (c) => (ownsCharacter(c) ? 1 : c.earn ? (questDone(c) ? 0 : 4) : c.special ? 3 : 2);
-  const shown = ALL_CHARACTERS.filter((c) => inKind(c, kind)).sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? (a.cost || 0) - (b.cost || 0) : 0));
-  const kinds = [["all", t("전체")], ["quest", t("도전 과제")], ...SHOP_KINDS.map((k) => [k, t(k)]), ["special", t("스페셜")]];
+  const shown = ALL_CHARACTERS.filter((c) => kind === "mine" || inKind(c, kind)).sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? (a.cost || 0) - (b.cost || 0) : 0));
+  const mineOf = (kindOfItem, list) => list.filter((x) => (x.cost === 0 && !x.earn && !x.level) || myShop().owned.includes(`${kindOfItem}:${x.id}`)).length;
+  const kinds = [["mine", t("내 것")], ["all", t("전체")], ["quest", t("도전 과제")], ...SHOP_KINDS.map((k) => [k, t(k)]), ["special", t("스페셜")]];
   // Four tabs: the whole themes, the colours and the backgrounds are three shelves of one tab.
   const tabs = [["gacha", t("캡슐"), null], ["character", t("캐릭터"), CHARACTERS.length], ["wear", t("꾸미기"), WEARS.length], ["concept", t("테마"), CONCEPTS.length + THEMES.length + BACKGROUNDS.length + FONTS.length]];
   if (state.shopTab === "theme" || state.shopTab === "bg") state.shopTab = "concept";
@@ -4444,33 +4638,34 @@ function shopSection() {
   ["theme", "bg"].forEach((id) => tab === "concept" && state.shopViewed?.add(id));
   (state.shopViewed ||= new Set()).add(tab); // looked at now: its NEW marks go when the student moves on
   const whole = conceptById(myShop().concept);
-  const look = ["concept", "theme", "bg", "font"].includes(state.lookKind) ? state.lookKind : "all";
+  const look = ["mine", "concept", "theme", "bg", "font"].includes(state.lookKind) ? state.lookKind : "all";
+  const LOOKS = [["concept", CONCEPTS, t("테마")], ["theme", THEMES, t("색상")], ["bg", BACKGROUNDS, t("배경")], ["font", FONTS, t("글꼴")]];
   // While a whole theme is on, the colour and the background are the theme's own.
   const wholeNote = () => whole.vars && h("p", { class: "small muted whole-note" }, t("지금은 ‘{name}’ 테마를 쓰고 있어요. 여기서 색상이나 배경을 고르면 기본 테마로 돌아가요.", { name: t(whole.name) }));
   return h("section", { class: "shop" },
+    freeGift() && !guideOff("gift") && talk({ gold: true, who: true, hi: t("첫 방문 선물이야!"), text: t("마음에 드는 것 하나를 무료로 가져가. 캐릭터, 꾸미기, 테마 중에서 딱 하나!"), off: () => guideHush("gift") }),
     h("div", { class: "segment many", role: "tablist" }, tabs.map(([id, label, count]) =>
       h("button", { role: "tab", "aria-selected": String(tab === id), onclick: () => { markShopSeen(); Object.assign(state, { shopTab: id, confirmBuy: null }); render(); } },
         label, count != null && h("small", null, String(count)), (id === "gacha" ? grow().canDraw() : id === "concept" ? newCount("concept") + newCount("theme") + newCount("bg") > 0 : newCount(id) > 0) && h("em", { class: "new-dot", title: id === "gacha" ? t("열 수 있는 캡슐이 있어요") : t("새로 나왔어요") }, "N")))),
     tab === "gacha" && grow().gachaBox(),
     tab === "character" && h("div", { class: "chips one-line shop-kinds", role: "group", "aria-label": t("캐릭터 종류") }, kinds.map(([id, label]) =>
       h("button", { class: "chip", "aria-pressed": String(kind === id), onclick: () => { Object.assign(state, { shopKind: id, confirmBuy: null }); render(); } },
-        label, h("small", null, String(ALL_CHARACTERS.filter((c) => inKind(c, id)).length))))),
-    tab === "character" && shelf("character", null, shown),
+        label, h("small", null, String(id === "mine" ? mineOf("character", ALL_CHARACTERS) : ALL_CHARACTERS.filter((c) => inKind(c, id)).length))))),
+    tab === "character" && shopRows(shelfTiles("character", shown), kind === "mine", () => { Object.assign(state, { shopKind: "mine", confirmBuy: null }); render(); }),
     tab === "wear" && grow().wardrobe(),
     // The same chips as the other tabs: everything, or one kind of look at a time.
     tab === "concept" && h("div", { class: "chips one-line shop-kinds", role: "group", "aria-label": t("테마") },
-      [["all", t("전체"), CONCEPTS.length + THEMES.length + BACKGROUNDS.length + FONTS.length], ["concept", t("테마"), CONCEPTS.length], ["theme", t("색상"), THEMES.length], ["bg", t("배경"), BACKGROUNDS.length], ["font", t("글꼴"), FONTS.length]].map(([id, label, count]) =>
+      [["mine", t("내 것"), LOOKS.reduce((n, [id, list]) => n + mineOf(id, list), 0)], ["all", t("전체"), CONCEPTS.length + THEMES.length + BACKGROUNDS.length + FONTS.length], ["concept", t("테마"), CONCEPTS.length], ["theme", t("색상"), THEMES.length], ["bg", t("배경"), BACKGROUNDS.length], ["font", t("글꼴"), FONTS.length]].map(([id, label, count]) =>
         h("button", { class: "chip", "aria-pressed": String(look === id), onclick: () => { Object.assign(state, { lookKind: id, confirmBuy: null }); render(); } }, label, h("small", null, String(count))))),
     tab === "concept" && [
-      (look === "all" || look === "concept") && shelf("concept", look === "all" ? t("테마") : null, CONCEPTS),
-      look !== "concept" && look !== "font" && wholeNote(), // a font keeps the theme
-      (look === "all" || look === "theme") && shelf("theme", look === "all" ? t("색상") : null, THEMES),
-      (look === "all" || look === "bg") && shelf("bg", look === "all" ? t("배경") : null, BACKGROUNDS),
-      (look === "all" || look === "font") && shelf("font", look === "all" ? t("글꼴") : null, FONTS)]);
+      look !== "concept" && look !== "font" && look !== "mine" && wholeNote(), // a font keeps the theme
+      shopRows(LOOKS.filter(([id]) => look === "all" || look === "mine" || look === id).flatMap(([id, list, label]) => shelfTiles(id, list, (look === "all" || look === "mine") && label)),
+        look === "mine", () => { Object.assign(state, { lookKind: "mine", confirmBuy: null }); render(); })]);
 }
 
 // Tapping the score: go to Settings and bring the theme shop into view.
 function shopView() {
+  if (guideDone("q") && !guideDone("v")) markGuide("v"); // the last of the first steps: the shop has been seen
   return [
     h("div", { class: "page-head" },
       h("button", { class: "back", "aria-label": t("뒤로"), title: t("뒤로"), onclick: openShop }, "←"),
@@ -4901,6 +5096,7 @@ function askWeekGoal() {
   if (!state.user?.grade || !state.member || state.update === "force" || presentWaiting() || weekLocked()) return;
   if (state.tab !== "search" || state.entry || state.busy || state.quiz || state.challenge || state.duel) return;
   if (document.getElementById("sheet") || document.querySelector(".celebrate")) return;
+  if (!guideDone("v")) return; // a newcomer is still being led (word, quiz, shop): the goal is asked after that
   const key = `wb_goal_asked_${state.user.id}`;
   if (localStorage.getItem(key) === weekKey()) return;
   localStorage.setItem(key, weekKey());
@@ -5025,6 +5221,7 @@ function render() {
   animateLoading();
   if (WEB) { if (!playing()) comboFx(0); syncYard(); }
   fitLabels();
+  if (state.loveUp?.length && !playing()) setTimeout(() => bond().playUp(), 450);
 }
 
 // One-line labels stay on one line: a label that does not fit gets smaller letters instead of a
@@ -5137,6 +5334,7 @@ if (state.user && state.member === undefined) checkMember().then(() => { if (sta
 }
 freshUser = Promise.resolve(api.refreshUser?.()).then((user) => { if (user && state.user) { state.user = user; render(); } }).catch(() => {});
 freshUser.then(() => publishRank()).then(agreeOnTier);
+freshUser.then(() => { if (state.user?.grade && !DEMO) keepGuide(); });
 if (state.user?.grade && state.member) loadWords().then(() => globalThis.chrome?.storage?.session && takePendingTerm());
 // Newer lists of academic words, when the homepage has them (academic.js). The first screen shows the word of the day.
 refreshAcademic().then((changed) => { if (changed && !state.entry) render(); });

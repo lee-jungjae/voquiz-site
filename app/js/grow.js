@@ -184,7 +184,7 @@ export function initGrow(c) {
   function levelChip() {
     if (!state.user?.grade) return null;
     const lv = level(), next = lv < LEVEL_MAX ? needFor(lv + 1) : null;
-    const gifts = waiting().length;
+    const gifts = waiting().length + (c.achReady?.() || 0);
     const label = next ? `${t("내 레벨")} ${lv} · ${t("단어 {n}개만 더 익히면 다음 레벨", { n: next - xp() })}` : `${t("내 레벨")} ${lv}`;
     return h("button", { class: `lv-chip${gifts ? " has-gift" : ""}`, title: label, "aria-label": label, onclick: () => openLevels() },
       badge(lv, progress(), "", need()), gifts > 0 && h("em", { class: "lv-dot", "aria-hidden": "true" }));
@@ -224,6 +224,11 @@ export function initGrow(c) {
     const at = same ? old?.querySelector(".lv-road")?.scrollTop : null;
     old?.remove();
     const close = () => { el.remove(); c.render(); };
+    // Two tabs: the road of levels, and the achievements (bond.js). The sheet opens on the one last looked at.
+    const tab = c.achView && state.lvTab === "ach" ? "ach" : "road";
+    const tabs = c.achView && h("div", { class: "lv-seg", role: "tablist" }, [["road", t("레벨")], ["ach", t("업적")]].map(([id, name]) =>
+      h("button", { class: tab === id ? "on" : "", role: "tab", "aria-selected": String(tab === id), onclick: () => { if (tab !== id) { state.lvTab = id; openLevels(); } } },
+        name, id === "ach" && c.achReady?.() > 0 && h("i", { class: "lv-seg-dot", "aria-hidden": "true" }))));
     const lv = level(), got = taken(), next = lv < LEVEL_MAX ? needFor(lv + 1) : null;
     const ZONE = 10, LANDS_N = LEVEL_MAX / ZONE;
     const STEP = 104, GATE = 124, PAD = 100;
@@ -299,9 +304,10 @@ export function initGrow(c) {
           h("div", { class: "lv-lvl" }, big, next && h("b", { class: "lv-count", "aria-label": t("단어 {n}개만 더 익히면 다음 레벨", { n: next - xp() }) }, `${xp() - needFor(lv)} / ${next - needFor(lv)}`)),
           h("div", { class: "lv-info" },
             h("b", { class: "lv-cheer" }, state.lvSay),
-            h("p", { class: "small lv-next" }, next ? t("단어 {n}개만 더 익히면 다음 레벨", { n: next - xp() }) : t("최고 레벨!"))),
+            h("p", { class: "small lv-next" }, tab === "ach" ? c.achSummary() : next ? t("단어 {n}개만 더 익히면 다음 레벨", { n: next - xp() }) : t("최고 레벨!"))),
           h("span", { class: "lv-me", "aria-hidden": "true" }, c.portrait(myLook()))),
-        road,
+        tabs,
+        tab === "ach" ? c.achView() : road,
         h("button", { class: "btn wide", onclick: close }, t("닫기"))));
     document.body.append(el);
     // Only what can be seen moves: the road is long, and the pictures far above and below would
@@ -310,6 +316,7 @@ export function initGrow(c) {
       const seen = new IntersectionObserver((all) => { for (const one of all) one.target.classList.toggle("off", !one.isIntersecting); }, { root: road, rootMargin: "80px" });
       for (const one of road.querySelectorAll(".lv-map-in > i:not(.lv-zone), .lv-tag, .lv-stone")) { one.classList.add("off"); seen.observe(one); }
     }
+    if (tab === "ach") { if (at != null) el.querySelector(".lv-road").scrollTop = at; big.querySelector(".lv-ring").setAttribute("stroke-dashoffset", ringDash(progress(), need()).off); big.querySelector(".lv-ring").setAttribute("stroke-dasharray", ringDash(progress(), need()).dash); return; }
     if (at != null) road.scrollTop = at;
     else {   // my stone a little below the middle: the next presents show above, the waiting ones just below
       const goal = () => Math.max(0, yOf(lv) - road.clientHeight * 0.55);
@@ -344,7 +351,7 @@ export function initGrow(c) {
   // The things of a kind that a capsule may hold: null for points and tickets (there are always
   // more of those), otherwise the keys of that kind.
   function keysOf(what) {
-    if (what[0] === "wear") return WEARS.filter((w) => w.rare <= what[1] && !w.level).map((w) => `wear:${w.id}`); // what a level gives is not in the machines
+    if (what[0] === "wear") return WEARS.filter((w) => w.rare <= what[1] && !w.level && !w.league).map((w) => `wear:${w.id}`); // what a level gives is not in the machines
     if (what[0] === "skin") { // skins of the characters the student has come first
       const all = SKINS.filter((x) => x.rare <= what[1] && !x.level);
       const mine = all.filter((x) => hasCharacter(x.of) && !owned(skinKey(x)));
@@ -380,6 +387,7 @@ export function initGrow(c) {
     else if (pay === "ticket") setTickets({ ...tickets(), [kind]: tickets()[kind] - 1 });
     else c.spend(MACHINES[kind].points);
     const prize = roll(kind);
+    c.counted?.("caps");
     const got = grant([prize.twice ? { points: prize.points } : prize], true)[0];
     const twice = Boolean(prize.twice || got.twice);
     document.getElementById("sheet")?.remove();
@@ -452,10 +460,10 @@ export function initGrow(c) {
   // ----- what the character wears (a tab of the shop) -----
   // Bought with points instead of won: it is put on at once.
   function buyWear(w) {
-    const cost = wearCost(w);
-    if (cost == null || owned(`wear:${w.id}`) || (state.user.points || 0) < cost) return; // the special ones are not for sale
-    c.spend(cost);
-    c.celebrate(0, t(w.name), "✓");
+    const cost = wearCost(w), gift = Boolean(c.freeGift?.()) && cost > 0; // the newcomer's present (app.js: freeGift)
+    if (cost == null || owned(`wear:${w.id}`) || (!gift && (state.user.points || 0) < cost)) return; // the special ones are not for sale
+    if (gift) c.markGuide("f"); else c.spend(cost);
+    c.celebrate(0, t(w.name), gift ? t("선물") : "✓");
     c.saveShop({ ...shop(), owned: [...shop().owned, `wear:${w.id}`], wear: { ...wearing(), [w.slot]: w.id } });
   }
   function putOn(w) {
@@ -480,16 +488,16 @@ export function initGrow(c) {
     const me = shop().character;
     const slotName = Object.fromEntries(SLOTS);
     const tile = (active, has, art, name, sub, action, kind, id) => h("div", { class: `swatch wear-tile${kind === "wear" && wearSpecial(wearById(id)) ? " special" : ""}${active ? " active" : ""}${has ? "" : " locked"}${state.tryOn?.kind === kind && state.tryOn.id === id ? " trying" : ""}`,
-      title: active ? null : t("눌러서 미리 보기"), onclick: (e) => { if (!e.target.closest("button") && !active) c.tryOn(kind, id); } }, kind === "wear" && wearSpecial(wearById(id)) && h("span", { class: "ribbon" }, wearById(id).level ? t("레벨 선물") : t("스페셜")),
+      title: active ? null : t("눌러서 미리 보기"), onclick: (e) => { if (!e.target.closest("button") && !active) c.tryOn(kind, id); } }, kind === "wear" && wearSpecial(wearById(id)) && h("span", { class: "ribbon" }, wearById(id).level ? t("레벨 선물") : wearById(id).league ? t("리그 선물") : t("스페셜")),
       kind === "skin" && SKINS.find((x) => skinKey(x) === id)?.level && h("span", { class: "ribbon" }, t("레벨 선물")), art, h("div", { class: "swatch-name" }, name, sub && h("small", null, sub)), action);
-    const lock = (item) => h("span", { class: "tagline earn" }, h("i", { class: "lock-i", "aria-hidden": "true" }), item?.level ? t("Lv.{n} 선물", { n: item.level }) : t("캡슐 전용"));
+    const lock = (item) => h("span", { class: "tagline earn" }, h("i", { class: "lock-i", "aria-hidden": "true" }), item?.level ? t("Lv.{n} 선물", { n: item.level }) : item?.league ? t("별나라 리그 선물") : t("캡슐 전용"));
     const worn = Object.values(wearing()).length > 0 || Boolean(shop().skin?.[me]);
     // Six places on the character, one thing in each: the places are drawn under the character,
     // filled or empty, and a press on one shows the things that go there.
-    const place = SLOTS.some(([id]) => id === state.wearSlot) || state.wearSlot === "skin" ? state.wearSlot : null;
+    const place = SLOTS.some(([id]) => id === state.wearSlot) || state.wearSlot === "skin" || state.wearSlot === "mine" ? state.wearSlot : null;
     const count = SLOTS.filter(([id]) => wearing()[id] && owned(`wear:${wearing()[id]}`)).length;
-    const shown = WEARS.filter((w) => !place || w.slot === place);
-    void shown.length;
+    const shown = place === "skin" ? [] : WEARS.filter((w) => !place || place === "mine" || w.slot === place);
+    const mineCount = WEARS.filter((w) => owned(`wear:${w.id}`)).length + SKINS.filter((x) => owned(skinKey(x))).length;
     return [
       h("div", { class: "wear-stage" },
         h("span", { class: "wear-me-art", "aria-hidden": "true" }, c.portrait(myLook())),
@@ -504,28 +512,33 @@ export function initGrow(c) {
           worn && [" ", h("button", { class: "link small", onclick: () => { const skin = { ...(shop().skin || {}) }; delete skin[me]; c.saveShop({ ...shop(), wear: {}, skin }); } }, t("모두 벗기"))])),
       // One chip for each place (and one for the skins), with how many there are and how many are owned.
       h("div", { class: "chips one-line shop-kinds wear-kinds", role: "group", "aria-label": t("소품 자리") },
-        [[null, t("전체"), WEARS.filter((w) => owned(`wear:${w.id}`)).length + SKINS.filter((x) => owned(skinKey(x))).length, WEARS.length + skinsShown("skin").length],
+        [["mine", t("내 것"), mineCount, null], [null, t("전체"), mineCount, WEARS.length + skinsShown("skin").length],
           ...SLOTS.map(([id, name]) => [id, t(name), WEARS.filter((w) => w.slot === id && owned(`wear:${w.id}`)).length, WEARS.filter((w) => w.slot === id).length]),
           ["skin", t("스킨"), SKINS.filter((x) => owned(skinKey(x))).length, skinsShown("skin").length]].map(([id, label, have, all]) =>
-          h("button", { class: "chip", "aria-pressed": String(place === id), onclick: () => { state.wearSlot = id; c.render(); } }, label, h("small", null, `${have}/${all}`)))),
-      place !== "skin" && h("h4", null, place ? t("{name} 소품", { name: t(slotName[place]) }) : t("소품")),
-      place !== "skin" && h("div", { class: "shelf" }, shown.map((w) => {
-        const has = owned(`wear:${w.id}`), on = has && wearing()[w.slot] === w.id;
-        const other = has && !on && wearing()[w.slot] && owned(`wear:${wearing()[w.slot]}`); // the place is taken: this would take its place
-        return tile(on, has, c.portrait(lookOf(me, "", [w.id])), t(w.name), t(slotName[w.slot]),
-          has ? h("button", { class: "mini", onclick: () => putOn(w) }, on ? t("벗기") : other ? t("바꿔 착용") : t("착용하기"))
-            : wearSpecial(w) ? lock(w)
-            : state.confirmBuy === `wear:${w.id}` ? h("button", { class: "mini buy", onclick: () => buyWear(w) }, t("살까요?"))
-              : h("button", { class: "mini price", disabled: (state.user.points || 0) < wearCost(w), title: (state.user.points || 0) < wearCost(w) ? t("포인트 부족") : null, onclick: () => { state.confirmBuy = `wear:${w.id}`; c.render(); } }, h("i", { "aria-hidden": "true" }, "P"), String(wearCost(w))), "wear", w.id);
-      })),
-      (!place || place === "skin") && h("h4", null, t("스킨")),
-      (!place || place === "skin") && h("div", { class: "shelf" }, skinsShown(place).map((s) => {
-        const has = owned(skinKey(s)), mine = hasCharacter(s.of), on = has && shop().skin?.[s.of] === s.id;
-        const who = t(c.CHARACTERS.find((x) => x.id === s.of)?.name || "");
-        return tile(on && me === s.of, has, c.portrait(lookOf(s.of, s.id)), skinName(s, t), t("{name} 전용", { name: who }),
-          !has ? lock(s) : !mine ? h("span", { class: "tagline" }, t("{name}가 있어야 해요", { name: who }))
-            : h("button", { class: "mini", onclick: () => paint(s) }, on ? t("기본 모습으로") : t("적용하기")), "skin", skinKey(s));
-      })),
+          h("button", { class: "chip", "aria-pressed": String(place === id), onclick: () => { state.wearSlot = id; c.render(); } }, label, h("small", null, all == null ? String(have) : `${have}/${all}`)))),
+      // The same rule as the other tabs (app.js: shopRows): mine in one row, then what can be bought, then what is won.
+      c.shopRows([
+        ...shown.map((w) => {
+          const has = owned(`wear:${w.id}`), on = has && wearing()[w.slot] === w.id, gift = Boolean(c.freeGift?.()) && wearCost(w) > 0;
+          const other = has && !on && wearing()[w.slot] && owned(`wear:${wearing()[w.slot]}`); // the place is taken: this would take its place
+          const node = tile(on, has, c.portrait(lookOf(me, "", [w.id])), t(w.name), t(slotName[w.slot]),
+            has ? h("button", { class: "mini", onclick: () => putOn(w) }, on ? t("벗기") : other ? t("바꿔 착용") : t("착용하기"))
+              : wearSpecial(w) ? lock(w)
+              : state.confirmBuy === `wear:${w.id}` ? h("button", { class: "mini buy", onclick: () => buyWear(w) }, gift ? t("무료로 받을까요?") : t("살까요?"))
+                : h("button", { class: `mini price${gift ? " gift" : ""}`, disabled: !gift && (state.user.points || 0) < wearCost(w), title: !gift && (state.user.points || 0) < wearCost(w) ? t("포인트 부족") : null, onclick: () => { state.confirmBuy = `wear:${w.id}`; c.render(); } }, gift ? [h("s", null, String(wearCost(w))), t("무료")] : [h("i", { "aria-hidden": "true" }, "P"), String(wearCost(w))]), "wear", w.id);
+          if (has) c.ownMark(node, on);
+          return { node, mine: has, using: on, cost: wearSpecial(w) ? 0 : wearCost(w) || 0 };
+        }),
+        ...(!place || place === "skin" || place === "mine" ? skinsShown(place === "mine" ? "skin" : place) : []).map((s) => {
+          const has = owned(skinKey(s)), mine = hasCharacter(s.of), on = has && shop().skin?.[s.of] === s.id;
+          const who = t(c.CHARACTERS.find((x) => x.id === s.of)?.name || "");
+          const node = tile(on && me === s.of, has, c.portrait(lookOf(s.of, s.id)), skinName(s, t), t("{name} 전용", { name: who }),
+            !has ? lock(s) : !mine ? h("span", { class: "tagline" }, t("{name}가 있어야 해요", { name: who }))
+              : h("button", { class: "mini", onclick: () => paint(s) }, on ? t("기본 모습으로") : t("적용하기")), "skin", skinKey(s));
+          if (has) c.ownMark(node, on && me === s.of);
+          return { node, mine: has, using: on && me === s.of, cost: 0 };
+        }),
+      ], place === "mine", () => { state.wearSlot = "mine"; c.render(); }),
     ];
   }
 

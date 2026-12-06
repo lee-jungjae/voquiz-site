@@ -1,6 +1,6 @@
 // Theme shop: things a student can buy with word points and switch between in Settings.
-import { conceptById } from "./goods.js?v=0.1.31-tpmo61";
-import { getLang } from "./i18n.js?v=0.1.31-tpmo61";
+import { conceptById } from "./goods.js?v=0.1.31-tpmwvo";
+import { getLang } from "./i18n.js?v=0.1.31-tpmwvo";
 // `accent` is used on light screens, `onDark` on dark ones. Names are Korean keys for i18n.
 // Prices climb from "a day or two" to `special` items that take about a week of steady use
 // (a busy day of searching, uncovering and quizzing earns roughly 200 points).
@@ -33,7 +33,7 @@ export const BACKGROUNDS = [
 // Items carry `added`: the catalogue revision they arrived in. The shop marks an item NEW until
 // the student has opened its tab once since then. Raise this when adding items, and give them
 // the new number.
-export const CATALOG_REV = 22;
+export const CATALOG_REV = 23;
 
 // Lettering for the whole app. Free to choose. Every one is an open font (SIL Open Font License)
 // served by Google Fonts; it is fetched only once it is chosen or tried on. A font here is a feel

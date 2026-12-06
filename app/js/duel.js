@@ -185,6 +185,7 @@ export function initDuel(c) {
       const label = d.my_score > d.their_score ? t("대결 승리") : d.my_score === d.their_score ? t("대결 무승부") : t("대결 참가");
       if (won) c.award(won, `${label} · ${who(d.other)}`, !quiet && d.my_score > d.their_score, { kind: "duel" });
       // The lion's special power: a little more for every win while it is the character in use.
+      if (d.my_score > d.their_score) c.onWin?.();
       if (d.my_score > d.their_score && c.winBonus()) c.award(c.winBonus(), t("사자왕 보너스"), false, { kind: "duel_bonus" });
       if (!quiet) (state.duelNews ||= []).unshift(d.id);
     }

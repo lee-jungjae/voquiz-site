@@ -33,7 +33,7 @@ export const BACKGROUNDS = [
 // Items carry `added`: the catalogue revision they arrived in. The shop marks an item NEW until
 // the student has opened its tab once since then. Raise this when adding items, and give them
 // the new number.
-export const CATALOG_REV = 22;
+export const CATALOG_REV = 23;
 
 // Lettering for the whole app. Free to choose. Every one is an open font (SIL Open Font License)
 // served by Google Fonts; it is fetched only once it is chosen or tried on. A font here is a feel

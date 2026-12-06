@@ -4,10 +4,10 @@
 //
 // This file holds the rules and the screens. It gets what it needs from app.js through `c`
 // (the element builder, translations, the shared state, points, the character drawings).
-import { WORD_LISTS } from "./wordlists.js?v=0.1.31-tpmo61";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.31-tpmo61";
-import { clockNow } from "./clock.js?v=0.1.31-tpmo61";
-import { defKind } from "./prefs.js?v=0.1.31-tpmo61";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.31-tpmwvo";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.31-tpmwvo";
+import { clockNow } from "./clock.js?v=0.1.31-tpmwvo";
+import { defKind } from "./prefs.js?v=0.1.31-tpmwvo";
 
 export const DUEL_LENGTHS = [60, 100, 180]; // seconds; the challenger chooses
 export const DUEL_CHARGES = 3; // challenges a student can hold
@@ -185,6 +185,7 @@ export function initDuel(c) {
       const label = d.my_score > d.their_score ? t("대결 승리") : d.my_score === d.their_score ? t("대결 무승부") : t("대결 참가");
       if (won) c.award(won, `${label} · ${who(d.other)}`, !quiet && d.my_score > d.their_score, { kind: "duel" });
       // The lion's special power: a little more for every win while it is the character in use.
+      if (d.my_score > d.their_score) c.onWin?.();
       if (d.my_score > d.their_score && c.winBonus()) c.award(c.winBonus(), t("사자왕 보너스"), false, { kind: "duel_bonus" });
       if (!quiet) (state.duelNews ||= []).unshift(d.id);
     }

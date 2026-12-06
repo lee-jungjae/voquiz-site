@@ -10,7 +10,7 @@
 //  - leaving: when the window becomes a phone's, everybody runs to the dictionary tab (leaveYard).
 // The app only says who is there and what a tap does; everything that moves is in here.
 // The page needs an element with the id "yard" (the web version's index.html has one).
-import { portrait, giftArt } from "./mascot.js?v=0.1.31-tpmo61";
+import { portrait, giftArt } from "./mascot.js?v=0.1.31-tpmwvo";
 
 const still = () => Boolean(globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -44,7 +44,38 @@ function place(w, x, seconds = 0) {
   w.x = Math.round(x);
   w.el.style.transitionDuration = `${seconds}s`;
   w.el.style.transform = `translateX(${w.x}px)`;
+  if (guideEl && w === walkers.get(opts.lead)) followGuide(w, seconds);
 }
+// The lead's standing bubble (opts.guide: what a newcomer does next). It is the app's own element,
+// kept over the lead's head; while it is there the lead keeps to one spot at the left of the yard.
+let guideEl = null, guideKey = null;
+function followGuide(w, seconds = 0) {
+  const width = w.el.offsetWidth || 120, wide = guideEl.offsetWidth || 310;
+  const left = between(w.x + width / 2 - wide / 2, 12, Math.max(12, root.clientWidth - wide - 12));
+  guideEl.style.transitionDuration = `${seconds}s`;
+  guideEl.style.transform = `translateX(${Math.round(left)}px)`;
+  const held = w.el.querySelector(".gift-art"); // the present it holds up stands above its head
+  const top = Math.max(w.el.offsetHeight || 120, held ? root.getBoundingClientRect().bottom - held.getBoundingClientRect().top : 0);
+  guideEl.style.bottom = `${Math.round(top) + 14}px`;
+  guideEl.style.setProperty("--tail", `${Math.round(between(w.x + width / 2 - left, 24, wide - 24))}px`);
+}
+function syncGuide() {
+  const w = walkers.get(opts.lead), node = w && !w.away && !leaving ? opts.guide : null;
+  if (!node) { guideEl?.remove(); guideEl = null; guideKey = null; return; }
+  if (guideKey !== opts.guideKey || !guideEl?.isConnected) {
+    guideEl?.remove();
+    guideEl = document.createElement("div");
+    guideEl.className = "yard-guide";
+    guideEl.append(node);
+    root.append(guideEl);
+    guideKey = opts.guideKey;
+    w.el.querySelector(".yard-say")?.remove();
+    clearTimeout(w.timer);
+    w.timer = setTimeout(() => stroll(w), 200); // to its spot at once
+  }
+  followGuide(w, 0);
+}
+const guideSpot = (w) => { const [lo, hi] = sides(w)[0]; return between(lo + 64, lo, Math.max(lo, hi)); };
 function hop(w) {
   w.el.classList.remove("hop");
   void w.el.offsetWidth; // so the same animation can start again
@@ -56,7 +87,20 @@ function hop(w) {
 function stroll(w) {
   clearTimeout(w.timer);
   if (w.away) return; // on the stage: it comes back by itself (jumpBack)
+  if (w.held) return; // in the student's hand: it goes on when it has been put down
   if (still() || document.hidden) { w.timer = setTimeout(() => stroll(w), 4000); return; }
+  if (guideEl && w === walkers.get(opts.lead)) {
+    // Speaking to a newcomer: it stays by its spot (a step or two either way), so the bubble does not wander.
+    const spot = guideSpot(w), far = Math.abs(w.x - spot) > 30;
+    if (!far && Math.random() < 0.65) { if (Math.random() < 0.3) hop(w); w.timer = setTimeout(() => stroll(w), rand(1800, 4500)); return; }
+    const to = far ? spot : Math.max(0, spot + rand(-24, 24));
+    const seconds = Math.max(0.5, Math.abs(to - w.x) / (far ? 190 : 30));
+    w.el.classList.toggle("left", to < w.x);
+    w.el.classList.add("walk");
+    place(w, to, seconds);
+    w.timer = setTimeout(() => { w.el.classList.remove("walk"); w.timer = setTimeout(() => stroll(w), rand(1500, 4000)); }, seconds * 1000);
+    return;
+  }
   const places = sides(w);
   // Told to keep out of the way (opts.stay "right": a screen that needs its whole width, like the
   // shop): the right side of the column, or the far right end of the yard when there is no such side.
@@ -103,7 +147,7 @@ let nudgeTimer = 0;
 function nudge() {
   clearTimeout(nudgeTimer);
   const w = walkers.get(opts.lead);
-  const next = !leaving && !document.hidden && w && !w.away ? opts.nudge?.() : null;
+  const next = !leaving && !document.hidden && w && !w.away && !guideEl ? opts.nudge?.() : null; // the standing bubble speaks for it
   if (next) { hop(w); say(w, next.text, next.act); }
   nudgeTimer = setTimeout(nudge, opts.eager ? 15000 : 40000);
 }
@@ -119,6 +163,107 @@ function under(e) {
     if (el.closest?.("main, aside, header")) return null; // plain content: nothing to press there
   }
   return null;
+}
+// ----- picked up and put down -----
+// Held down (or dragged), a character is lifted off the ground and kicks about; it can be carried
+// anywhere in the window. Let go gently it bounces down; flung, it flies, bounces off the sides
+// and rolls; dropped from high up it lands flat. Then it says something of its own (opts.line).
+const HOLD_MS = 320, FLING = 0.8, HIGH = 200, GRAVITY = 0.0034;
+const lift = (w) => { w.el.style.transitionDuration = "0s"; w.el.style.transform = `translate(${Math.round(w.x)}px, ${-Math.round(w.up || 0)}px)`; };
+function grab(w, id, e) {
+  if (w.held || w.away || leaving) return;
+  clearTimeout(w.timer);
+  const box = w.el.getBoundingClientRect(), base = root.getBoundingClientRect();
+  w.held = { dx: between(e.clientX - box.left, 0, box.width), dy: between(e.clientY - box.top, 0, box.height), trail: [], flying: false };
+  w.x = box.left - base.left; // where it is this moment (it may have been walking)
+  w.up = 0;
+  w.el.classList.remove("walk", "hop", "flat", "spin");
+  w.el.classList.add("held");
+  root.classList.add("holding");
+  try { w.el.setPointerCapture(e.pointerId); } catch { /* the pointer is gone already */ }
+  lift(w);
+  say(w, opts.line?.(id, "held") || "");
+}
+function carry(w, e) {
+  const base = root.getBoundingClientRect(), wide = w.el.offsetWidth, tall = w.el.offsetHeight;
+  w.x = between(e.clientX - base.left - w.held.dx, 0, Math.max(0, root.clientWidth - wide));
+  w.up = between(base.bottom - tall - (e.clientY - w.held.dy), 0, Math.max(0, base.bottom - tall - 6));
+  w.held.trail = [...w.held.trail.slice(-5), { at: performance.now(), x: w.x, up: w.up }];
+  lift(w);
+}
+function letGo(w, id) {
+  const trail = w.held.trail, last = trail[trail.length - 1], first = trail.find((p) => last && last.at - p.at < 110) || last;
+  const span = last && first && last.at > first.at ? last.at - first.at : 0;
+  let vx = span ? (last.x - first.x) / span : 0, vup = span ? (last.up - first.up) / span : 0; // pixels a millisecond
+  const kind = Math.hypot(vx, vup) > FLING ? "thrown" : w.up > HIGH ? "fell" : "bounce";
+  const plain = w.up < 10 && kind === "bounce"; // hardly lifted: it is simply put down
+  w.held.flying = true;
+  w.el.classList.remove("held");
+  w.el.querySelector(".yard-say")?.remove();
+  const done = () => {
+    w.up = 0;
+    w.el.classList.remove("spin");
+    lift(w);
+    root.classList.remove("holding");
+    const after = () => { w.held = null; w.el.classList.remove("flat", "dizzy"); place(w, between(w.x, 0, room(w))); w.timer = setTimeout(() => stroll(w), rand(2400, 4200)); };
+    if (plain) return after();
+    if (kind === "fell") w.el.classList.add("flat");
+    if (kind === "thrown") w.el.classList.add("dizzy");
+    setTimeout(() => { w.el.classList.remove("flat"); say(w, opts.line?.(id, kind) || ""); }, kind === "fell" ? 650 : 250);
+    setTimeout(after, kind === "bounce" ? 500 : 1100);
+  };
+  if (still() || plain) return done();
+  if (kind === "thrown") w.el.classList.add("spin");
+  if (kind === "thrown") { vx = between(vx, -2.4, 2.4); vup = between(vup, -2.4, 2.4); } else { vx = 0; vup = Math.min(0, vup); }
+  const maxX = Math.max(0, root.clientWidth - w.el.offsetWidth), maxUp = Math.max(0, root.getBoundingClientRect().bottom - w.el.offsetHeight - 6);
+  let before = performance.now(), hits = 0;
+  const step = (now) => {
+    if (!w.held || !w.el.isConnected) return;
+    const dt = Math.min(32, now - before);
+    before = now;
+    vup -= GRAVITY * dt;
+    w.x += vx * dt;
+    w.up += vup * dt;
+    if (w.x < 0) { w.x = 0; vx = -vx * 0.6; }
+    if (w.x > maxX) { w.x = maxX; vx = -vx * 0.6; }
+    if (w.up > maxUp) { w.up = maxUp; vup = -Math.abs(vup) * 0.5; }
+    if (w.up <= 0) {
+      w.up = 0;
+      hits += 1;
+      const back = Math.abs(vup) * (kind === "thrown" ? 0.55 : 0.42);
+      if (kind === "fell" || hits > 4 || (back < 0.3 && hits > 1)) return done();
+      vup = Math.max(back, hits === 1 ? 0.5 : 0); // the first landing always bounces
+      vx *= 0.7;
+    }
+    lift(w);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function holdable(w, id, el) {
+  let press = null;
+  const can = (e) => opts.line && !w.away && !w.held && !leaving && !(e.button > 0) && !under(e) && !e.target.closest?.(".yard-say, .yard-love") && !(guideEl && id === opts.lead);
+  el.addEventListener("pointerdown", (e) => {
+    if (!can(e)) return;
+    // It stops where it is while it is pressed, so that it is still under the pointer when it is picked up.
+    clearTimeout(w.timer);
+    w.el.classList.remove("walk");
+    place(w, w.el.getBoundingClientRect().left - root.getBoundingClientRect().left);
+    press = { x: e.clientX, y: e.clientY, timer: setTimeout(() => { if (press) grab(w, id, e); }, HOLD_MS) };
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (press && !w.held && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 8) { clearTimeout(press.timer); grab(w, id, e); }
+    if (w.held && !w.held.flying) carry(w, e);
+  });
+  const end = () => {
+    if (press) clearTimeout(press.timer);
+    if (press && !w.held) w.timer = setTimeout(() => stroll(w), rand(1500, 3000)); // only a tap: it walks on in a while
+    press = null;
+    if (w.held && !w.held.flying) { w.skipTap = true; setTimeout(() => { w.skipTap = false; }, 80); letGo(w, id); }
+  };
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
+  el.addEventListener("dragstart", (e) => e.preventDefault());
 }
 function body(id) {
   const flip = document.createElement("span"); // turns to face the way it walks
@@ -139,8 +284,9 @@ function add(id) {
   // the character fades while the pointer is on it so that what is under it can be seen.
   el.addEventListener("pointermove", (e) => el.classList.toggle("thin", Boolean(under(e))));
   el.addEventListener("pointerleave", () => el.classList.remove("thin"));
+  holdable(w, id, el);
   el.addEventListener("click", (e) => {
-    if (w.away) return;
+    if (w.away || w.held || w.skipTap) return;
     const below = under(e);
     if (below) { below.focus?.(); below.click(); return; }
     hop(w);
@@ -163,6 +309,8 @@ function add(id) {
 //         returns is shown where it was caught ("+2"), clear(): the column of the screen
 //         ({ left, right } in the window) that the characters keep beside,
 //         stay: "right" when they should keep to the right, out of the way of the screen,
+//         love: { key, nodes } the lead's hearts and number, line(id, kind): what a character says when it is
+//         picked up ("held") and after it is put down ("bounce", "thrown", "fell"),
 //         eager: true where the lead is the one to say what to do next (it speaks sooner, more often) }.
 // An empty list (or nothing) empties the yard.
 export function showYard(next) {
@@ -220,7 +368,17 @@ export function showYard(next) {
     if (holds && !w.el.querySelector(".gift-art")) w.el.append(giftArt()); // today's present, held up
     if (!holds) w.el.querySelector(".gift-art")?.remove();
     w.el.setAttribute("aria-label", opts.label?.(id) || id);
+    // The lead's bond: hearts round it and its number (opts.love: { key, nodes }), drawn again only when it has changed.
+    const love = id === opts.lead ? opts.love : null;
+    if ((w.loveKey || "") !== (love?.key || "")) {
+      w.el.querySelectorAll(".love-hearts, .yard-love").forEach((old) => old.remove());
+      if (love) w.el.append(...love.nodes.filter(Boolean));
+      w.loveKey = love?.key || "";
+    }
+    // A tap shows the number for a few seconds (touch screens have no pointer to rest on the character).
+    if (!w.loveTap) { w.loveTap = true; w.el.addEventListener("click", () => { w.el.classList.add("love-show"); clearTimeout(w.loveOff); w.loveOff = setTimeout(() => w.el.classList.remove("love-show"), 3500); }); }
   }
+  syncGuide();
 }
 
 // ----- the stage -----
@@ -248,7 +406,7 @@ export function stageYard(art) {
   if (!root || leaving) return;
   const w = walkers.get(opts.lead);
   const box = art && boxOf(art);
-  if (!w || root.hidden) return;
+  if (!w || root.hidden || w.held) return;
   if (box) {
     if (stage) { // already there, or on its way: the screen was only drawn again
       stage.art = art;

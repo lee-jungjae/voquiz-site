@@ -1,7 +1,7 @@
 // Minimal Supabase client over fetch (no build step, no bundled library).
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0.1.31-tpmo61";
-import { parsePartial } from "./partial.js?v=0.1.31-tpmo61";
-import { syncClock, clockNow } from "./clock.js?v=0.1.31-tpmo61";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0.1.31-tpmwvo";
+import { parsePartial } from "./partial.js?v=0.1.31-tpmwvo";
+import { syncClock, clockNow } from "./clock.js?v=0.1.31-tpmwvo";
 
 const SESSION_KEY = "wb_session";
 let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
@@ -60,7 +60,7 @@ async function accessToken() {
 
 const authed = async (path, options = {}) => request(path, { ...options, token: await accessToken() });
 
-const toUser = (u) => ({ id: u.id, email: u.email, level: u.user_metadata?.level ?? null, bag: u.user_metadata?.bag ?? null, hearts: u.user_metadata?.hearts ?? null, grade: u.user_metadata?.grade ?? null, points: u.user_metadata?.points ?? 0, search: u.user_metadata?.search ?? null, nickname: u.user_metadata?.nickname ?? "", shop: u.user_metadata?.shop ?? null, challenge: u.user_metadata?.challenge ?? null, nameChanges: u.user_metadata?.nameChanges ?? 0, noDuels: u.user_metadata?.noDuels ?? false, gift: u.user_metadata?.gift ?? null, weekly: u.user_metadata?.weekly ?? null, plays: Array.isArray(u.user_metadata?.plays) ? u.user_metadata.plays : [], motto: u.user_metadata?.motto ?? "", welcome: u.user_metadata?.welcome ?? "", themeGift: u.user_metadata?.themeGift ?? "", quizStarts: u.user_metadata?.quizStarts ?? null, firstQuizGift: Boolean(u.user_metadata?.firstQuizGift), quizHeart: u.user_metadata?.quizHeart ?? "", santa: u.user_metadata?.santa ?? null, duelFrom: u.user_metadata?.duelFrom ?? (u.user_metadata?.noDuels ? "none" : "all") });
+const toUser = (u) => ({ id: u.id, email: u.email, level: u.user_metadata?.level ?? null, bag: u.user_metadata?.bag ?? null, hearts: u.user_metadata?.hearts ?? null, grade: u.user_metadata?.grade ?? null, points: u.user_metadata?.points ?? 0, search: u.user_metadata?.search ?? null, nickname: u.user_metadata?.nickname ?? "", shop: u.user_metadata?.shop ?? null, challenge: u.user_metadata?.challenge ?? null, nameChanges: u.user_metadata?.nameChanges ?? 0, noDuels: u.user_metadata?.noDuels ?? false, gift: u.user_metadata?.gift ?? null, weekly: u.user_metadata?.weekly ?? null, plays: Array.isArray(u.user_metadata?.plays) ? u.user_metadata.plays : [], motto: u.user_metadata?.motto ?? "", welcome: u.user_metadata?.welcome ?? "", themeGift: u.user_metadata?.themeGift ?? "", quizStarts: u.user_metadata?.quizStarts ?? null, firstQuizGift: Boolean(u.user_metadata?.firstQuizGift), quizHeart: u.user_metadata?.quizHeart ?? "", santa: u.user_metadata?.santa ?? null, guide: u.user_metadata?.guide ?? null, ach: u.user_metadata?.ach ?? null, love: u.user_metadata?.love ?? null, duelFrom: u.user_metadata?.duelFrom ?? (u.user_metadata?.noDuels ? "none" : "all") });
 
 export function getUser() {
   return session ? toUser(session.user) : null;
@@ -135,7 +135,19 @@ export async function saveProfile(data) {
 // ranked across students without exposing anyone's account.
 // The level is published too (0023_levels_shown.sql). Before that file is run the table has no
 // place for it: the rest is published as before.
+let lookKept = true; // false once the table has turned the look down (before 0032_looks_shown.sql)
 export async function publishRank(row) {
+  if ("look" in row) {
+    const { look, ...rest } = row;
+    if (!lookKept) return publishRank(rest);
+    try {
+      return await publishRow(row);
+    } catch (err) {
+      if (err.status !== 400) throw err;
+      lookKept = false; // tried again without it, and not sent again until the app is opened next
+      return publishRank(rest);
+    }
+  }
   if (!("level" in row)) return publishRow(row);
   try {
     return await publishRow(row);
@@ -145,7 +157,8 @@ export async function publishRank(row) {
     return publishRow(rest);
   }
 }
-// The levels of the students in a list (rows with nickname and tag) -> [{ nickname, tag, level }].
+// The levels of the students in a list (rows with nickname and tag) -> [{ nickname, tag, level, look }].
+// look: the character as the student dressed it (0032_looks_shown.sql; absent before it).
 // Empty before 0023_levels_shown.sql.
 export async function levelsOf(who) {
   try {

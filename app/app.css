@@ -4324,3 +4324,209 @@ body:has(.feedback .art .mascot, .score-art .mascot) .lv-up .mascot.reaction { d
 .lv-up-sub { margin-top: 6px; font-weight: 600; color: var(--text); }
 /* The top of the level sheet: lines break between words and come out even (no single word left alone). */
 .lv-head .lv-next, .lv-head .lv-cheer { word-break: keep-all; text-wrap: balance; }
+
+/* ---------- the character's speech bubble: the first steps (app.js: talk) ---------- */
+.talk { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: min(310px, 92%); margin: 6px auto 16px; padding: 16px 16px 14px; border-radius: 22px; background: var(--accent); color: var(--on-accent, #fff); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 38%, transparent); text-align: center; animation: talk-bob 2.4s ease-in-out infinite; }
+.talk::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 18px; height: 18px; margin-left: -9px; background: var(--accent); border-radius: 3px; transform: rotate(45deg); }
+.talk-text { font-size: 15px; font-weight: 700; line-height: 1.4; white-space: pre-line; word-break: keep-all; }
+.talk-text b { display: block; font-size: 19px; font-weight: 800; margin-bottom: 4px; padding: 0 20px; }
+.talk-go { border-radius: 999px; background: var(--bg); color: var(--accent-dark, var(--accent)); font-size: 15px; font-weight: 800; padding: 10px 14px; box-shadow: 0 2px 0 rgba(0, 0, 0, .12); }
+.talk-off { position: absolute; top: 6px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, .22); color: inherit; font-size: 14px; line-height: 1; }
+/* Without a button of its own (a game's card, the shop): smaller, left-aligned, and it stays still. */
+.talk.plain { width: auto; margin: 0 0 14px; padding: 12px 34px 12px 14px; border-radius: 16px; text-align: left; animation: none; box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 32%, transparent); }
+.talk.plain::after { left: 34px; bottom: -7px; width: 14px; height: 14px; margin-left: 0; border-radius: 2px; }
+.talk.plain .talk-text { font-size: 14px; }
+.talk.plain .talk-text b { font-size: 15px; padding: 0; margin: 0; }
+.talk.plain .talk-off { width: 22px; height: 22px; font-size: 13px; }
+/* Gold: only the present. */
+.talk.gold { background: linear-gradient(135deg, #fff3c4, #ffe08a); color: #5a3d00; box-shadow: 0 4px 12px rgba(230, 167, 0, .28); }
+.talk.gold::after { background: #fff0b8; }
+.talk.gold .talk-off { background: rgba(90, 61, 0, .12); }
+/* With the character standing beside it. */
+.talk-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 12px; }
+.talk-who { flex: 0 0 76px; width: 76px; }
+.talk-who .mascot { display: block; width: 76px; }
+.talk-who svg { display: block; width: 100%; height: auto; }
+.talk-row .talk { flex: 1; margin: 0; }
+.talk-row .talk::after { left: -6px; bottom: calc(50% - 7px); }
+/* the wide screen: the first-steps bubble stands over the yard's character (yard.js: opts.guide) */
+.yard-guide { position: absolute; left: 0; bottom: 140px; width: 310px; pointer-events: auto; transition: transform 0s linear; will-change: transform; }
+.yard-guide .talk { width: auto; margin: 0; }
+.yard-guide .talk::after { left: var(--tail, 50%); }
+#yard.leaving .yard-guide, #yard.flying .yard-guide { display: none; }
+@keyframes talk-bob { 50% { transform: translateY(-4px); } }
+/* What the bubble points at: the search box, the first quiz's start button. */
+.search.called, .btn.called { animation: called 1.6s ease-in-out infinite; }
+@keyframes called { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 25%, transparent); } }
+/* Games that open after the first quiz. */
+.segment [role="tab"].locked { opacity: .4; }
+.segment [role="tab"].locked .lock-i { margin: 0 0 0 4px; font-size: 11px; }
+.qz-games:not(.one) .qz-game.locked { opacity: .45; pointer-events: none; }
+/* The present: the price crossed out. */
+.mini.price.gift { color: #b06a00; border-color: #e6a700; background: #fff8dc; }
+.mini.price.gift s { opacity: .55; font-weight: 600; margin-right: 2px; }
+@media (prefers-reduced-motion: reduce) { .talk, .search.called, .btn.called { animation: none; } }
+
+/* ----- the shop: mine, to buy, to earn (the same rule on every tab) ----- */
+.shop h4.rows-head { display: flex; align-items: baseline; gap: 6px; margin: 16px 2px 8px; font-size: 13px; font-weight: 800; }
+.shop h4.rows-head small { font-weight: 700; color: var(--muted); }
+.shop h4.rows-head .rows-all { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--accent); }
+.swatch.own { background: color-mix(in srgb, var(--accent) 7%, var(--bg)); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.swatch.own.using, .dk .swatch.own.using:not(.special) { border-color: var(--good); box-shadow: 0 0 0 1px var(--good); background: color-mix(in srgb, var(--good) 8%, var(--bg)); }
+.swatch.own > .ribbon { display: none; }
+.swatch.own:not(.own-strip > *) { padding-top: 22px; }
+.own-mark { position: absolute; top: 5px; left: 5px; z-index: 1; display: inline-flex; align-items: center; gap: 2px; padding: 1px 7px 1px 5px; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap; background: color-mix(in srgb, var(--accent) 16%, var(--bg)); color: color-mix(in srgb, var(--accent) 70%, var(--text)); }
+.own-mark::before { content: "✓"; font-size: 9px; }
+.own-mark.using { background: var(--good); color: #fff; }
+.own-mark.using::before { content: "●"; font-size: 7px; }
+.own-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px; scrollbar-width: none; }
+.own-strip::-webkit-scrollbar { display: none; }
+/* A tile of mine is the size of a tile for sale under it (three to a row), with the same things on it. */
+.own-strip > .swatch { flex: 0 0 calc((100% - 16px) / 3); min-width: 0; }
+.own-strip .own-mark { top: 4px; left: 4px; font-size: 9px; padding: 0 6px 0 4px; } /* small, inside the tile's corner: the tile keeps its size */
+.own-strip > .swatch:hover { transform: none; }
+.own-strip > .swatch:not(.sounds) { padding-top: 24px; } /* a theme or a prop fills its top: the mark gets a line of its own there */
+.own-strip > .swatch .new-mark { display: none; }
+.mini.dress { color: var(--accent); border-color: var(--accent); }
+@media (min-width: 860px) {
+  /* the wide screen: what is mine is as easy to see as the tiles under it */
+  .own-strip { gap: 14px; padding-bottom: 12px; }
+  .own-strip > .swatch { flex-basis: calc((100% - 42px) / 4); } /* four to a row, as the tiles for sale under it */
+  .own-strip .own-mark { top: 5px; left: 5px; font-size: 10px; }
+  .own-mark { font-size: 11px; }
+  .shop h4.rows-head { font-size: 15px; margin-top: 22px; }
+  .shop h4.rows-head .rows-all { font-size: 13px; }
+}
+
+/* ===== achievements, the league's presents, the bond with a character (bond.js) ===== */
+.lv-seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); margin: 0 0 4px; }
+.lv-seg button { flex: 1; padding: 7px 0; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.lv-seg button.on { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+.lv-seg-dot { display: inline-block; width: 7px; height: 7px; margin: 0 0 6px 3px; border-radius: 50%; background: #e5484d; vertical-align: middle; }
+.lv-road.ach-list { display: block; text-align: left; min-height: 44vh; }
+.ach-cats { display: flex; gap: 6px; overflow-x: auto; margin: 2px 0 10px; padding-bottom: 2px; scrollbar-width: none; }
+.ach-cats::-webkit-scrollbar { display: none; }
+.ach-cat { flex: none; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.ach-cat.on { border-color: var(--text); color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+.ach { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 16px; margin-bottom: 8px; background: var(--bg); }
+.ach-ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none; background: var(--tint, var(--accent-soft)); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .06); }
+.ach-ic .art-i { width: 30px; height: 30px; }
+.ach-ic .mascot { width: 40px; }
+.ach-tx { flex: 1; min-width: 0; }
+.ach-tx > b { display: block; font-size: 14px; line-height: 1.25; }
+.ach-tx small { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; word-break: keep-all; }
+.ach-tx small strong { color: var(--text); font-weight: 700; }
+.ach-pips { display: flex; gap: 3px; margin-top: 5px; }
+.ach-pips i { flex: 1; height: 6px; border-radius: 999px; background: var(--surface); overflow: hidden; position: relative; }
+.ach-pips i.on { background: #f2b01e; }
+.ach-pips i.now::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 0%); background: var(--accent); border-radius: 999px; }
+.ach-rw { flex: none; min-width: 62px; max-width: 86px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-weight: 800; color: var(--text); text-align: center; }
+.ach-pay { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.ach-pay .coin-i { width: 22px; height: 22px; }
+.ach-pay .tix { font-size: 17px; }
+.ach.ready { border-color: var(--good); background: color-mix(in srgb, var(--good) 9%, var(--bg)); box-shadow: 0 0 0 1px var(--good); }
+.ach-take { border-radius: 999px; background: var(--good); color: #fff; font-weight: 800; font-size: 12px; padding: 5px 12px; }
+.ach.done { opacity: .62; }
+.ach-ok { color: var(--good); font-size: 12px; white-space: nowrap; }
+
+.lg-gifts > p { margin: 2px 0 10px; }
+.lg-gifts > p:last-child { margin: 8px 2px 0; }
+.lg-tier { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; margin-bottom: 6px; font-size: 13px; }
+.lg-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; background: rgba(255, 255, 255, .7); }
+.lg-name { min-width: 0; }
+.lg-tier b, .lg-top b { display: block; font-size: 14px; }
+.lg-tier small, .lg-top small { display: block; font-size: 12px; opacity: .85; word-break: keep-all; }
+.lg-here { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--text); color: var(--bg); margin-left: 6px; vertical-align: 1px; }
+.lg-pay { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: none; font-weight: 800; font-size: 13px; }
+.lg-coin { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.lg-pay .coin-i, .lg-plus .coin-i { width: 20px; height: 20px; }
+.lg-pay .tix, .lg-plus .tix { font-size: 15px; }
+.lg-who { width: 44px; margin: -8px -4px; }
+.lg-final { border-radius: 18px; padding: 12px; margin-bottom: 8px; background: linear-gradient(160deg, #2f2a63, #5b3f9c 60%, #8a5fc7); color: #fff; box-shadow: 0 6px 18px rgba(60, 40, 120, .35); }
+.lg-top { display: flex; align-items: center; gap: 10px; }
+.lg-final .lg-n { width: 30px; height: 30px; background: #ffd84d; color: #3a2370; }
+.lg-final .lg-here { background: #ffd84d; color: #3a2370; }
+.lg-set { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px; border-radius: 14px; background: rgba(255, 255, 255, .14); }
+.lg-big { width: 104px; flex: none; }
+.lg-parts { display: flex; flex-wrap: wrap; gap: 4px; }
+.lg-parts span { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .2); }
+.lg-plus { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-weight: 800; font-size: 13px; }
+
+.love-h { display: inline-block; line-height: 0; vertical-align: -.2em; }
+.love-h img { display: block; }
+.love-hearts { position: absolute; inset: 0; pointer-events: none; }
+.love-puff { position: absolute; opacity: 0; animation: love-puff 2.6s ease-out infinite; }
+@keyframes love-puff { 0% { transform: translateY(8px) scale(.4); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-46px) scale(1.15); opacity: 0; } }
+.love-n { display: inline-block; font-variant-numeric: tabular-nums; }
+.love-card { display: block; width: calc(100% - 16px); max-width: 420px; margin: 18px auto 0; padding: 14px; border-radius: 18px; text-align: center; background: linear-gradient(135deg, #ffe3ee, #ffd0e2); color: #7a1f47; box-shadow: 0 6px 16px rgba(224, 68, 124, .25); animation: pop .3s both; }
+.love-card b { display: block; font-size: 16px; }
+.love-card small { display: block; font-size: 13px; margin-top: 2px; }
+.love-new { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; padding: 4px 12px; border-radius: 999px; background: #fff; font-weight: 800; font-size: 13px; }
+.love-sheet { gap: 6px; }
+.love-big { position: relative; width: 150px; margin: 4px auto 0; }
+.love-sheet h2 { margin: 2px 0 0; }
+.love-vibe { margin: 0; word-break: keep-all; }
+.love-box { margin: 8px 0 0; padding: 14px 14px 12px; border-radius: 16px; background: color-mix(in srgb, #ff6b9d 9%, var(--bg)); text-align: center; }
+.love-num { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.love-num b { font-size: 32px; line-height: 1; color: #e0447c; }
+.love-num > span:last-child { font-size: 12px; font-weight: 700; color: var(--muted); align-self: flex-end; margin-bottom: 4px; }
+.love-bar { height: 10px; border-radius: 999px; background: rgba(224, 68, 124, .14); margin-top: 8px; overflow: hidden; }
+.love-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff8fb8, #e0447c); }
+.love-next { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.love-next b { color: #e0447c; }
+.love-steps { display: flex; justify-content: space-between; margin-top: 12px; padding: 0 4px; }
+.love-st { display: flex; flex-direction: column; align-items: center; gap: 2px; filter: grayscale(1); opacity: .38; }
+.love-st em { font-style: normal; font-size: 11px; font-weight: 800; color: var(--muted); }
+.love-st.got { filter: none; opacity: 1; }
+.love-st.now { transform: scale(1.18); }
+.love-st.now em { color: #e0447c; }
+.love-btns { display: flex; gap: 8px; margin-top: 8px; }
+.love-btns .btn { flex: 1; border-radius: 999px; }
+.love-btns .btn.soft { background: var(--surface); color: var(--text); }
+.love-fx { position: fixed; inset: 0; z-index: 45; pointer-events: none; }
+.love-burst { position: absolute; opacity: 0; animation: love-burst 1.7s ease-out both; }
+@keyframes love-burst { 0% { transform: translate(-50%, -50%) scale(.2); opacity: 0; } 10% { opacity: 1; } 60% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.15); opacity: 1; } 100% { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y) - 22px)) scale(.9); opacity: 0; } }
+.love-plus { position: absolute; display: inline-flex; align-items: center; gap: 3px; padding: 4px 11px; border-radius: 999px; background: #fff; color: #e0447c; font-weight: 800; font-size: 16px; box-shadow: 0 4px 12px rgba(224, 68, 124, .3); white-space: nowrap; opacity: 0; transform: translate(-50%, 0); }
+.love-plus small { font-size: 13px; font-weight: 700; color: #26233a; margin-right: 5px; }
+/* the yard: the lead's number, and a character in the student's hand */
+.yard-love { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 2px; padding: 1px 7px 1px 5px; border-radius: 999px; background: var(--bg); border: 1px solid color-mix(in srgb, #e0447c 40%, var(--border)); color: #e0447c; font-size: 11px; font-weight: 800; line-height: 1.5; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.walker:hover .yard-love, .walker.love-show .yard-love, .mascot:hover > .yard-love, .yard-love.show { opacity: 1; pointer-events: auto; }
+.mascot > .yard-love { bottom: -6px; z-index: 2; }
+.yard-love:hover { box-shadow: 0 0 0 2px color-mix(in srgb, #e0447c 25%, transparent); }
+.walker { touch-action: none; user-select: none; -webkit-user-select: none; }
+#yard.holding { z-index: 25; }
+#yard.holding .walker.held, #yard.holding .walker.spin { z-index: 2; cursor: grabbing; }
+.walker.held .walker-bob { animation: yard-wig .32s ease-in-out infinite alternate; transform-origin: 50% 10%; }
+@keyframes yard-wig { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.walker.spin .walker-bob { animation: yard-spin .6s linear infinite; transform-origin: 50% 55%; }
+@keyframes yard-spin { to { transform: rotate(360deg); } }
+.walker.flat .walker-bob { transform: scale(1.25, .6); transform-origin: 50% 100%; }
+.walker-bob { transition: transform .14s; }
+.walker.dizzy .walker-bob { animation: yard-dizzy .9s ease-in-out; transform-origin: 50% 100%; }
+@keyframes yard-dizzy { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 50% { transform: rotate(10deg); } 75% { transform: rotate(-6deg); } }
+.walker.held .love-hearts, .walker.spin .love-hearts, .walker.held .yard-love, .walker.spin .yard-love, .walker.flat .yard-love { display: none; }
+@media (prefers-reduced-motion: reduce) { .love-puff { animation: none; opacity: .9; } .walker.held .walker-bob, .walker.dizzy .walker-bob { animation: none; } }
+/* a student's character in a wide soft tile (not a round), with the hearts it has earned inside, standing still */
+.ava-wrap { position: relative; flex: none; display: grid; place-items: center; width: 60px; height: 46px; border-radius: 16px; background: var(--surface); overflow: hidden; }
+.ava-wrap .ava, .rank-row .ava-wrap .ava { flex: none; width: 44px; height: 44px; border-radius: 0; background: none; overflow: visible; display: grid; place-items: center; }
+.ava-wrap .ava .mascot.portrait { width: 48px; }
+.rank-row.me .ava-wrap { background: #fff; }
+/* The stage of the hearts, seen on the tile: a rim that gets richer, and sparkles from the third one. */
+.ava-wrap[class*="love-k"] { --tile: var(--surface); border: 2px solid transparent; background: linear-gradient(var(--tile), var(--tile)) padding-box, var(--rim) border-box; }
+.rank-row.me .ava-wrap[class*="love-k"] { --tile: #fff; background: linear-gradient(var(--tile), var(--tile)) padding-box, var(--rim) border-box; }
+.ava-wrap.love-k0 { --rim: linear-gradient(#ffd3e2, #ffd3e2); }
+.ava-wrap.love-k1 { --rim: linear-gradient(#ff9cc0, #ff9cc0); }
+.ava-wrap.love-k2 { --rim: linear-gradient(135deg, #ffb0ea, #b45cff); }
+.ava-wrap.love-k3 { --rim: linear-gradient(120deg, #ff4f93, #ff9a3c, #ffe24a, #5fe39a, #4cc4ff, #a97bff, #ff4f93); }
+.ava-wrap.love-k4 { --rim: linear-gradient(135deg, #fff3b0, #f2a81e 45%, #fff3b0 60%, #e0930c); box-shadow: 0 0 0 2px rgba(242, 168, 30, .22); }
+.ava-wrap.love-k2::after, .ava-wrap.love-k3::after, .ava-wrap.love-k4::after, .ava-wrap.love-k4::before { content: ""; position: absolute; width: 9px; height: 9px; right: 5px; top: 5px; background: #b45cff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: love-twinkle 2.4s ease-in-out infinite; }
+.ava-wrap.love-k3::after { background: #ff7a3c; }
+.ava-wrap.love-k4::after { background: #f2a81e; width: 11px; height: 11px; }
+.ava-wrap.love-k4::before { background: #f7c64a; width: 7px; height: 7px; right: 7px; top: auto; bottom: 5px; animation-delay: -1.2s; }
+@keyframes love-twinkle { 0%, 100% { transform: scale(.7); opacity: .55; } 50% { transform: scale(1.1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ava-wrap[class*="love-k"]::after, .ava-wrap[class*="love-k"]::before { animation: none; } }
+/* in a list the hearts stay where they are and only breathe a little, one after the other */
+.love-hearts.tiny .love-puff { opacity: 1; animation: love-breathe 2.8s ease-in-out infinite; }
+@keyframes love-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.5px) scale(1.14); } }
+@media (prefers-reduced-motion: reduce) { .love-hearts.tiny .love-puff { animation: none; } }
+.love-tag { display: inline-flex; align-items: center; gap: 2px; margin-left: 5px; font-weight: 800; line-height: 1; color: #d0457a; white-space: nowrap; vertical-align: -1px; }

@@ -222,7 +222,8 @@ export async function pointEvents(events = []) {
 }
 // Pretend levels for the pretend classmates (the same one for the same name every time).
 export async function levelsOf(who) {
-  return (who || []).map((w) => ({ nickname: w.nickname, tag: w.tag, level: 1 + ([...String(w.nickname)].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) + (w.tag || 0)) % 24 }));
+  const looks = { "하늘#311": "rabbit~moon~bow~h3", "Mina#205": "mushroom~~cap~h1", "하린#311": "rabbit~~bow~h2", "준서#733": "bubble~~~h4" }; // some have dressed up; the last part is the hearts their character has earned
+  return (who || []).map((w) => ({ nickname: w.nickname, tag: w.tag, level: 1 + ([...String(w.nickname)].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) + (w.tag || 0)) % 24, look: looks[`${w.nickname}#${w.tag}`] || null }));
 }
 
 // A few pretend classmates, so the rankings have something to show.

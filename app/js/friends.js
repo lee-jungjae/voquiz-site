@@ -82,6 +82,7 @@ export function initFriends(c) {
     try {
       await api.sendPointGift(f.other.id, c.today());
       mark();
+      c.counted?.("sent");
       ui.notice = null;
       c.toastText(t("{name}에게 ♥ 하트를 보냈어요!", { name: who(f.other) }));
     } catch (err) {
@@ -117,6 +118,7 @@ export function initFriends(c) {
         for (const f of all().filter((x) => x.status === "accepted" && givers.has(x.other.id) && !given(x))) {
           try {
             await api.sendPointGift(f.other.id, c.today());
+            c.counted?.("sent");
             state.gifts = { ...gifts(), sent: [...(gifts().sent || []), f.other.id] };
             sent += 1;
           } catch (err) {
@@ -311,6 +313,7 @@ export function initFriends(c) {
         ? h("div", { class: "empty small" }, t("아직 친구가 없어요. 이메일로 신청하거나 초대 코드를 보내 보세요."),
             h("p", { style: "margin-top:12px" }, h("button", { class: "btn", onclick: show("add") }, t("친구 추가"))))
         : friends.map((f) => h("div", { class: "duel-row" },
+            c.face?.(f.other),
             h("span", { class: "who" }, named(f.other), h("small", null, [f.other.grade && `G${f.other.grade}`, f.other.no_duels && t("대결 안 받음")].filter(Boolean).join(" · "), seen(f.other))),
             ui.confirm === f.id
               ? [h("button", { class: "mini danger", onclick: () => run(() => api.removeFriend(f.id), t("친구 목록에서 지웠어요.")) }, t("정말 삭제")),

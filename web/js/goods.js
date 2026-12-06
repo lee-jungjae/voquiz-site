@@ -68,14 +68,14 @@ export const CONCEPTS = [
 ];
 export const conceptById = (id) => CONCEPTS.find((x) => x.id === id) || CONCEPTS[0];
 
-import { THEMED } from "./skins-themed.js?v=0.1.31-tpmo61";
-import { PATTERNS, AURAS } from "./skin-art.js?v=0.1.31-tpmo61";
-import { getLang } from "./i18n.js?v=0.1.31-tpmo61";
-import { stroke, star, twinkle, heart } from "./wear-art.js?v=0.1.31-tpmo61";
-import { HEAD_WEARS } from "./wears-head.js?v=0.1.31-tpmo61";
-import { FACE_WEARS } from "./wears-face.js?v=0.1.31-tpmo61";
-import { HOLD_WEARS } from "./wears-hold.js?v=0.1.31-tpmo61";
-import { AROUND_WEARS } from "./wears-around.js?v=0.1.31-tpmo61";
+import { THEMED } from "./skins-themed.js?v=0.1.31-tpmwvo";
+import { PATTERNS, AURAS } from "./skin-art.js?v=0.1.31-tpmwvo";
+import { getLang } from "./i18n.js?v=0.1.31-tpmwvo";
+import { stroke, star, twinkle, heart } from "./wear-art.js?v=0.1.31-tpmwvo";
+import { HEAD_WEARS } from "./wears-head.js?v=0.1.31-tpmwvo";
+import { FACE_WEARS } from "./wears-face.js?v=0.1.31-tpmwvo";
+import { HOLD_WEARS } from "./wears-hold.js?v=0.1.31-tpmwvo";
+import { AROUND_WEARS } from "./wears-around.js?v=0.1.31-tpmwvo";
 
 // ----- things to wear -----
 // slot: only one thing of a slot is worn at a time (head, eyes, cheek, hand, neck, back, aura). layer "back" is drawn behind the body.
@@ -147,6 +147,16 @@ export const WEARS = [
 ];
 // More of each place (at least twenty a place), drawn in their own files.
 WEARS.push(...HEAD_WEARS, ...FACE_WEARS, ...HOLD_WEARS, ...AROUND_WEARS);
+// The set of the last league ("별나라 여행자"): night-sky blue and golden stars, one thing for each
+// of five places (the star sticker above is its sixth). `league`: given on first arriving in that
+// league (bond.js); not for sale and not in the machines.
+const star5 = (cx, cy, r, fill, line = "#e0a82e") => `<path d="${Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + (k * Math.PI) / 5, q = k % 2 ? r * 0.45 : r; return `${k ? "L" : "M"}${(cx + q * Math.cos(a)).toFixed(1)} ${(cy + q * Math.sin(a)).toFixed(1)}`; }).join(" ")}z" fill="${fill}" stroke="${line}" stroke-width="1.6" stroke-linejoin="round"/>`;
+WEARS.push(
+  { id: "starcrown", name: "별 왕관", slot: "head", rare: 3, league: 6, added: 23, art: `<path d="M78 57 q22 -9 44 0 l1 -7 q-23 -9 -46 0 z" fill="#3a3380" stroke="#231f55" stroke-width="2" stroke-linejoin="round"/>` + star5(100, 37, 12, "#ffd84d") + star5(83, 46, 5, "#fff3b0") + star5(117, 46, 5, "#fff3b0") },
+  { id: "milkycape", name: "은하수 망토", slot: "back", layer: "back", rare: 3, league: 6, added: 23, art: `<path d="M76 68 q24 -8 48 0 l22 50 q-46 14 -92 0 z" fill="#3a3380" stroke="#231f55" stroke-width="2.2" stroke-linejoin="round"/><path d="M84 70 q16 -5 32 0 l4 8 q-20 -6 -40 0 z" fill="#ffd84d"/>` + star5(66, 108, 4, "#fff3b0", "none") + star5(136, 104, 5, "#ffd84d", "none") + star5(128, 116, 3, "#fff3b0", "none") + star5(74, 94, 3, "#ffd84d", "none") },
+  { id: "starwand", name: "별 요술봉", slot: "hand", rare: 3, league: 6, added: 23, art: `<path d="M142 58 l8 -24" stroke="#3a3380" stroke-width="3.4" stroke-linecap="round"/>` + star5(152, 24, 10.5, "#ffd84d") + star5(166, 12, 3, "#fff3b0", "none") + star5(139, 20, 2.6, "#fff3b0", "none") },
+  { id: "starmedal", name: "별 훈장", slot: "neck", rare: 3, league: 6, added: 23, art: `<path d="M86 100 q14 12 28 0" fill="none" stroke="#3a3380" stroke-width="3" stroke-linecap="round"/>` + star5(100, 111, 6.5, "#ffd84d") },
+  { id: "stardust", name: "별가루", slot: "aura", rare: 3, league: 6, added: 23, art: star5(50, 44, 6, "#ffd84d", "none") + star5(154, 92, 5, "#ffd84d", "none") + star5(42, 104, 4, "#fff3b0", "none") + star5(160, 46, 3.6, "#fff3b0", "none") + star5(60, 20, 3, "#fff3b0", "none") });
 export const SLOTS = [["head", "머리"], ["eyes", "눈"], ["cheek", "볼"], ["hand", "손"], ["neck", "목"], ["back", "몸"], ["aura", "주변"]];
 export const wearById = (id) => WEARS.find((x) => x.id === id);
 

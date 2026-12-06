@@ -14,7 +14,10 @@ const DEFAULTS = {
   // The weekly league, when a week is settled: what a promotion pays, and what finishing first,
   // second and third pays (the medals). These are presents: they do not count as points earned in
   // the new week's league.
-  league: { promotion: 100, medals: [300, 200, 100] },
+  // up[i]: what moving up INTO league i pays (bond.js; `promotion` is what it paid in every league until 0.1.31).
+  league: { promotion: 100, medals: [300, 200, 100], up: [0, 150, 200, 300, 400, 500, 1000] },
+  // The bond with a character: what each thing adds to it, and how many strokes a day count.
+  love: { search: 1, quiz: 2, streak: 2, duel: 3, gift: 2, tap: 1, tapMax: 3, goal: 5, learn: 1, dayMax: 20 }, // dayMax: the most it rises in a day
   // The most questions in one word quiz; a wider range is cut down at random.
   quiz: { max: 15 },
   // Points for the everyday things (app.js): a search, the most search points in a day, a word
@@ -48,7 +51,8 @@ const CHECKS = {
     weekGoals: (list) => numbers(list) && list.length <= 6 && list.every((n) => positive(n) && Number.isInteger(n)), weekDefault: positive,
     tapChance: (n) => typeof n === "number" && n >= 0 && n <= 1, tapMax: whole, catchMost: positive, catchDaily: whole },
   shop: { wearCommon: positive, wearRare: positive, basicHearts: (n) => positive(n) && Number.isInteger(n) && n <= 50, basicAgain: whole, goldPoints: positive },
-  league: { promotion: (n) => typeof n === "number" && n >= 0, medals: numbers },
+  league: { promotion: (n) => typeof n === "number" && n >= 0, medals: numbers, up: numbers },
+  love: { search: whole, quiz: whole, streak: whole, duel: whole, gift: whole, tap: whole, tapMax: whole, goal: whole, learn: whole, dayMax: whole },
 };
 
 export function tuning(group) {
