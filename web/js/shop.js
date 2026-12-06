@@ -1,6 +1,6 @@
 // Theme shop: things a student can buy with word points and switch between in Settings.
-import { conceptById } from "./goods.js?v=0.1.32-tpmz1v";
-import { getLang } from "./i18n.js?v=0.1.32-tpmz1v";
+import { conceptById } from "./goods.js?v=0.1.33-tpnatz";
+import { getLang } from "./i18n.js?v=0.1.33-tpnatz";
 // `accent` is used on light screens, `onDark` on dark ones. Names are Korean keys for i18n.
 // Prices climb from "a day or two" to `special` items that take about a week of steady use
 // (a busy day of searching, uncovering and quizzing earns roughly 200 points).

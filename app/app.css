@@ -4400,6 +4400,10 @@ body:has(.feedback .art .mascot, .score-art .mascot) .lv-up .mascot.reaction { d
 
 /* ===== achievements, the league's presents, the bond with a character (bond.js) ===== */
 .lv-seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); margin: 0 0 4px; }
+/* With the tabs the sheet has four rows: head, tabs, the road or the list (the one that gives way), close.
+   Without this the tabs sat in the row that gives way and were squeezed to nothing in a short window. */
+.sheet.lv-sheet:has(> .lv-seg) { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.lv-seg { flex: none; min-height: max-content; }
 .lv-seg button { flex: 1; padding: 7px 0; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .lv-seg button.on { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
 .lv-seg-dot { display: inline-block; width: 7px; height: 7px; margin: 0 0 6px 3px; border-radius: 50%; background: #e5484d; vertical-align: middle; }
