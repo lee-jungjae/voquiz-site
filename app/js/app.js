@@ -3078,6 +3078,73 @@ function rollWeek() {
   if (!w?.week || w.week === weekKey() || w.settle) return;
   state.user.weekly = { ...w, settle: { week: w.week, earned: w.earned || 0 }, week: weekKey(), earned: 0 };
 }
+// Last week's result on the screen, with its presents: for moving up, and for a medal.
+function showLeagueWeek({ done, tier, next, result, rank }) {
+  // Presents for last week: for moving up, and for finishing first, second or third.
+  // A medal's present is for a week of study: at least MEDAL_WORDS words learned in it.
+  const from = new Date(`${done.week}T00:00:00+09:00`).getTime(), learnedThen = state.words.filter((w) => w.mastered_at && new Date(w.mastered_at).getTime() >= from && new Date(w.mastered_at).getTime() < from + 7 * 86400000).length;
+  const medalGift = done.earned > 0 && learnedThen >= MEDAL_WORDS ? medalPrize(rank) : 0;
+  const upGift = result === "up" ? promotionPrize() : 0;
+  const gifts = [
+    upGift > 0 && t("승급 선물 +{p}포인트", { p: upGift }),
+    medalGift > 0 && t("{r}등 메달 선물 +{p}포인트", { r: rank, p: medalGift }),
+  ].filter(Boolean).join(" · ");
+  const tierArt = medalGift > 0 || (rank >= 1 && rank <= 3 && done.earned > 0) ? h("span", { class: "sheet-medal" }, medal(rank), art(TIERS[next].icon)) : art(TIERS[next].icon);
+  const celebrateWeek = () => {
+    // The new week opens with a celebration: paper, a fanfare, and the presents arriving.
+    confettiRain();
+    sfx.grand(myShop().character);
+    if (upGift + medalGift > 0) award(upGift + medalGift, t("주간 리그 선물"), false, { league: false });
+  };
+  if (result === "up") {
+    sheet({ art: tierArt, title: t("{name}로 승급!", { name: tierName(next) }),
+      text: `${t("지난주 {old}에서 {r}등을 했어요. 정말 멋져요!", { old: tierName(tier), r: rank })} ${gifts}`,
+      actions: [{ label: t("야호!"), kind: "main", run: () => true }] });
+    celebrateWeek();
+  } else if (result === "stay" && medalGift > 0) {
+    sheet({ art: tierArt, title: t("{name} {r}등!", { name: tierName(next), r: rank }),
+      text: `${t("지난주에 {r}등을 했어요. 정말 멋져요!", { r: rank })} ${gifts}`,
+      actions: [{ label: t("야호!"), kind: "main", run: () => true }] });
+    celebrateWeek();
+  } else if (result === "down") {
+    sfx.aww();
+    sheet({ art: art(TIERS[next].icon), title: t("{name}로 내려왔어요", { name: tierName(next) }),
+      text: t("지난주 {old}에서 {r}등이었어요. 괜찮아요, 이번 주에 다시 올라가 봐요!", { old: tierName(tier), r: rank }),
+      actions: [{ label: t("다시 도전!"), kind: "main", run: () => true }] });
+  } else if (result === "rest") {
+    sheet({ art: art(TIERS[next].icon), title: t("{name}로 내려왔어요", { name: tierName(next) }),
+      text: t("지난주에 리그를 쉬어서 한 등급 내려왔어요. 이번 주에 다시 올라가 봐요!"),
+      actions: [{ label: t("다시 도전!"), kind: "main", run: () => true }] });
+  } else if (result === "stay") {
+    sfx.chirp(myShop().character); // a new week begins
+    sheet({ art: art(TIERS[next].icon), title: t("{name} 유지", { name: tierName(next) }),
+      text: t("지난주에 {r}등이었어요. 이번 주도 힘내요!", { r: rank }),
+      actions: [{ label: t("확인"), kind: "main", run: () => true }] });
+  }
+}
+// The server's answer about the league (leagueSettle): my tier is the server's, and when it has
+// settled the week this computer was waiting for, that result is shown.
+async function takeLeague(server) {
+  const pending = state.user.weekly?.settle;
+  const { settle, ...weekly } = state.user.weekly || {};
+  const tier = Math.min(TIERS.length - 1, Math.max(0, server.tier));
+  const changed = Boolean(pending) || tier !== myTier() || (Number(weekly.top) || 0) !== Math.max(tier, Number(server.top_tier) || 0);
+  if (changed) {
+    state.user.weekly = { ...weekly, tier, top: Math.max(tier, Number(server.top_tier) || 0) };
+    await api.saveProfile({ weekly: state.user.weekly }).catch(console.error);
+    publishRank();
+  }
+  const last = server.last;
+  if (pending && last && last.week === pending.week && last.result !== "app" && last.result !== "none") {
+    const monday = new Date(`${last.week}T00:00:00+09:00`);
+    const characters = leagueCharacters(last.week, monday, last.from, monday.getTime() + 8 * 86400000);
+    const rows = (last.rows || []).map((row) => ({ rank: row.rank, score: row.score, me: Boolean(row.me),
+      name: row.me ? "" : row.bot != null ? t(characters[row.bot]?.character.name || "") : nameOf(row.nickname || "", row.tag) }));
+    localStorage.setItem(lastLeagueKey(), JSON.stringify({ week: last.week, result: last.result, rank: last.rank, from: last.from, to: last.to, rows }));
+    showLeagueWeek({ done: { week: last.week, earned: last.earned || 0 }, tier: last.from, next: last.to, result: last.result, rank: last.rank });
+  }
+  render();
+}
 // Works out where the student finished last week (among the students of the tier and the
 // characters) and moves them up or down a tier. A week without a single point is a step down.
 async function settleLeague() {
@@ -3086,10 +3153,26 @@ async function settleLeague() {
   try {
     await freshUser; // the account as it is now, not as this computer last saw it
     rollWeek();
-    if (!state.user?.weekly?.settle) return;
-    // Another computer may have settled this week already: the week is read again before it is settled here.
-    const now = await api.refreshUser?.().catch(() => null);
-    if (now?.weekly && state.user) { state.user.weekly = now.weekly; rollWeek(); }
+    if (state.user?.weekly?.settle) {
+      // Another computer may have settled this week already: the week is read again before it is settled here.
+      const now = await api.refreshUser?.().catch(() => null);
+      if (now?.weekly && state.user) { state.user.weekly = now.weekly; rollWeek(); }
+    }
+    // The server settles the week (and everyone else's who is waiting). What it says is taken as it
+    // is: the tier, the highest tier reached, and last week's result to show. It is asked when a
+    // week waits here, and once a week in any case (my tier may have been settled without this
+    // computer). Without that function (an older database) the week is settled here, as before.
+    let server = null;
+    if (!DEMO && api.leagueSettle && state.user && (state.user.weekly?.settle || state.leagueAsked !== weekKey())) {
+      try {
+        server = await api.leagueSettle();
+        state.leagueAsked = weekKey();
+      } catch (err) {
+        console.error(err);
+        if (state.user?.weekly?.settle) return; // try again later
+      }
+    }
+    if (server && state.user) return await takeLeague(server);
     const done = state.user?.weekly?.settle;
     if (!done) return;
     const tier = myTier();
@@ -3118,47 +3201,7 @@ async function settleLeague() {
     state.user.weekly = { ...weekly, tier: next, top: Number(weekly.top) || 0 }; // `top` moves when the server has kept the tier (agreeOnTier)
     await api.saveProfile({ weekly: state.user.weekly }).catch(console.error);
     publishRank().then(agreeOnTier);
-    // Presents for last week: for moving up, and for finishing first, second or third.
-    // A medal's present is for a week of study: at least MEDAL_WORDS words learned in it.
-    const from = new Date(`${done.week}T00:00:00+09:00`).getTime(), learnedThen = state.words.filter((w) => w.mastered_at && new Date(w.mastered_at).getTime() >= from && new Date(w.mastered_at).getTime() < from + 7 * 86400000).length;
-    const medalGift = done.earned > 0 && learnedThen >= MEDAL_WORDS ? medalPrize(rank) : 0;
-    const upGift = result === "up" ? promotionPrize() : 0;
-    const gifts = [
-      upGift > 0 && t("승급 선물 +{p}포인트", { p: upGift }),
-      medalGift > 0 && t("{r}등 메달 선물 +{p}포인트", { r: rank, p: medalGift }),
-    ].filter(Boolean).join(" · ");
-    const tierArt = medalGift > 0 || (rank >= 1 && rank <= 3 && done.earned > 0) ? h("span", { class: "sheet-medal" }, medal(rank), art(TIERS[next].icon)) : art(TIERS[next].icon);
-    const celebrateWeek = () => {
-      // The new week opens with a celebration: paper, a fanfare, and the presents arriving.
-      confettiRain();
-      sfx.grand(myShop().character);
-      if (upGift + medalGift > 0) award(upGift + medalGift, t("주간 리그 선물"), false, { league: false });
-    };
-    if (result === "up") {
-      sheet({ art: tierArt, title: t("{name}로 승급!", { name: tierName(next) }),
-        text: `${t("지난주 {old}에서 {r}등을 했어요. 정말 멋져요!", { old: tierName(tier), r: rank })} ${gifts}`,
-        actions: [{ label: t("야호!"), kind: "main", run: () => true }] });
-      celebrateWeek();
-    } else if (result === "stay" && medalGift > 0) {
-      sheet({ art: tierArt, title: t("{name} {r}등!", { name: tierName(next), r: rank }),
-        text: `${t("지난주에 {r}등을 했어요. 정말 멋져요!", { r: rank })} ${gifts}`,
-        actions: [{ label: t("야호!"), kind: "main", run: () => true }] });
-      celebrateWeek();
-    } else if (result === "down") {
-      sfx.aww();
-      sheet({ art: art(TIERS[next].icon), title: t("{name}로 내려왔어요", { name: tierName(next) }),
-        text: t("지난주 {old}에서 {r}등이었어요. 괜찮아요, 이번 주에 다시 올라가 봐요!", { old: tierName(tier), r: rank }),
-        actions: [{ label: t("다시 도전!"), kind: "main", run: () => true }] });
-    } else if (result === "rest") {
-      sheet({ art: art(TIERS[next].icon), title: t("{name}로 내려왔어요", { name: tierName(next) }),
-        text: t("지난주에 리그를 쉬어서 한 등급 내려왔어요. 이번 주에 다시 올라가 봐요!"),
-        actions: [{ label: t("다시 도전!"), kind: "main", run: () => true }] });
-    } else if (result === "stay") {
-      sfx.chirp(myShop().character); // a new week begins
-      sheet({ art: art(TIERS[next].icon), title: t("{name} 유지", { name: tierName(next) }),
-        text: t("지난주에 {r}등이었어요. 이번 주도 힘내요!", { r: rank }),
-        actions: [{ label: t("확인"), kind: "main", run: () => true }] });
-    }
+    showLeagueWeek({ done, tier, next, result, rank });
     render();
   } finally {
     state.settling = false;
@@ -3851,7 +3894,7 @@ function grow() {
   return (growModule ||= initGrow({
     h, t, state, api, render, award, celebrate, levelUp, toastText, sfx, isLearned, myShop, saveShop, portrait, themeColor,
     CHARACTERS, THEMES, BACKGROUNDS,
-    spend: (n) => { state.user.points -= n; countUp(-n); }, countUp, publish: () => publishRank(),
+    spend: (n) => { state.user.points -= n; countUp(-n); }, countUp, publish: () => publishRank(), learnedTotal: () => counted("learned_total"),
     openGacha: () => { document.getElementById("sheet")?.remove(); loadQuestStats(); Object.assign(state, { tab: "shop", shopTab: "gacha", confirmBuy: null, notice: null }); render(); },
     tryOn,
     openShopTab: (tab) => { document.getElementById("sheet")?.remove(); Object.assign(state, { tab: "shop", shopTab: tab, confirmBuy: null, notice: null }); render(); },
@@ -4187,12 +4230,13 @@ function markShopSeen() {
 // Each asks for a fair amount of one part of the app (duels, the streak challenge, learning,
 // discovering, looking up, the league, friends, the daily present), so that every part gets used.
 // What is counted is in the character's `earn: { by, goal }` (characters-more.js).
+const counted = (what) => Number(state.quest?.server?.[what]) || 0; // the server's count (it also counts words taken out of the list)
 const QUESTS = {
   duelWins: { now: () => state.quest?.wins || 0, text: (g) => t("대결에서 {g}번 이기기", { g }) },
   streak: { now: () => bestStreak(), text: (g) => t("연속 도전 {g}연속 달성", { g }) },
-  learned: { now: () => state.words.filter(isLearned).length, text: (g) => t("단어 {g}개 다 익히기", { g }) },
-  found: { now: () => state.words.filter((w) => w.discovered).length, text: (g) => t("첫 발견 {g}개", { g }) },
-  words: { now: () => state.words.length, text: (g) => t("단어 {g}개 찾기", { g }) },
+  learned: { now: () => Math.max(state.words.filter(isLearned).length, counted("learned")), text: (g) => t("단어 {g}개 다 익히기", { g }) },
+  found: { now: () => Math.max(state.words.filter((w) => w.discovered).length, counted("found")), text: (g) => t("첫 발견 {g}개", { g }) },
+  words: { now: () => Math.max(state.words.length, counted("words")), text: (g) => t("단어 {g}개 찾기", { g }) },
   league: { now: () => keptTop() + 1, text: (g) => t("{name} 도달", { name: tierName(g - 1) }) },
   friends: { now: () => (state.friends || []).filter((f) => f.status === "accepted").length, text: (g) => t("친구 {g}명 사귀기", { g }) },
   giftDays: { now: () => state.user.gift?.best || 0, text: (g) => t("매일 선물 {g}일 연속 받기", { g }) },
@@ -4216,14 +4260,23 @@ function claimCharacter(item) {
 async function loadQuestStats() {
   if (!state.user?.grade || (state.quest && Date.now() - state.quest.at < 60000)) return;
   const before = state.quest?.wins;
-  state.quest = { wins: before || 0, at: Date.now() };
+  state.quest = { wins: before || 0, server: state.quest?.server || null, at: Date.now() };
   friends().refresh(false);
-  try {
-    const rows = await api.duelRankings(false);
-    const mine = (rows || []).find((row) => row.me);
-    if (mine) state.quest.wins = mine.score || 0;
-  } catch { /* duels not installed, or offline: the count stays */ }
-  if (state.quest.wins !== before || state.tab === "shop") render();
+  // The server counts what the earned characters and the level ask for (0028_server_counts.sql).
+  // Before that file: only the duels won, from their ranking.
+  let counted = null;
+  try { counted = await api.myState?.(); } catch { /* offline: what is known stays */ }
+  if (counted && state.quest) {
+    Object.assign(state.quest, { wins: counted.duel_wins || 0, server: counted });
+    grow().sync(); // words the server has counted as learned (on another version of the app, too)
+  } else {
+    try {
+      const rows = await api.duelRankings(false);
+      const mine = (rows || []).find((row) => row.me);
+      if (mine) state.quest.wins = mine.score || 0;
+    } catch { /* duels not installed, or offline: the count stays */ }
+  }
+  if (state.quest.wins !== before || counted || state.tab === "shop") render();
 }
 // What the marks are made of arrives while the panel is open (a friend's request, a challenge, a
 // duel won): it is read again when the panel is shown and every few minutes. Not in the middle of

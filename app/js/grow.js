@@ -109,7 +109,8 @@ export function initGrow(c) {
   // Every word learned counts once more, and never fewer than the words learned now: a level never
   // goes down. (Until 0.1.29 it was "the most words learned at one time", so after learned words
   // had gone back into the quizzes, learning a word moved nothing until the old count was passed.)
-  const xp = () => Math.max(kept().xp || 0, learned());
+  const serverCount = () => Number(c.learnedTotal?.()) || 0; // what the server has counted (0028), on every version of the app
+  const xp = () => Math.max(kept().xp || 0, learned(), serverCount());
   const level = () => levelFor(xp());
   const taken = () => new Set(Array.isArray(kept().got) ? kept().got : []);
   function waiting() { // levels reached whose present has not been taken
@@ -120,7 +121,7 @@ export function initGrow(c) {
   // Called when the words are loaded and after a word is learned. Returns the levels reached just now.
   function sync(one = false) { // one: a word has been learned this moment
     if (!state.user) return [];
-    const before = kept().xp || 0, now = Math.max(learned(), one ? before + 1 : 0);
+    const before = kept().xp || 0, now = Math.max(learned(), serverCount(), one ? before + 1 : 0);
     if (now <= before) return [];
     state.user.level = { ...kept(), xp: now };
     keep();

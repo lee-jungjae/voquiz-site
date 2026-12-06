@@ -155,6 +155,30 @@ export async function levelsOf(who) {
     throw err;
   }
 }
+// The server settles the league's week (supabase/functions/league) and says where I stand:
+// { week, tier, top_tier, last } or null when that function (or 0028_server_counts.sql) is not there.
+export async function leagueSettle() {
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/league`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await accessToken()}`, "Content-Type": "application/json" },
+    body: "{}",
+  });
+  syncClock(res.headers.get("date"));
+  if (res.status === 404 || res.status === 501) return null;
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data || !Number.isInteger(data.tier)) throw new ApiError(data?.error || "request_failed", res.status);
+  return data;
+}
+// What the server has counted for me (0028_server_counts.sql): { learned_total, learned, found,
+// words, tier, top_tier, friends, duel_wins } or null before that file is run.
+export async function myState() {
+  try {
+    return (await authed("/rest/v1/rpc/my_state", { method: "POST", body: {} })) || null;
+  } catch (err) {
+    if (err?.status === 404 || err?.code === "PGRST202") return null;
+    throw err;
+  }
+}
 // My own row as the server holds it (what the others see): { tier, tier_week, prev_tier } or null.
 // The league's tier is checked by the server (one step a week), so the app asks what was kept.
 export async function myProfile() {

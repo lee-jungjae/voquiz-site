@@ -1,7 +1,7 @@
 // Minimal Supabase client over fetch (no build step, no bundled library).
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0.1.30-tpmm50";
-import { parsePartial } from "./partial.js?v=0.1.30-tpmm50";
-import { syncClock, clockNow } from "./clock.js?v=0.1.30-tpmm50";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=0.1.31-tpmnfa";
+import { parsePartial } from "./partial.js?v=0.1.31-tpmnfa";
+import { syncClock, clockNow } from "./clock.js?v=0.1.31-tpmnfa";
 
 const SESSION_KEY = "wb_session";
 let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
@@ -152,6 +152,30 @@ export async function levelsOf(who) {
     return (await authed("/rest/v1/rpc/levels_of", { method: "POST", body: { p_who: who } })) || [];
   } catch (err) {
     if (err?.status === 404 || err?.code === "PGRST202") return [];
+    throw err;
+  }
+}
+// The server settles the league's week (supabase/functions/league) and says where I stand:
+// { week, tier, top_tier, last } or null when that function (or 0028_server_counts.sql) is not there.
+export async function leagueSettle() {
+  const res = await fetch(`${SUPABASE_URL}/functions/v1/league`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${await accessToken()}`, "Content-Type": "application/json" },
+    body: "{}",
+  });
+  syncClock(res.headers.get("date"));
+  if (res.status === 404 || res.status === 501) return null;
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data || !Number.isInteger(data.tier)) throw new ApiError(data?.error || "request_failed", res.status);
+  return data;
+}
+// What the server has counted for me (0028_server_counts.sql): { learned_total, learned, found,
+// words, tier, top_tier, friends, duel_wins } or null before that file is run.
+export async function myState() {
+  try {
+    return (await authed("/rest/v1/rpc/my_state", { method: "POST", body: {} })) || null;
+  } catch (err) {
+    if (err?.status === 404 || err?.code === "PGRST202") return null;
     throw err;
   }
 }
