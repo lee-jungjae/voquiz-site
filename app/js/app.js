@@ -570,19 +570,13 @@ function lookFor(row) {
   const look = !row.bot && state.looks?.get(levelKey(row));
   return look && baseOf(look) === row.character ? look.split("~").slice(0, 3).join("~").replace(/~+$/, "") : row.character || "bubble";
 }
-// A small picture of a student's character: the character in its round, with room about it for the hearts it has earned.
-// The tile itself shows the stage too (a rim, sparkles), so a higher one is seen at a glance in a list.
-const avatar = (row) => { const k = heartKindFor(row); return h("span", { class: `ava-wrap${k >= 0 ? ` love-k${k}` : ""}`, "aria-hidden": "true" }, h("span", { class: "ava" }, portrait(lookFor(row))), bond().miniHearts(k)); };
+// A small picture of a student's character for a list: the character and nothing else (no tile, rim or hearts:
+// with one on every row the lists looked crowded).
+const avatar = (row) => h("span", { class: "ava", "aria-hidden": "true" }, portrait(lookFor(row)));
 // A friend's (the list of friends has no character of its own: it is known from the look they published, 0032).
 function friendFace(other) {
   const look = state.looks?.get(levelKey(other));
   return look ? avatar({ ...other, character: baseOf(look) }) : null;
-}
-// The hearts another student's character has earned (the fourth part of their look), or my own.
-function heartKindFor(row) {
-  if (row.me) return bond().myKind();
-  const look = !row.bot && state.looks?.get(levelKey(row));
-  return look && baseOf(look) === row.character ? bond().kindIn(look) : -1;
 }
 function levelMini(who) {
   if (!who || who.bot) return null;
@@ -2477,7 +2471,7 @@ function syncYard() {
       const boxes = [...document.querySelectorAll(".dk > main > *")].filter((el) => !el.matches(".dk-back, .fx-hurry") && el.offsetWidth > 0).map((el) => el.getBoundingClientRect());
       return boxes.length ? { left: Math.min(...boxes.map((b) => b.left)), right: Math.max(...boxes.map((b) => b.right)) } : null;
     },
-    love: bond().yardLove(), // the hearts round the lead and its number
+    love: bond().yardLove(), // the number at the lead's feet
     line: (id, kind) => bond().dropLine(baseOf(id), kind), // picked up and put down
     onTap: (id, isLead) => {
       sfx.chirp(id);
@@ -2571,12 +2565,10 @@ function gameTip(id) {
   return g.d ? null : [t("대결!"), t("친구와 같은 문제로 겨뤄. 더 많이 맞힌 쪽이 포인트를 가져가.")];
 }
 
-// The hearts of the bond rise round the character itself (they go where it walks).
-function withHearts(stage) {
-  const hearts = bond().hearts(), tag = bond().numberTag(); // the number: at its feet, as in the yard of the wide screen
-  const face = stage.querySelector(".mascot");
-  if (hearts) face?.append(hearts);
-  if (tag) face?.append(tag);
+// The number of the bond at the character's feet, as in the yard of the wide screen (nothing else floats about it).
+function withBond(stage) {
+  const tag = bond().numberTag();
+  if (tag) stage.querySelector(".mascot")?.append(tag);
   return stage;
 }
 function searchHome() {
@@ -2594,7 +2586,7 @@ function searchHome() {
          h("p", { class: "small" }, h("button", { class: "link", onclick: () => { state.plusOpen = true; openSettings(); } }, t("플러스로 전환하면 무제한으로 찾을 수 있어요")))]
       : guide ? null : [h("p", { class: "small" }, t("한국어나 영어 단어를 찾아보세요.")),
          !WEB && h("p", { class: "small" }, t("웹페이지에서 단어를 선택해 우클릭해도 돼요."))],
-    withHearts(mascot({
+    withBond(mascot({
       character: myLook(), t, onTap: () => { sfx.chirp(myShop().character); bond().gain("tap"); bond().peek(); state.petted = true; document.querySelectorAll(".dress-go").forEach((el) => el.classList.add("show")); return petTap(); },
       signature: isPlus() ? { pops: SIGNATURES[myShop().character] || ["✦", "♥", "★"], line: CHARACTER_LINES[myShop().character]?.[["ko", "en", "zh"].indexOf(getLang())] || "" } : null,
       gift: giftWaiting() || santaWaiting(), onGift: () => (giftWaiting() ? openDailyGift() : takeSantaGift()),

@@ -7,9 +7,9 @@
 // Kept with the account: `ach` { got: { id: stages taken }, n: { dw, quiz, caps, sent, goals },
 // lg: [leagues whose first-arrival present was given] } and `love` { by: { character: n }, day, taps }.
 // Nothing here needs the server to know anything new.
-import { art } from "./art.js?v=0.1.33-tpnatz";
-import { TIERS } from "./league.js?v=0.1.33-tpnatz";
-import { tuning } from "./tuning.js?v=0.1.33-tpnatz";
+import { art } from "./art.js?v=0.1.34-tqk5ig";
+import { TIERS } from "./league.js?v=0.1.34-tqk5ig";
+import { tuning } from "./tuning.js?v=0.1.34-tqk5ig";
 
 // The hearts: at these numbers the hearts round a character become a richer kind.
 export const HEART_AT = [10, 30, 60, 100, 150];
@@ -222,7 +222,8 @@ export function initBond(c) {
   }
   const today = () => ({ got: love().day === c.today() ? love().got || 0 : 0, max: tuning("love").dayMax });
   const SPOTS = [[2, 30, 20], [78, 22, 16], [16, 4, 24], [90, 52, 15], [46, -8, 18]];
-  // The hearts that rise round the character: more of them, and of a richer kind, as the bond grows.
+  // The hearts that rise round the character on its own sheet: more of them, and of a richer kind, as the bond
+  // grows. The first screen and the yard stay without them.
   function hearts(id = who()) {
     const now = loveOf(id);
     if (now < HEART_AT[0]) return null; // no hearts until the first kind is reached
@@ -238,17 +239,6 @@ export function initBond(c) {
   // published as a fourth part of the look ("id~skin~wears~h2", profiles.look).
   const myKind = () => (loveOf() >= HEART_AT[0] ? kindOf(loveOf()) : -1);
   const lookWithLove = (look) => { if (myKind() < 0) return look; const parts = String(look).split("~"); while (parts.length < 3) parts.push(""); return [...parts.slice(0, 3), `h${myKind()}`].join("~"); };
-  const kindIn = (look) => { const m = /^h([0-4])$/.exec(String(look || "").split("~")[3] || ""); return m ? Number(m[1]) : -1; };
-  // Small hearts for a small picture of a character (a row of the rankings).
-  function miniHearts(kind) {
-    if (kind < 0) return null;
-    return h("span", { class: "love-hearts tiny", "aria-hidden": "true" }, [[15, 6, 10]].map(([x, y, size]) => {
-      const el = heart(kind, size);
-      el.classList.add("love-puff");
-      el.style.cssText = `left:${x}%;top:${y}%`; // still: a list has many of them
-      return el;
-    }));
-  }
   // The bond's number: a small tag at the character's feet that opens its sheet. The same on every screen (the
   // first screen's character, the yard's lead), and not always there: it shows while the pointer is on the
   // character, for a few seconds after a tap (peek()), and while the bond rises (app.css: .yard-love).
@@ -268,11 +258,11 @@ export function initBond(c) {
     clearTimeout(peekOff);
     peekOff = setTimeout(() => document.querySelector("main .mascot .yard-love")?.classList.remove("show"), ms);
   }
-  // For the yard of the wide screen: [the hearts, the number's tag].
+  // For the yard of the wide screen: the number's tag.
   function yardLove() {
     const now = loveOf();
     if (now < 1) return null;
-    return { key: `${who()}|${now}`, nodes: [hearts(), numberTag()] };
+    return { key: `${who()}|${now}`, nodes: [numberTag()] };
   }
   // A new kind of heart (or, later, another hundred): said once, on the first screen.
   function newCard() {
@@ -284,7 +274,7 @@ export function initBond(c) {
     timers.card = setTimeout(() => { if (state.loveNew === mark) off(); }, 12000);
     return h("button", { class: "love-card", onclick: off },
       h("b", null, t("{name} 친밀도 {n} 달성!", { name, n: mark.at })),
-      h("small", null, fresh ? t("이제 {name} 주위에 새 하트가 나와요", { name }) : t("{name}가 정말 좋아해요", { name })),
+      h("small", null, fresh ? t("우리 {name}, 하트가 한 단계 자랐어요", { name }) : t("{name}가 정말 좋아해요", { name })),
       h("span", { class: "love-new" }, fresh && kind > 0 ? [heart(kind - 1, 20), " → ", heart(kind, 24)] : heart(kind, 24)));
   }
   // The character's own sheet: its number, the gauge to the next heart, the five hearts.
@@ -309,8 +299,8 @@ export function initBond(c) {
           id === who() && h("button", { class: "btn", onclick: () => { close(); c.grow().openWardrobe(); } }, t("꾸미기")))));
     document.body.append(el);
   }
-  // The moment the bond rises, wherever the character can be seen: it jumps for joy, hearts burst
-  // out of it, and what was gained (with why) flies to the number, which grows.
+  // The moment the bond rises, wherever the character can be seen: it jumps for joy and what was
+  // gained (with why) flies to the number, which grows. Hearts burst out of it only when a new mark is reached.
   const BURST = [[-74, -40, 22], [-48, -78, 18], [0, -96, 26], [48, -78, 18], [76, -38, 22], [-88, 8, 15], [88, 10, 15]];
   let playing = false;
   function playUp() {
@@ -342,7 +332,7 @@ export function initBond(c) {
     const top = Math.max(8, Math.min(box.top, ...said.map((b) => b.top)) - 40);
     const hadNum = Boolean(num());
     const layer = h("div", { class: "love-fx", "aria-hidden": "true" });
-    for (const [i, [x, y, size]] of BURST.entries()) {
+    for (const [i, [x, y, size]] of (state.loveNew ? BURST : []).entries()) {
       const el = heart(kind, size);
       el.classList.add("love-burst");
       el.style.cssText = `left:${cx}px;top:${box.top + box.height * 0.46}px;--x:${x}px;--y:${y}px;animation-delay:${i * 30}ms`;
@@ -387,5 +377,5 @@ export function initBond(c) {
 
   // For a tile of the shop: a heart and the number, nothing to press.
   const tag = (id) => (loveOf(id) > 0 ? h("span", { class: "love-tag", title: t("친밀도"), "aria-label": `${t("친밀도")} ${loveOf(id)}` }, heart(kindOf(loveOf(id)), 12), String(loveOf(id))) : null);
-  return { peek, numberTag, tag, myKind, lookWithLove, kindIn, miniHearts, count, readyCount, achView, achSummary, upPoints, leagueArrive, starMedal, leagueTable, gain, loveOf, hearts, yardLove, newCard, openDetail, playUp, dropLine };
+  return { peek, numberTag, tag, myKind, lookWithLove, count, readyCount, achView, achSummary, upPoints, leagueArrive, starMedal, leagueTable, gain, loveOf, hearts, yardLove, newCard, openDetail, playUp, dropLine };
 }

@@ -309,7 +309,7 @@ function add(id) {
 //         returns is shown where it was caught ("+2"), clear(): the column of the screen
 //         ({ left, right } in the window) that the characters keep beside,
 //         stay: "right" when they should keep to the right, out of the way of the screen,
-//         love: { key, nodes } the lead's hearts and number, line(id, kind): what a character says when it is
+//         love: { key, nodes } the lead's number, line(id, kind): what a character says when it is
 //         picked up ("held") and after it is put down ("bounce", "thrown", "fell"),
 //         eager: true where the lead is the one to say what to do next (it speaks sooner, more often) }.
 // An empty list (or nothing) empties the yard.
@@ -368,10 +368,10 @@ export function showYard(next) {
     if (holds && !w.el.querySelector(".gift-art")) w.el.append(giftArt()); // today's present, held up
     if (!holds) w.el.querySelector(".gift-art")?.remove();
     w.el.setAttribute("aria-label", opts.label?.(id) || id);
-    // The lead's bond: hearts round it and its number (opts.love: { key, nodes }), drawn again only when it has changed.
+    // The lead's bond: its number (opts.love: { key, nodes }), drawn again only when it has changed.
     const love = id === opts.lead ? opts.love : null;
     if ((w.loveKey || "") !== (love?.key || "")) {
-      w.el.querySelectorAll(".love-hearts, .yard-love").forEach((old) => old.remove());
+      w.el.querySelectorAll(".yard-love").forEach((old) => old.remove());
       if (love) w.el.append(...love.nodes.filter(Boolean));
       w.loveKey = love?.key || "";
     }

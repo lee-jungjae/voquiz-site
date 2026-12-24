@@ -1,37 +1,37 @@
-import { api, DEMO } from "./api.js?v=0.1.33-tpnatz";
-import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.33-tpnatz";
-import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.33-tpnatz";
-import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.33-tpnatz";
-import { cleanEntry } from "./clean.js?v=0.1.33-tpnatz";
-import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.33-tpnatz";
-import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.33-tpnatz";
-import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.33-tpnatz";
-import { initGrow } from "./grow.js?v=0.1.33-tpnatz";
-import { initBond } from "./bond.js?v=0.1.33-tpnatz";
-import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.33-tpnatz";
-import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.33-tpnatz";
-import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.33-tpnatz";
+import { api, DEMO } from "./api.js?v=0.1.34-tqk5ig";
+import { STORE_URL, DOWNLOAD_URL, HOME_URL } from "./config.js?v=0.1.34-tqk5ig";
+import { t, tIn, getLang, setLang, tryLang, hasChosenLang, locale, LANGS, sentences } from "./i18n.js?v=0.1.34-tqk5ig";
+import { THEMES, BACKGROUNDS, FONTS, DEFAULT_SHOP, CATALOG_REV, applyShop, themeColor, loadFont } from "./shop.js?v=0.1.34-tqk5ig";
+import { cleanEntry } from "./clean.js?v=0.1.34-tqk5ig";
+import { mascot, portrait, reaction, giftArt } from "./mascot.js?v=0.1.34-tqk5ig";
+import { CHARACTERS, baseOf, lookOf } from "./characters.js?v=0.1.34-tqk5ig";
+import { CONCEPTS, WEARS, SKINS, conceptById, wearById, skinKey, skinName, wearCost, wearSpecial, setShopNumbers } from "./goods.js?v=0.1.34-tqk5ig";
+import { initGrow } from "./grow.js?v=0.1.34-tqk5ig";
+import { initBond } from "./bond.js?v=0.1.34-tqk5ig";
+import { logoIcon, wordmark, wordmarkIntro, INTRO_MS } from "./logo.js?v=0.1.34-tqk5ig";
+import { art, artToCss, gloss, scenic } from "./art.js?v=0.1.34-tqk5ig";
+import { academicWords, academicField, fieldNote, refreshAcademic } from "./academic.js?v=0.1.34-tqk5ig";
 artToCss();
 setTimeout(() => peekSoon(true), 0);
-import { film } from "./film.js?v=0.1.33-tpnatz";
-import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.33-tpnatz";
-import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.33-tpnatz";
-import { initDesktop } from "./desktop.js?v=0.1.33-tpnatz";
-import { clockNow } from "./clock.js?v=0.1.33-tpnatz";
-import { BANDS, bandOf } from "./levels.js?v=0.1.33-tpnatz";
-import { CHARACTER_LINES } from "./character-lines.js?v=0.1.33-tpnatz";
-import { initDuel } from "./duel.js?v=0.1.33-tpnatz";
-import { initFriends } from "./friends.js?v=0.1.33-tpnatz";
-import { MOTTOS } from "./mottos.js?v=0.1.33-tpnatz";
-import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.33-tpnatz";
-import { SIGNATURES } from "./signatures.js?v=0.1.33-tpnatz";
-import { sfx, soundOn, setSound } from "./sound.js?v=0.1.33-tpnatz";
-import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.33-tpnatz";
-import { tuning, setTuning } from "./tuning.js?v=0.1.33-tpnatz";
-import { WORD_LISTS } from "./wordlists.js?v=0.1.33-tpnatz";
-import { WORD_DEFS } from "./worddefs.js?v=0.1.33-tpnatz";
-import { refreshWords } from "./words-remote.js?v=0.1.33-tpnatz";
-import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, learnedAt, everLearned, inReview, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.33-tpnatz";
+import { film } from "./film.js?v=0.1.34-tqk5ig";
+import { showYard, leaveYard, cheerYard, stageYard, visitNow } from "./yard.js?v=0.1.34-tqk5ig";
+import { confetti, fireworks, stamp, miss as missFx, combo as comboFx, burst, flyCoins, thaw } from "./fx.js?v=0.1.34-tqk5ig";
+import { initDesktop } from "./desktop.js?v=0.1.34-tqk5ig";
+import { clockNow } from "./clock.js?v=0.1.34-tqk5ig";
+import { BANDS, bandOf } from "./levels.js?v=0.1.34-tqk5ig";
+import { CHARACTER_LINES } from "./character-lines.js?v=0.1.34-tqk5ig";
+import { initDuel } from "./duel.js?v=0.1.34-tqk5ig";
+import { initFriends } from "./friends.js?v=0.1.34-tqk5ig";
+import { MOTTOS } from "./mottos.js?v=0.1.34-tqk5ig";
+import { leagueCharacters, place, outcome, TIERS, MOVE } from "./league.js?v=0.1.34-tqk5ig";
+import { SIGNATURES } from "./signatures.js?v=0.1.34-tqk5ig";
+import { sfx, soundOn, setSound } from "./sound.js?v=0.1.34-tqk5ig";
+import { focusOn, setFocus, untimedOn, setUntimed, clozeOn, setCloze, defLang, setDefLang, defKind } from "./prefs.js?v=0.1.34-tqk5ig";
+import { tuning, setTuning } from "./tuning.js?v=0.1.34-tqk5ig";
+import { WORD_LISTS } from "./wordlists.js?v=0.1.34-tqk5ig";
+import { WORD_DEFS } from "./worddefs.js?v=0.1.34-tqk5ig";
+import { refreshWords } from "./words-remote.js?v=0.1.34-tqk5ig";
+import { buildQuizSet, quizPool, makeQuestions, askedContent, applyAnswer, isCorrect, spellingDiff, MASTER_STREAK, RETEST_DAYS, isLearned, learnedAt, everLearned, inReview, canRetest, retestPatch, reviewGap, englishOf, senseState, senseProgress, touchPatch } from "./quiz.js?v=0.1.34-tqk5ig";
 
 const app = document.getElementById("app");
 // The web version (site/web): the same app in a browser tab. Its page marks itself with class="web".
@@ -570,19 +570,13 @@ function lookFor(row) {
   const look = !row.bot && state.looks?.get(levelKey(row));
   return look && baseOf(look) === row.character ? look.split("~").slice(0, 3).join("~").replace(/~+$/, "") : row.character || "bubble";
 }
-// A small picture of a student's character: the character in its round, with room about it for the hearts it has earned.
-// The tile itself shows the stage too (a rim, sparkles), so a higher one is seen at a glance in a list.
-const avatar = (row) => { const k = heartKindFor(row); return h("span", { class: `ava-wrap${k >= 0 ? ` love-k${k}` : ""}`, "aria-hidden": "true" }, h("span", { class: "ava" }, portrait(lookFor(row))), bond().miniHearts(k)); };
+// A small picture of a student's character for a list: the character and nothing else (no tile, rim or hearts:
+// with one on every row the lists looked crowded).
+const avatar = (row) => h("span", { class: "ava", "aria-hidden": "true" }, portrait(lookFor(row)));
 // A friend's (the list of friends has no character of its own: it is known from the look they published, 0032).
 function friendFace(other) {
   const look = state.looks?.get(levelKey(other));
   return look ? avatar({ ...other, character: baseOf(look) }) : null;
-}
-// The hearts another student's character has earned (the fourth part of their look), or my own.
-function heartKindFor(row) {
-  if (row.me) return bond().myKind();
-  const look = !row.bot && state.looks?.get(levelKey(row));
-  return look && baseOf(look) === row.character ? bond().kindIn(look) : -1;
 }
 function levelMini(who) {
   if (!who || who.bot) return null;
@@ -2477,7 +2471,7 @@ function syncYard() {
       const boxes = [...document.querySelectorAll(".dk > main > *")].filter((el) => !el.matches(".dk-back, .fx-hurry") && el.offsetWidth > 0).map((el) => el.getBoundingClientRect());
       return boxes.length ? { left: Math.min(...boxes.map((b) => b.left)), right: Math.max(...boxes.map((b) => b.right)) } : null;
     },
-    love: bond().yardLove(), // the hearts round the lead and its number
+    love: bond().yardLove(), // the number at the lead's feet
     line: (id, kind) => bond().dropLine(baseOf(id), kind), // picked up and put down
     onTap: (id, isLead) => {
       sfx.chirp(id);
@@ -2571,12 +2565,10 @@ function gameTip(id) {
   return g.d ? null : [t("대결!"), t("친구와 같은 문제로 겨뤄. 더 많이 맞힌 쪽이 포인트를 가져가.")];
 }
 
-// The hearts of the bond rise round the character itself (they go where it walks).
-function withHearts(stage) {
-  const hearts = bond().hearts(), tag = bond().numberTag(); // the number: at its feet, as in the yard of the wide screen
-  const face = stage.querySelector(".mascot");
-  if (hearts) face?.append(hearts);
-  if (tag) face?.append(tag);
+// The number of the bond at the character's feet, as in the yard of the wide screen (nothing else floats about it).
+function withBond(stage) {
+  const tag = bond().numberTag();
+  if (tag) stage.querySelector(".mascot")?.append(tag);
   return stage;
 }
 function searchHome() {
@@ -2594,7 +2586,7 @@ function searchHome() {
          h("p", { class: "small" }, h("button", { class: "link", onclick: () => { state.plusOpen = true; openSettings(); } }, t("플러스로 전환하면 무제한으로 찾을 수 있어요")))]
       : guide ? null : [h("p", { class: "small" }, t("한국어나 영어 단어를 찾아보세요.")),
          !WEB && h("p", { class: "small" }, t("웹페이지에서 단어를 선택해 우클릭해도 돼요."))],
-    withHearts(mascot({
+    withBond(mascot({
       character: myLook(), t, onTap: () => { sfx.chirp(myShop().character); bond().gain("tap"); bond().peek(); state.petted = true; document.querySelectorAll(".dress-go").forEach((el) => el.classList.add("show")); return petTap(); },
       signature: isPlus() ? { pops: SIGNATURES[myShop().character] || ["✦", "♥", "★"], line: CHARACTER_LINES[myShop().character]?.[["ko", "en", "zh"].indexOf(getLang())] || "" } : null,
       gift: giftWaiting() || santaWaiting(), onGift: () => (giftWaiting() ? openDailyGift() : takeSantaGift()),

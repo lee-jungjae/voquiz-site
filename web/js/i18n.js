@@ -1545,7 +1545,7 @@ const T = {
   "단어 익힘!": ["Word mastered!", "掌握了单词！"],
   "{name} 보기": ["See {name}", "看看{name}"],
   "{name} 친밀도 {n} 달성!": ["Bond with {name}: {n}!", "和{name}的亲密度达到 {n}！"],
-  "이제 {name} 주위에 새 하트가 나와요": ["New hearts now float around {name}", "现在{name}身边会冒出新的爱心"],
+  "우리 {name}, 하트가 한 단계 자랐어요": ["{name}'s heart grew to the next stage", "{name}的爱心升了一级"],
   "{name}가 정말 좋아해요": ["{name} is so happy", "{name}非常开心"],
   "친밀도": ["Bond", "亲密度"],
   "다음 하트까지": ["To the next heart:", "距离下一颗爱心"],
